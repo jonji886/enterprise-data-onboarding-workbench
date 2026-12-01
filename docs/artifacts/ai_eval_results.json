@@ -1,0 +1,3295 @@
+{
+  "provider": "heuristic",
+  "mode": "deterministic_baseline",
+  "dataset_version": "1.0.0",
+  "sample_count": 217,
+  "metrics": {
+    "total": 217,
+    "top1_accuracy": 0.9263,
+    "top3_recall": 0.9263,
+    "human_modification_rate": 0.0737,
+    "wrong_mapping_rate": 0.0046,
+    "uncertainty_recognition_rate": 0.9583,
+    "unmappable_sample_count": 24,
+    "failure_rate": 0.0,
+    "avg_latency_ms": 0.11,
+    "avg_tokens": 0.0,
+    "by_difficulty": {
+      "synonym": {
+        "total": 104,
+        "correct": 104,
+        "accuracy": 1.0
+      },
+      "abbreviation": {
+        "total": 30,
+        "correct": 30,
+        "accuracy": 1.0
+      },
+      "mixed_lang": {
+        "total": 9,
+        "correct": 9,
+        "accuracy": 1.0
+      },
+      "fuzzy": {
+        "total": 50,
+        "correct": 36,
+        "accuracy": 0.72
+      },
+      "type_conflict": {
+        "total": 2,
+        "correct": 1,
+        "accuracy": 0.5
+      },
+      "one_to_many": {
+        "total": 1,
+        "correct": 0,
+        "accuracy": 0.0
+      },
+      "many_to_one": {
+        "total": 1,
+        "correct": 1,
+        "accuracy": 1.0
+      },
+      "unmappable": {
+        "total": 20,
+        "correct": 20,
+        "accuracy": 1.0
+      }
+    },
+    "duration_ms": 122
+  },
+  "results": [
+    {
+      "id": "crm-customer-001",
+      "difficulty": "synonym",
+      "expected": "customer_name",
+      "predicted": "customer_name",
+      "score": 1.0,
+      "top3": [
+        "customer_name"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 5,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-002",
+      "difficulty": "abbreviation",
+      "expected": "customer_name",
+      "predicted": "customer_name",
+      "score": 1.0,
+      "top3": [
+        "customer_name",
+        "customer_code",
+        "customer_tier"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 1,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-003",
+      "difficulty": "synonym",
+      "expected": "customer_name",
+      "predicted": "customer_name",
+      "score": 1.0,
+      "top3": [
+        "customer_name"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 1,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-004",
+      "difficulty": "mixed_lang",
+      "expected": "customer_name",
+      "predicted": "customer_name",
+      "score": 1.0,
+      "top3": [
+        "customer_name",
+        "customer_code",
+        "customer_tier"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 1,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-005",
+      "difficulty": "synonym",
+      "expected": "customer_name",
+      "predicted": "customer_name",
+      "score": 1.0,
+      "top3": [
+        "customer_name"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-006",
+      "difficulty": "synonym",
+      "expected": "customer_tier",
+      "predicted": "customer_tier",
+      "score": 1.0,
+      "top3": [
+        "customer_tier"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-007",
+      "difficulty": "abbreviation",
+      "expected": "customer_tier",
+      "predicted": "customer_tier",
+      "score": 1.0,
+      "top3": [
+        "customer_tier",
+        "customer_code",
+        "customer_name"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 1,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-008",
+      "difficulty": "synonym",
+      "expected": "customer_tier",
+      "predicted": "customer_tier",
+      "score": 1.0,
+      "top3": [
+        "customer_tier"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-009",
+      "difficulty": "fuzzy",
+      "expected": "customer_tier",
+      "predicted": "customer_tier",
+      "score": 1.0,
+      "top3": [
+        "customer_tier"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-010",
+      "difficulty": "synonym",
+      "expected": "phone",
+      "predicted": "phone",
+      "score": 1.0,
+      "top3": [
+        "phone"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-011",
+      "difficulty": "abbreviation",
+      "expected": "phone",
+      "predicted": "phone",
+      "score": 1.0,
+      "top3": [
+        "phone",
+        "email"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 1,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-012",
+      "difficulty": "abbreviation",
+      "expected": "phone",
+      "predicted": "phone",
+      "score": 1.0,
+      "top3": [
+        "phone"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-013",
+      "difficulty": "synonym",
+      "expected": "phone",
+      "predicted": "phone",
+      "score": 1.0,
+      "top3": [
+        "phone"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-014",
+      "difficulty": "synonym",
+      "expected": "email",
+      "predicted": "email",
+      "score": 1.0,
+      "top3": [
+        "email"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-015",
+      "difficulty": "mixed_lang",
+      "expected": "email",
+      "predicted": "email",
+      "score": 1.0,
+      "top3": [
+        "email"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-016",
+      "difficulty": "abbreviation",
+      "expected": "email",
+      "predicted": "email",
+      "score": 1.0,
+      "top3": [
+        "email",
+        "phone"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-017",
+      "difficulty": "synonym",
+      "expected": "credit_limit",
+      "predicted": "credit_limit",
+      "score": 1.0,
+      "top3": [
+        "credit_limit"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-018",
+      "difficulty": "abbreviation",
+      "expected": "credit_limit",
+      "predicted": "credit_limit",
+      "score": 1.0,
+      "top3": [
+        "credit_limit",
+        "created_date"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 1,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-019",
+      "difficulty": "synonym",
+      "expected": "credit_limit",
+      "predicted": "credit_limit",
+      "score": 1.0,
+      "top3": [
+        "credit_limit"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-020",
+      "difficulty": "synonym",
+      "expected": "created_date",
+      "predicted": "created_date",
+      "score": 1.0,
+      "top3": [
+        "created_date"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-021",
+      "difficulty": "type_conflict",
+      "expected": "created_date",
+      "predicted": "created_date",
+      "score": 0.85,
+      "top3": [
+        "created_date"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 1,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-022",
+      "difficulty": "synonym",
+      "expected": "created_date",
+      "predicted": "created_date",
+      "score": 1.0,
+      "top3": [
+        "created_date"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-023",
+      "difficulty": "synonym",
+      "expected": "region",
+      "predicted": "region",
+      "score": 1.0,
+      "top3": [
+        "region"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-024",
+      "difficulty": "fuzzy",
+      "expected": "region",
+      "predicted": "region",
+      "score": 1.0,
+      "top3": [
+        "region",
+        "phone"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 1,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-025",
+      "difficulty": "synonym",
+      "expected": "region",
+      "predicted": "region",
+      "score": 1.0,
+      "top3": [
+        "region"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-026",
+      "difficulty": "synonym",
+      "expected": "status",
+      "predicted": "status",
+      "score": 1.0,
+      "top3": [
+        "status"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-027",
+      "difficulty": "fuzzy",
+      "expected": "status",
+      "predicted": "status",
+      "score": 1.0,
+      "top3": [
+        "status"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 1,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-028",
+      "difficulty": "synonym",
+      "expected": "customer_code",
+      "predicted": "customer_code",
+      "score": 1.0,
+      "top3": [
+        "customer_code"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-029",
+      "difficulty": "abbreviation",
+      "expected": "customer_code",
+      "predicted": "customer_code",
+      "score": 1.0,
+      "top3": [
+        "customer_code",
+        "customer_name",
+        "customer_tier"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 1,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-030",
+      "difficulty": "abbreviation",
+      "expected": "customer_code",
+      "predicted": "customer_code",
+      "score": 1.0,
+      "top3": [
+        "customer_code",
+        "customer_name",
+        "customer_tier"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 1,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-031",
+      "difficulty": "mixed_lang",
+      "expected": "customer_code",
+      "predicted": "customer_code",
+      "score": 1.0,
+      "top3": [
+        "customer_code"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-032",
+      "difficulty": "fuzzy",
+      "expected": "customer_name",
+      "predicted": "customer_name",
+      "score": 0.95,
+      "top3": [
+        "customer_name"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-033",
+      "difficulty": "one_to_many",
+      "expected": "phone",
+      "predicted": null,
+      "score": 0.0,
+      "top3": [],
+      "correct": false,
+      "top3_hit": false,
+      "uncertain": true,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-034",
+      "difficulty": "many_to_one",
+      "expected": null,
+      "predicted": "phone",
+      "score": 0.64,
+      "top3": [
+        "phone"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": true,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-035",
+      "difficulty": "unmappable",
+      "expected": null,
+      "predicted": null,
+      "score": 0.0,
+      "top3": [],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": true,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-036",
+      "difficulty": "unmappable",
+      "expected": null,
+      "predicted": null,
+      "score": 0.0,
+      "top3": [],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": true,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-037",
+      "difficulty": "unmappable",
+      "expected": null,
+      "predicted": null,
+      "score": 0.0,
+      "top3": [],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": true,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-038",
+      "difficulty": "unmappable",
+      "expected": null,
+      "predicted": null,
+      "score": 0.0,
+      "top3": [],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": true,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-039",
+      "difficulty": "unmappable",
+      "expected": null,
+      "predicted": null,
+      "score": 0.0,
+      "top3": [],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": true,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-040",
+      "difficulty": "fuzzy",
+      "expected": null,
+      "predicted": null,
+      "score": 0.0,
+      "top3": [],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": true,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer_contact-041",
+      "difficulty": "synonym",
+      "expected": "contact_name",
+      "predicted": "contact_name",
+      "score": 1.0,
+      "top3": [
+        "contact_name",
+        "contact_code",
+        "is_primary"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer_contact-042",
+      "difficulty": "synonym",
+      "expected": "contact_name",
+      "predicted": "contact_name",
+      "score": 1.0,
+      "top3": [
+        "contact_name",
+        "contact_code",
+        "is_primary"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer_contact-043",
+      "difficulty": "mixed_lang",
+      "expected": "contact_name",
+      "predicted": "contact_name",
+      "score": 1.0,
+      "top3": [
+        "contact_name"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer_contact-044",
+      "difficulty": "synonym",
+      "expected": "phone",
+      "predicted": "phone",
+      "score": 1.0,
+      "top3": [
+        "phone"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer_contact-045",
+      "difficulty": "abbreviation",
+      "expected": "phone",
+      "predicted": "phone",
+      "score": 1.0,
+      "top3": [
+        "phone",
+        "email"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer_contact-046",
+      "difficulty": "synonym",
+      "expected": "email",
+      "predicted": "email",
+      "score": 1.0,
+      "top3": [
+        "email"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer_contact-047",
+      "difficulty": "synonym",
+      "expected": "title",
+      "predicted": "title",
+      "score": 1.0,
+      "top3": [
+        "title"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer_contact-048",
+      "difficulty": "synonym",
+      "expected": "title",
+      "predicted": "title",
+      "score": 1.0,
+      "top3": [
+        "title"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer_contact-049",
+      "difficulty": "synonym",
+      "expected": "department",
+      "predicted": "department",
+      "score": 1.0,
+      "top3": [
+        "department"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer_contact-050",
+      "difficulty": "abbreviation",
+      "expected": "department",
+      "predicted": "department",
+      "score": 1.0,
+      "top3": [
+        "department"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer_contact-051",
+      "difficulty": "synonym",
+      "expected": "is_primary",
+      "predicted": "is_primary",
+      "score": 0.95,
+      "top3": [
+        "is_primary",
+        "contact_name"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer_contact-052",
+      "difficulty": "mixed_lang",
+      "expected": "is_primary",
+      "predicted": "is_primary",
+      "score": 1.0,
+      "top3": [
+        "is_primary"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer_contact-053",
+      "difficulty": "synonym",
+      "expected": "is_primary",
+      "predicted": "is_primary",
+      "score": 1.0,
+      "top3": [
+        "is_primary",
+        "contact_name",
+        "contact_code"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer_contact-054",
+      "difficulty": "synonym",
+      "expected": "contact_code",
+      "predicted": "contact_code",
+      "score": 1.0,
+      "top3": [
+        "contact_code",
+        "contact_name",
+        "is_primary"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer_contact-055",
+      "difficulty": "abbreviation",
+      "expected": "contact_code",
+      "predicted": "contact_code",
+      "score": 1.0,
+      "top3": [
+        "contact_code",
+        "contact_name"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 1,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer_contact-056",
+      "difficulty": "synonym",
+      "expected": "customer_code",
+      "predicted": "customer_code",
+      "score": 1.0,
+      "top3": [
+        "customer_code"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer_contact-057",
+      "difficulty": "unmappable",
+      "expected": null,
+      "predicted": null,
+      "score": 0.0,
+      "top3": [],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": true,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer_contact-058",
+      "difficulty": "unmappable",
+      "expected": null,
+      "predicted": null,
+      "score": 0.0,
+      "top3": [],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": true,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "manufacturing-material-059",
+      "difficulty": "synonym",
+      "expected": "material_code",
+      "predicted": "material_code",
+      "score": 1.0,
+      "top3": [
+        "material_code"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "manufacturing-material-060",
+      "difficulty": "abbreviation",
+      "expected": "material_code",
+      "predicted": "material_code",
+      "score": 1.0,
+      "top3": [
+        "material_code",
+        "material_name"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "manufacturing-material-061",
+      "difficulty": "synonym",
+      "expected": "material_code",
+      "predicted": "material_code",
+      "score": 1.0,
+      "top3": [
+        "material_code"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "manufacturing-material-062",
+      "difficulty": "synonym",
+      "expected": "material_name",
+      "predicted": "material_name",
+      "score": 1.0,
+      "top3": [
+        "material_name"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "manufacturing-material-063",
+      "difficulty": "synonym",
+      "expected": "material_name",
+      "predicted": "material_name",
+      "score": 1.0,
+      "top3": [
+        "material_name"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "manufacturing-material-064",
+      "difficulty": "synonym",
+      "expected": "spec",
+      "predicted": "spec",
+      "score": 1.0,
+      "top3": [
+        "spec"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "manufacturing-material-065",
+      "difficulty": "synonym",
+      "expected": "spec",
+      "predicted": "spec",
+      "score": 1.0,
+      "top3": [
+        "spec"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "manufacturing-material-066",
+      "difficulty": "synonym",
+      "expected": "uom",
+      "predicted": "uom",
+      "score": 1.0,
+      "top3": [
+        "uom"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "manufacturing-material-067",
+      "difficulty": "mixed_lang",
+      "expected": "uom",
+      "predicted": "uom",
+      "score": 1.0,
+      "top3": [
+        "uom",
+        "unit_cost"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "manufacturing-material-068",
+      "difficulty": "synonym",
+      "expected": "uom",
+      "predicted": "uom",
+      "score": 1.0,
+      "top3": [
+        "uom"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "manufacturing-material-069",
+      "difficulty": "synonym",
+      "expected": "category",
+      "predicted": "category",
+      "score": 1.0,
+      "top3": [
+        "category"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "manufacturing-material-070",
+      "difficulty": "fuzzy",
+      "expected": "category",
+      "predicted": "category",
+      "score": 1.0,
+      "top3": [
+        "category"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "manufacturing-material-071",
+      "difficulty": "synonym",
+      "expected": "unit_cost",
+      "predicted": "unit_cost",
+      "score": 1.0,
+      "top3": [
+        "unit_cost"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "manufacturing-material-072",
+      "difficulty": "fuzzy",
+      "expected": "unit_cost",
+      "predicted": "unit_cost",
+      "score": 1.0,
+      "top3": [
+        "unit_cost"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "manufacturing-material-073",
+      "difficulty": "abbreviation",
+      "expected": "unit_cost",
+      "predicted": "unit_cost",
+      "score": 1.0,
+      "top3": [
+        "unit_cost"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "manufacturing-material-074",
+      "difficulty": "synonym",
+      "expected": "supplier_code",
+      "predicted": "supplier_code",
+      "score": 1.0,
+      "top3": [
+        "supplier_code"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "manufacturing-material-075",
+      "difficulty": "abbreviation",
+      "expected": "supplier_code",
+      "predicted": "supplier_code",
+      "score": 1.0,
+      "top3": [
+        "supplier_code"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "manufacturing-material-076",
+      "difficulty": "unmappable",
+      "expected": null,
+      "predicted": null,
+      "score": 0.0,
+      "top3": [],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": true,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "manufacturing-product-077",
+      "difficulty": "synonym",
+      "expected": "product_code",
+      "predicted": "product_code",
+      "score": 1.0,
+      "top3": [
+        "product_code"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "manufacturing-product-078",
+      "difficulty": "abbreviation",
+      "expected": "product_code",
+      "predicted": "product_code",
+      "score": 1.0,
+      "top3": [
+        "product_code",
+        "product_name"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "manufacturing-product-079",
+      "difficulty": "synonym",
+      "expected": "product_name",
+      "predicted": "product_name",
+      "score": 1.0,
+      "top3": [
+        "product_name"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "manufacturing-product-080",
+      "difficulty": "synonym",
+      "expected": "model",
+      "predicted": "model",
+      "score": 1.0,
+      "top3": [
+        "model"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "manufacturing-product-081",
+      "difficulty": "mixed_lang",
+      "expected": "model",
+      "predicted": "model",
+      "score": 1.0,
+      "top3": [
+        "model"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "manufacturing-product-082",
+      "difficulty": "synonym",
+      "expected": "material_code",
+      "predicted": "material_code",
+      "score": 1.0,
+      "top3": [
+        "material_code"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "manufacturing-product-083",
+      "difficulty": "synonym",
+      "expected": "standard_cost",
+      "predicted": "standard_cost",
+      "score": 1.0,
+      "top3": [
+        "standard_cost"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "manufacturing-product-084",
+      "difficulty": "synonym",
+      "expected": "status",
+      "predicted": "status",
+      "score": 1.0,
+      "top3": [
+        "status"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "manufacturing-product-085",
+      "difficulty": "unmappable",
+      "expected": null,
+      "predicted": null,
+      "score": 0.0,
+      "top3": [],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": true,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "manufacturing-bom-086",
+      "difficulty": "synonym",
+      "expected": "bom_id",
+      "predicted": "bom_id",
+      "score": 1.0,
+      "top3": [
+        "bom_id",
+        "level"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "manufacturing-bom-087",
+      "difficulty": "abbreviation",
+      "expected": "bom_id",
+      "predicted": "bom_id",
+      "score": 1.0,
+      "top3": [
+        "bom_id"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "manufacturing-bom-088",
+      "difficulty": "synonym",
+      "expected": "parent_code",
+      "predicted": "parent_code",
+      "score": 1.0,
+      "top3": [
+        "parent_code",
+        "child_code"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "manufacturing-bom-089",
+      "difficulty": "abbreviation",
+      "expected": "parent_code",
+      "predicted": "parent_code",
+      "score": 1.0,
+      "top3": [
+        "parent_code"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "manufacturing-bom-090",
+      "difficulty": "synonym",
+      "expected": "child_code",
+      "predicted": "child_code",
+      "score": 1.0,
+      "top3": [
+        "child_code",
+        "parent_code"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "manufacturing-bom-091",
+      "difficulty": "abbreviation",
+      "expected": "child_code",
+      "predicted": "child_code",
+      "score": 1.0,
+      "top3": [
+        "child_code"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "manufacturing-bom-092",
+      "difficulty": "synonym",
+      "expected": "quantity",
+      "predicted": "quantity",
+      "score": 1.0,
+      "top3": [
+        "quantity"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "manufacturing-bom-093",
+      "difficulty": "abbreviation",
+      "expected": "quantity",
+      "predicted": "quantity",
+      "score": 1.0,
+      "top3": [
+        "quantity"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "manufacturing-bom-094",
+      "difficulty": "synonym",
+      "expected": "level",
+      "predicted": "level",
+      "score": 1.0,
+      "top3": [
+        "level"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "manufacturing-bom-095",
+      "difficulty": "synonym",
+      "expected": "scrap_rate",
+      "predicted": "scrap_rate",
+      "score": 1.0,
+      "top3": [
+        "scrap_rate"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "manufacturing-bom-096",
+      "difficulty": "unmappable",
+      "expected": null,
+      "predicted": null,
+      "score": 0.0,
+      "top3": [],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": true,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "ecommerce-product-097",
+      "difficulty": "synonym",
+      "expected": "product_id",
+      "predicted": "product_id",
+      "score": 1.0,
+      "top3": [
+        "product_id"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "ecommerce-product-098",
+      "difficulty": "mixed_lang",
+      "expected": "product_id",
+      "predicted": "product_id",
+      "score": 1.0,
+      "top3": [
+        "product_id"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "ecommerce-product-099",
+      "difficulty": "synonym",
+      "expected": "title",
+      "predicted": "title",
+      "score": 1.0,
+      "top3": [
+        "title"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "ecommerce-product-100",
+      "difficulty": "synonym",
+      "expected": "title",
+      "predicted": "title",
+      "score": 1.0,
+      "top3": [
+        "title"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "ecommerce-product-101",
+      "difficulty": "synonym",
+      "expected": "category",
+      "predicted": "category",
+      "score": 1.0,
+      "top3": [
+        "category"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "ecommerce-product-102",
+      "difficulty": "synonym",
+      "expected": "brand",
+      "predicted": "brand",
+      "score": 1.0,
+      "top3": [
+        "brand"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "ecommerce-product-103",
+      "difficulty": "synonym",
+      "expected": "status",
+      "predicted": "status",
+      "score": 1.0,
+      "top3": [
+        "status"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "ecommerce-product-104",
+      "difficulty": "unmappable",
+      "expected": null,
+      "predicted": null,
+      "score": 0.0,
+      "top3": [],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": true,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "ecommerce-sku-105",
+      "difficulty": "synonym",
+      "expected": "sku_code",
+      "predicted": "sku_code",
+      "score": 1.0,
+      "top3": [
+        "sku_code"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "ecommerce-sku-106",
+      "difficulty": "abbreviation",
+      "expected": "sku_code",
+      "predicted": "sku_code",
+      "score": 1.0,
+      "top3": [
+        "sku_code"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "ecommerce-sku-107",
+      "difficulty": "synonym",
+      "expected": "sku_code",
+      "predicted": "sku_code",
+      "score": 1.0,
+      "top3": [
+        "sku_code"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "ecommerce-sku-108",
+      "difficulty": "synonym",
+      "expected": "product_id",
+      "predicted": "product_id",
+      "score": 1.0,
+      "top3": [
+        "product_id"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "ecommerce-sku-109",
+      "difficulty": "synonym",
+      "expected": "spec_values",
+      "predicted": "spec_values",
+      "score": 1.0,
+      "top3": [
+        "spec_values"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "ecommerce-sku-110",
+      "difficulty": "abbreviation",
+      "expected": "price",
+      "predicted": "price",
+      "score": 1.0,
+      "top3": [
+        "price"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "ecommerce-sku-111",
+      "difficulty": "synonym",
+      "expected": "stock",
+      "predicted": "stock",
+      "score": 1.0,
+      "top3": [
+        "stock"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "ecommerce-sku-112",
+      "difficulty": "synonym",
+      "expected": "barcode",
+      "predicted": "barcode",
+      "score": 1.0,
+      "top3": [
+        "barcode"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "ecommerce-sku-113",
+      "difficulty": "unmappable",
+      "expected": null,
+      "predicted": null,
+      "score": 0.0,
+      "top3": [],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": true,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "ecommerce-order-114",
+      "difficulty": "synonym",
+      "expected": "order_no",
+      "predicted": "order_no",
+      "score": 1.0,
+      "top3": [
+        "order_no"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "ecommerce-order-115",
+      "difficulty": "abbreviation",
+      "expected": "order_no",
+      "predicted": "order_no",
+      "score": 1.0,
+      "top3": [
+        "order_no",
+        "order_time"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "ecommerce-order-116",
+      "difficulty": "synonym",
+      "expected": "customer_ref",
+      "predicted": "customer_ref",
+      "score": 1.0,
+      "top3": [
+        "customer_ref"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "ecommerce-order-117",
+      "difficulty": "abbreviation",
+      "expected": "customer_ref",
+      "predicted": "customer_ref",
+      "score": 1.0,
+      "top3": [
+        "customer_ref"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "ecommerce-order-118",
+      "difficulty": "synonym",
+      "expected": "order_time",
+      "predicted": "order_time",
+      "score": 1.0,
+      "top3": [
+        "order_time"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "ecommerce-order-119",
+      "difficulty": "synonym",
+      "expected": "total_amount",
+      "predicted": "total_amount",
+      "score": 1.0,
+      "top3": [
+        "total_amount"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "ecommerce-order-120",
+      "difficulty": "synonym",
+      "expected": "currency",
+      "predicted": "currency",
+      "score": 1.0,
+      "top3": [
+        "currency"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "ecommerce-order-121",
+      "difficulty": "synonym",
+      "expected": "status",
+      "predicted": "status",
+      "score": 1.0,
+      "top3": [
+        "status"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "ecommerce-order-122",
+      "difficulty": "unmappable",
+      "expected": null,
+      "predicted": null,
+      "score": 0.0,
+      "top3": [],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": true,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "ecommerce-order_item-123",
+      "difficulty": "synonym",
+      "expected": "item_id",
+      "predicted": "item_id",
+      "score": 1.0,
+      "top3": [
+        "item_id"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "ecommerce-order_item-124",
+      "difficulty": "abbreviation",
+      "expected": "item_id",
+      "predicted": "item_id",
+      "score": 1.0,
+      "top3": [
+        "item_id"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "ecommerce-order_item-125",
+      "difficulty": "synonym",
+      "expected": "order_no",
+      "predicted": "order_no",
+      "score": 1.0,
+      "top3": [
+        "order_no"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "ecommerce-order_item-126",
+      "difficulty": "synonym",
+      "expected": "sku_code",
+      "predicted": "sku_code",
+      "score": 1.0,
+      "top3": [
+        "sku_code"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "ecommerce-order_item-127",
+      "difficulty": "synonym",
+      "expected": "quantity",
+      "predicted": "quantity",
+      "score": 1.0,
+      "top3": [
+        "quantity"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "ecommerce-order_item-128",
+      "difficulty": "synonym",
+      "expected": "unit_price",
+      "predicted": "unit_price",
+      "score": 1.0,
+      "top3": [
+        "unit_price"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "ecommerce-order_item-129",
+      "difficulty": "synonym",
+      "expected": "amount",
+      "predicted": "amount",
+      "score": 1.0,
+      "top3": [
+        "amount"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "ecommerce-order_item-130",
+      "difficulty": "unmappable",
+      "expected": null,
+      "predicted": "amount",
+      "score": 0.667,
+      "top3": [
+        "amount"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": true,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "marketing-influencer-131",
+      "difficulty": "synonym",
+      "expected": "influencer_id",
+      "predicted": "influencer_id",
+      "score": 1.0,
+      "top3": [
+        "influencer_id"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "marketing-influencer-132",
+      "difficulty": "abbreviation",
+      "expected": "influencer_id",
+      "predicted": "influencer_id",
+      "score": 1.0,
+      "top3": [
+        "influencer_id"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "marketing-influencer-133",
+      "difficulty": "synonym",
+      "expected": "name",
+      "predicted": "name",
+      "score": 1.0,
+      "top3": [
+        "name"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "marketing-influencer-134",
+      "difficulty": "synonym",
+      "expected": "name",
+      "predicted": "name",
+      "score": 1.0,
+      "top3": [
+        "name"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "marketing-influencer-135",
+      "difficulty": "synonym",
+      "expected": "tier",
+      "predicted": "tier",
+      "score": 1.0,
+      "top3": [
+        "tier"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "marketing-influencer-136",
+      "difficulty": "synonym",
+      "expected": "category",
+      "predicted": "category",
+      "score": 1.0,
+      "top3": [
+        "category"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "marketing-influencer-137",
+      "difficulty": "synonym",
+      "expected": "region",
+      "predicted": "region",
+      "score": 1.0,
+      "top3": [
+        "region"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "marketing-influencer-138",
+      "difficulty": "synonym",
+      "expected": "contact_email",
+      "predicted": "contact_email",
+      "score": 1.0,
+      "top3": [
+        "contact_email"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "marketing-influencer-139",
+      "difficulty": "unmappable",
+      "expected": null,
+      "predicted": null,
+      "score": 0.0,
+      "top3": [],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": true,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "marketing-social_account-140",
+      "difficulty": "synonym",
+      "expected": "account_id",
+      "predicted": "account_id",
+      "score": 1.0,
+      "top3": [
+        "account_id",
+        "handle"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "marketing-social_account-141",
+      "difficulty": "abbreviation",
+      "expected": "account_id",
+      "predicted": "account_id",
+      "score": 1.0,
+      "top3": [
+        "account_id"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "marketing-social_account-142",
+      "difficulty": "synonym",
+      "expected": "influencer_id",
+      "predicted": "influencer_id",
+      "score": 1.0,
+      "top3": [
+        "influencer_id"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "marketing-social_account-143",
+      "difficulty": "synonym",
+      "expected": "platform",
+      "predicted": "platform",
+      "score": 1.0,
+      "top3": [
+        "platform"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "marketing-social_account-144",
+      "difficulty": "synonym",
+      "expected": "handle",
+      "predicted": "handle",
+      "score": 1.0,
+      "top3": [
+        "handle"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "marketing-social_account-145",
+      "difficulty": "synonym",
+      "expected": "followers",
+      "predicted": "followers",
+      "score": 1.0,
+      "top3": [
+        "followers"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "marketing-social_account-146",
+      "difficulty": "synonym",
+      "expected": "engagement_rate",
+      "predicted": "engagement_rate",
+      "score": 1.0,
+      "top3": [
+        "engagement_rate"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "marketing-social_account-147",
+      "difficulty": "unmappable",
+      "expected": null,
+      "predicted": null,
+      "score": 0.0,
+      "top3": [],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": true,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "marketing-campaign-148",
+      "difficulty": "synonym",
+      "expected": "campaign_id",
+      "predicted": "campaign_id",
+      "score": 1.0,
+      "top3": [
+        "campaign_id"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "marketing-campaign-149",
+      "difficulty": "abbreviation",
+      "expected": "campaign_id",
+      "predicted": "campaign_id",
+      "score": 1.0,
+      "top3": [
+        "campaign_id",
+        "name"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "marketing-campaign-150",
+      "difficulty": "synonym",
+      "expected": "brand",
+      "predicted": "brand",
+      "score": 1.0,
+      "top3": [
+        "brand"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "marketing-campaign-151",
+      "difficulty": "synonym",
+      "expected": "name",
+      "predicted": "name",
+      "score": 1.0,
+      "top3": [
+        "name"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "marketing-campaign-152",
+      "difficulty": "synonym",
+      "expected": "start_date",
+      "predicted": "start_date",
+      "score": 1.0,
+      "top3": [
+        "start_date"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "marketing-campaign-153",
+      "difficulty": "synonym",
+      "expected": "end_date",
+      "predicted": "end_date",
+      "score": 1.0,
+      "top3": [
+        "end_date"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "marketing-campaign-154",
+      "difficulty": "synonym",
+      "expected": "budget",
+      "predicted": "budget",
+      "score": 1.0,
+      "top3": [
+        "budget"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "marketing-campaign-155",
+      "difficulty": "unmappable",
+      "expected": null,
+      "predicted": null,
+      "score": 0.0,
+      "top3": [],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": true,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "marketing-collaboration-156",
+      "difficulty": "synonym",
+      "expected": "collaboration_id",
+      "predicted": "collaboration_id",
+      "score": 1.0,
+      "top3": [
+        "collaboration_id"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "marketing-collaboration-157",
+      "difficulty": "synonym",
+      "expected": "campaign_id",
+      "predicted": "campaign_id",
+      "score": 1.0,
+      "top3": [
+        "campaign_id"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "marketing-collaboration-158",
+      "difficulty": "synonym",
+      "expected": "influencer_id",
+      "predicted": "influencer_id",
+      "score": 1.0,
+      "top3": [
+        "influencer_id"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "marketing-collaboration-159",
+      "difficulty": "synonym",
+      "expected": "fee",
+      "predicted": "fee",
+      "score": 1.0,
+      "top3": [
+        "fee"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "marketing-collaboration-160",
+      "difficulty": "synonym",
+      "expected": "status",
+      "predicted": "status",
+      "score": 1.0,
+      "top3": [
+        "status"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "marketing-performance-161",
+      "difficulty": "synonym",
+      "expected": "record_id",
+      "predicted": "record_id",
+      "score": 1.0,
+      "top3": [
+        "record_id"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "marketing-performance-162",
+      "difficulty": "synonym",
+      "expected": "collaboration_id",
+      "predicted": "collaboration_id",
+      "score": 1.0,
+      "top3": [
+        "collaboration_id"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "marketing-performance-163",
+      "difficulty": "synonym",
+      "expected": "impressions",
+      "predicted": "impressions",
+      "score": 1.0,
+      "top3": [
+        "impressions"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "marketing-performance-164",
+      "difficulty": "synonym",
+      "expected": "clicks",
+      "predicted": "clicks",
+      "score": 1.0,
+      "top3": [
+        "clicks"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "marketing-performance-165",
+      "difficulty": "synonym",
+      "expected": "conversions",
+      "predicted": "conversions",
+      "score": 1.0,
+      "top3": [
+        "conversions"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "marketing-performance-166",
+      "difficulty": "synonym",
+      "expected": "revenue",
+      "predicted": "revenue",
+      "score": 1.0,
+      "top3": [
+        "revenue"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "marketing-performance-167",
+      "difficulty": "unmappable",
+      "expected": null,
+      "predicted": null,
+      "score": 0.0,
+      "top3": [],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": true,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-168",
+      "difficulty": "fuzzy",
+      "expected": "customer_name",
+      "predicted": "customer_name",
+      "score": 0.667,
+      "top3": [
+        "customer_name"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": true,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-169",
+      "difficulty": "fuzzy",
+      "expected": "customer_code",
+      "predicted": "customer_code",
+      "score": 0.667,
+      "top3": [
+        "customer_code"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": true,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-170",
+      "difficulty": "abbreviation",
+      "expected": "customer_name",
+      "predicted": "customer_name",
+      "score": 0.875,
+      "top3": [
+        "customer_name",
+        "customer_code",
+        "customer_tier"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 1,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-171",
+      "difficulty": "fuzzy",
+      "expected": "customer_name",
+      "predicted": "customer_name",
+      "score": 0.96,
+      "top3": [
+        "customer_name",
+        "customer_code",
+        "customer_tier"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 1,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-172",
+      "difficulty": "fuzzy",
+      "expected": "phone",
+      "predicted": null,
+      "score": 0.0,
+      "top3": [],
+      "correct": false,
+      "top3_hit": false,
+      "uncertain": true,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-173",
+      "difficulty": "fuzzy",
+      "expected": "phone",
+      "predicted": "phone",
+      "score": 0.95,
+      "top3": [
+        "phone"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 1,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-174",
+      "difficulty": "abbreviation",
+      "expected": "phone",
+      "predicted": "phone",
+      "score": 0.95,
+      "top3": [
+        "phone"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 1,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-175",
+      "difficulty": "mixed_lang",
+      "expected": "email",
+      "predicted": "email",
+      "score": 0.95,
+      "top3": [
+        "email"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 1,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-176",
+      "difficulty": "abbreviation",
+      "expected": "email",
+      "predicted": "email",
+      "score": 0.95,
+      "top3": [
+        "email"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 1,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-177",
+      "difficulty": "fuzzy",
+      "expected": "credit_limit",
+      "predicted": "credit_limit",
+      "score": 0.75,
+      "top3": [
+        "credit_limit"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-178",
+      "difficulty": "type_conflict",
+      "expected": "created_date",
+      "predicted": null,
+      "score": 0.0,
+      "top3": [],
+      "correct": false,
+      "top3_hit": false,
+      "uncertain": true,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-179",
+      "difficulty": "fuzzy",
+      "expected": "created_date",
+      "predicted": null,
+      "score": 0.0,
+      "top3": [],
+      "correct": false,
+      "top3_hit": false,
+      "uncertain": true,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-180",
+      "difficulty": "fuzzy",
+      "expected": "region",
+      "predicted": "region",
+      "score": 0.667,
+      "top3": [
+        "region"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": true,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-181",
+      "difficulty": "fuzzy",
+      "expected": "status",
+      "predicted": "status",
+      "score": 0.95,
+      "top3": [
+        "status",
+        "customer_code"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-182",
+      "difficulty": "fuzzy",
+      "expected": "customer_code",
+      "predicted": "customer_code",
+      "score": 0.95,
+      "top3": [
+        "customer_code"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-183",
+      "difficulty": "fuzzy",
+      "expected": "customer_tier",
+      "predicted": null,
+      "score": 0.0,
+      "top3": [],
+      "correct": false,
+      "top3_hit": false,
+      "uncertain": true,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-184",
+      "difficulty": "fuzzy",
+      "expected": "customer_tier",
+      "predicted": null,
+      "score": 0.0,
+      "top3": [],
+      "correct": false,
+      "top3_hit": false,
+      "uncertain": true,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-185",
+      "difficulty": "fuzzy",
+      "expected": null,
+      "predicted": "created_date",
+      "score": 0.667,
+      "top3": [
+        "created_date"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": true,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer-186",
+      "difficulty": "unmappable",
+      "expected": null,
+      "predicted": null,
+      "score": 0.0,
+      "top3": [],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": true,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer_contact-187",
+      "difficulty": "fuzzy",
+      "expected": "contact_name",
+      "predicted": "contact_name",
+      "score": 0.667,
+      "top3": [
+        "contact_name"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": true,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer_contact-188",
+      "difficulty": "fuzzy",
+      "expected": "customer_code",
+      "predicted": null,
+      "score": 0.0,
+      "top3": [],
+      "correct": false,
+      "top3_hit": false,
+      "uncertain": true,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "crm-customer_contact-189",
+      "difficulty": "fuzzy",
+      "expected": "phone",
+      "predicted": "phone",
+      "score": 0.95,
+      "top3": [
+        "phone"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "manufacturing-material-190",
+      "difficulty": "fuzzy",
+      "expected": "material_name",
+      "predicted": "material_name",
+      "score": 0.667,
+      "top3": [
+        "material_name"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": true,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "manufacturing-material-191",
+      "difficulty": "fuzzy",
+      "expected": null,
+      "predicted": "supplier_code",
+      "score": 1.0,
+      "top3": [
+        "supplier_code"
+      ],
+      "correct": false,
+      "top3_hit": false,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "manufacturing-material-192",
+      "difficulty": "fuzzy",
+      "expected": "unit_cost",
+      "predicted": "uom",
+      "score": 0.6,
+      "top3": [
+        "uom"
+      ],
+      "correct": false,
+      "top3_hit": false,
+      "uncertain": true,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "manufacturing-bom-193",
+      "difficulty": "fuzzy",
+      "expected": "parent_code",
+      "predicted": "parent_code",
+      "score": 0.95,
+      "top3": [
+        "parent_code"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "manufacturing-bom-194",
+      "difficulty": "fuzzy",
+      "expected": "child_code",
+      "predicted": "child_code",
+      "score": 0.857,
+      "top3": [
+        "child_code"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "manufacturing-bom-195",
+      "difficulty": "fuzzy",
+      "expected": "quantity",
+      "predicted": "quantity",
+      "score": 0.667,
+      "top3": [
+        "quantity"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": true,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "manufacturing-bom-196",
+      "difficulty": "fuzzy",
+      "expected": "level",
+      "predicted": "level",
+      "score": 0.95,
+      "top3": [
+        "level",
+        "bom_id"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "manufacturing-bom-197",
+      "difficulty": "fuzzy",
+      "expected": "scrap_rate",
+      "predicted": null,
+      "score": 0.0,
+      "top3": [],
+      "correct": false,
+      "top3_hit": false,
+      "uncertain": true,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "ecommerce-sku-198",
+      "difficulty": "fuzzy",
+      "expected": "sku_code",
+      "predicted": "sku_code",
+      "score": 0.75,
+      "top3": [
+        "sku_code",
+        "product_id"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "ecommerce-sku-199",
+      "difficulty": "fuzzy",
+      "expected": "price",
+      "predicted": "price",
+      "score": 0.8,
+      "top3": [
+        "price"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "ecommerce-sku-200",
+      "difficulty": "fuzzy",
+      "expected": "stock",
+      "predicted": "stock",
+      "score": 0.667,
+      "top3": [
+        "stock"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": true,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "ecommerce-sku-201",
+      "difficulty": "fuzzy",
+      "expected": "barcode",
+      "predicted": "barcode",
+      "score": 0.667,
+      "top3": [
+        "barcode"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": true,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "ecommerce-order-202",
+      "difficulty": "fuzzy",
+      "expected": "order_time",
+      "predicted": null,
+      "score": 0.0,
+      "top3": [],
+      "correct": false,
+      "top3_hit": false,
+      "uncertain": true,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "ecommerce-order-203",
+      "difficulty": "fuzzy",
+      "expected": "total_amount",
+      "predicted": "total_amount",
+      "score": 0.667,
+      "top3": [
+        "total_amount"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": true,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "ecommerce-order-204",
+      "difficulty": "fuzzy",
+      "expected": "currency",
+      "predicted": null,
+      "score": 0.0,
+      "top3": [],
+      "correct": false,
+      "top3_hit": false,
+      "uncertain": true,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "marketing-influencer-205",
+      "difficulty": "fuzzy",
+      "expected": "name",
+      "predicted": "name",
+      "score": 0.75,
+      "top3": [
+        "name"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "marketing-social_account-206",
+      "difficulty": "fuzzy",
+      "expected": "followers",
+      "predicted": "followers",
+      "score": 0.95,
+      "top3": [
+        "followers"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "marketing-social_account-207",
+      "difficulty": "fuzzy",
+      "expected": "engagement_rate",
+      "predicted": "engagement_rate",
+      "score": 1.0,
+      "top3": [
+        "engagement_rate"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "marketing-social_account-208",
+      "difficulty": "fuzzy",
+      "expected": "platform",
+      "predicted": "platform",
+      "score": 0.667,
+      "top3": [
+        "platform"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": true,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "marketing-social_account-209",
+      "difficulty": "unmappable",
+      "expected": null,
+      "predicted": "platform",
+      "score": 0.667,
+      "top3": [
+        "platform",
+        "handle"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": true,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "marketing-campaign-210",
+      "difficulty": "fuzzy",
+      "expected": "budget",
+      "predicted": "budget",
+      "score": 0.667,
+      "top3": [
+        "budget"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": true,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "marketing-campaign-211",
+      "difficulty": "fuzzy",
+      "expected": "start_date",
+      "predicted": null,
+      "score": 0.0,
+      "top3": [],
+      "correct": false,
+      "top3_hit": false,
+      "uncertain": true,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "marketing-campaign-212",
+      "difficulty": "fuzzy",
+      "expected": "end_date",
+      "predicted": null,
+      "score": 0.0,
+      "top3": [],
+      "correct": false,
+      "top3_hit": false,
+      "uncertain": true,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "marketing-collaboration-213",
+      "difficulty": "fuzzy",
+      "expected": "fee",
+      "predicted": null,
+      "score": 0.0,
+      "top3": [],
+      "correct": false,
+      "top3_hit": false,
+      "uncertain": true,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "marketing-performance-214",
+      "difficulty": "fuzzy",
+      "expected": "impressions",
+      "predicted": "impressions",
+      "score": 0.8,
+      "top3": [
+        "impressions"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "marketing-performance-215",
+      "difficulty": "fuzzy",
+      "expected": "clicks",
+      "predicted": "clicks",
+      "score": 0.667,
+      "top3": [
+        "clicks"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": true,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "marketing-performance-216",
+      "difficulty": "fuzzy",
+      "expected": "conversions",
+      "predicted": "conversions",
+      "score": 0.75,
+      "top3": [
+        "conversions"
+      ],
+      "correct": true,
+      "top3_hit": true,
+      "uncertain": false,
+      "latency_ms": 0,
+      "tokens": 0
+    },
+    {
+      "id": "marketing-performance-217",
+      "difficulty": "fuzzy",
+      "expected": "revenue",
+      "predicted": null,
+      "score": 0.0,
+      "top3": [],
+      "correct": false,
+      "top3_hit": false,
+      "uncertain": true,
+      "latency_ms": 0,
+      "tokens": 0
+    }
+  ],
+  "disclaimer": "当前为确定性基线（名称/类型/同义词/样例规则），不是大模型结果；仅用于离线回归与降级路径验证。"
+}

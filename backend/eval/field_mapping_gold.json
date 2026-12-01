@@ -1,0 +1,3070 @@
+{
+  "version": "1.0.0",
+  "description": "人工标注的字段映射评测集，覆盖同义/中英混合/缩写/模糊/类型冲突/一对多/多对一/不可判断。",
+  "labeling_rule": "expected 由人工依据字段语义与目标 Schema 定义确定；无法判断的标注为 null，用于评估不确定识别能力。",
+  "samples": [
+    {
+      "id": "crm-customer-001",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "客户名称",
+      "source_type": "string",
+      "samples": [
+        "上海恒信科技有限公司",
+        "北京博远贸易"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "customer_name",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-002",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "cust_name",
+      "source_type": "string",
+      "samples": [
+        "Hengxin Tech",
+        "Boyo Trade"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "customer_name",
+      "difficulty": "abbreviation",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-003",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "client_name",
+      "source_type": "string",
+      "samples": [
+        "ACME Ltd",
+        "Globex"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "customer_name",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-004",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "CUSTOMER_NAME",
+      "source_type": "string",
+      "samples": [
+        "ACME",
+        "Initech"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "customer_name",
+      "difficulty": "mixed_lang",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-005",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "公司名称",
+      "source_type": "string",
+      "samples": [
+        "杭州云启科技有限公司"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "customer_name",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-006",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "客户等级",
+      "source_type": "enum",
+      "samples": [
+        "KA",
+        "VIP",
+        "NORMAL"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "customer_tier",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-007",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "cust_type",
+      "source_type": "enum",
+      "samples": [
+        "KA",
+        "NORMAL",
+        "VIP"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "customer_tier",
+      "difficulty": "abbreviation",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-008",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "客户级别",
+      "source_type": "enum",
+      "samples": [
+        "战略客户",
+        "普通客户"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "customer_tier",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-009",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "level",
+      "source_type": "enum",
+      "samples": [
+        "A",
+        "B",
+        "C"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "customer_tier",
+      "difficulty": "fuzzy",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-010",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "联系电话",
+      "source_type": "phone",
+      "samples": [
+        "13800001234",
+        "13900005678"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "phone",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-011",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "mobile",
+      "source_type": "phone",
+      "samples": [
+        "13800001234"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "phone",
+      "difficulty": "abbreviation",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-012",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "tel",
+      "source_type": "phone",
+      "samples": [
+        "021-88886666"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "phone",
+      "difficulty": "abbreviation",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-013",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "手机号",
+      "source_type": "phone",
+      "samples": [
+        "13800001234"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "phone",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-014",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "电子邮箱",
+      "source_type": "email",
+      "samples": [
+        "a@example.com"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "email",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-015",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "email",
+      "source_type": "email",
+      "samples": [
+        "cfo@example.com"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "email",
+      "difficulty": "mixed_lang",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-016",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "mail",
+      "source_type": "email",
+      "samples": [
+        "ops@example.com"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "email",
+      "difficulty": "abbreviation",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-017",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "信用额度",
+      "source_type": "decimal",
+      "samples": [
+        "¥12,000.00",
+        "5000"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "credit_limit",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-018",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "credit",
+      "source_type": "decimal",
+      "samples": [
+        "10000"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "credit_limit",
+      "difficulty": "abbreviation",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-019",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "授信额度",
+      "source_type": "decimal",
+      "samples": [
+        "USD 1,000.00"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "credit_limit",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-020",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "创建日期",
+      "source_type": "date",
+      "samples": [
+        "2023-01-05",
+        "2023/02/11"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "created_date",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-021",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "created_at",
+      "source_type": "datetime",
+      "samples": [
+        "2023-01-05 10:00:00"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "created_date",
+      "difficulty": "type_conflict",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-022",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "注册日期",
+      "source_type": "date",
+      "samples": [
+        "20220101"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "created_date",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-023",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "地区",
+      "source_type": "string",
+      "samples": [
+        "上海",
+        "北京"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "region",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-024",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "province",
+      "source_type": "string",
+      "samples": [
+        "Zhejiang",
+        "Jiangsu"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "region",
+      "difficulty": "fuzzy",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-025",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "省份",
+      "source_type": "string",
+      "samples": [
+        "浙江",
+        "江苏"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "region",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-026",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "状态",
+      "source_type": "enum",
+      "samples": [
+        "ACTIVE",
+        "INACTIVE"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "status",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-027",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "state",
+      "source_type": "enum",
+      "samples": [
+        "active",
+        "closed"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "status",
+      "difficulty": "fuzzy",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-028",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "客户编号",
+      "source_type": "string",
+      "samples": [
+        "C000001",
+        "C-12"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "customer_code",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-029",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "cust_code",
+      "source_type": "string",
+      "samples": [
+        "CUST000012"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "customer_code",
+      "difficulty": "abbreviation",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-030",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "customer_no",
+      "source_type": "string",
+      "samples": [
+        "000123"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "customer_code",
+      "difficulty": "abbreviation",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-031",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "客户ID",
+      "source_type": "string",
+      "samples": [
+        "C000009"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "customer_code",
+      "difficulty": "mixed_lang",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-032",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "客户名称全称",
+      "source_type": "string",
+      "samples": [
+        "上海恒信科技有限公司"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "customer_name",
+      "difficulty": "fuzzy",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-033",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "联系方式",
+      "source_type": "string",
+      "samples": [
+        "13800001234 / a@example.com"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "phone",
+      "difficulty": "one_to_many",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-034",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "联系人及电话",
+      "source_type": "string",
+      "samples": [
+        "王伟 13800001234"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": null,
+      "difficulty": "many_to_one",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-035",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "备注",
+      "source_type": "string",
+      "samples": [
+        "长期合作客户"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": null,
+      "difficulty": "unmappable",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-036",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "是否删除",
+      "source_type": "boolean",
+      "samples": [
+        "false",
+        "true"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": null,
+      "difficulty": "unmappable",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-037",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "内部标记",
+      "source_type": "string",
+      "samples": [
+        "A1",
+        "B2"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": null,
+      "difficulty": "unmappable",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-038",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "开户行",
+      "source_type": "string",
+      "samples": [
+        "招商银行上海分行"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": null,
+      "difficulty": "unmappable",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-039",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "纳税人识别号",
+      "source_type": "string",
+      "samples": [
+        "91310000MA1K3XYZ"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": null,
+      "difficulty": "unmappable",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-040",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "联系方式说明",
+      "source_type": "string",
+      "samples": [
+        "工作日联系"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": null,
+      "difficulty": "fuzzy",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer_contact-041",
+      "industry": "crm",
+      "entity": "customer_contact",
+      "source_field": "联系人姓名",
+      "source_type": "string",
+      "samples": [
+        "王伟",
+        "李芳"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "contact_name",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer_contact-042",
+      "industry": "crm",
+      "entity": "customer_contact",
+      "source_field": "联系人",
+      "source_type": "string",
+      "samples": [
+        "张敏"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "contact_name",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer_contact-043",
+      "industry": "crm",
+      "entity": "customer_contact",
+      "source_field": "name",
+      "source_type": "string",
+      "samples": [
+        "John Smith"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "contact_name",
+      "difficulty": "mixed_lang",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer_contact-044",
+      "industry": "crm",
+      "entity": "customer_contact",
+      "source_field": "手机号",
+      "source_type": "phone",
+      "samples": [
+        "13800001234"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "phone",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer_contact-045",
+      "industry": "crm",
+      "entity": "customer_contact",
+      "source_field": "mobile",
+      "source_type": "phone",
+      "samples": [
+        "13900001111"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "phone",
+      "difficulty": "abbreviation",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer_contact-046",
+      "industry": "crm",
+      "entity": "customer_contact",
+      "source_field": "邮箱",
+      "source_type": "email",
+      "samples": [
+        "p@example.com"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "email",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer_contact-047",
+      "industry": "crm",
+      "entity": "customer_contact",
+      "source_field": "职位",
+      "source_type": "string",
+      "samples": [
+        "采购经理"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "title",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer_contact-048",
+      "industry": "crm",
+      "entity": "customer_contact",
+      "source_field": "职务",
+      "source_type": "string",
+      "samples": [
+        "IT 总监"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "title",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer_contact-049",
+      "industry": "crm",
+      "entity": "customer_contact",
+      "source_field": "部门",
+      "source_type": "string",
+      "samples": [
+        "采购部"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "department",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer_contact-050",
+      "industry": "crm",
+      "entity": "customer_contact",
+      "source_field": "dept",
+      "source_type": "string",
+      "samples": [
+        "Finance"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "department",
+      "difficulty": "abbreviation",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer_contact-051",
+      "industry": "crm",
+      "entity": "customer_contact",
+      "source_field": "是否主联系人",
+      "source_type": "boolean",
+      "samples": [
+        "是",
+        "否"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "is_primary",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer_contact-052",
+      "industry": "crm",
+      "entity": "customer_contact",
+      "source_field": "is_primary",
+      "source_type": "boolean",
+      "samples": [
+        "Y",
+        "N"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "is_primary",
+      "difficulty": "mixed_lang",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer_contact-053",
+      "industry": "crm",
+      "entity": "customer_contact",
+      "source_field": "主联系人",
+      "source_type": "boolean",
+      "samples": [
+        "true"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "is_primary",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer_contact-054",
+      "industry": "crm",
+      "entity": "customer_contact",
+      "source_field": "联系人编号",
+      "source_type": "string",
+      "samples": [
+        "CT0001"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "contact_code",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer_contact-055",
+      "industry": "crm",
+      "entity": "customer_contact",
+      "source_field": "contact_id",
+      "source_type": "string",
+      "samples": [
+        "CT0002"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "contact_code",
+      "difficulty": "abbreviation",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer_contact-056",
+      "industry": "crm",
+      "entity": "customer_contact",
+      "source_field": "客户编号",
+      "source_type": "string",
+      "samples": [
+        "C000001"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "customer_code",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer_contact-057",
+      "industry": "crm",
+      "entity": "customer_contact",
+      "source_field": "微信",
+      "source_type": "string",
+      "samples": [
+        "wx_12345"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": null,
+      "difficulty": "unmappable",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer_contact-058",
+      "industry": "crm",
+      "entity": "customer_contact",
+      "source_field": "备注",
+      "source_type": "string",
+      "samples": [
+        "暂无"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": null,
+      "difficulty": "unmappable",
+      "label_source": "manual"
+    },
+    {
+      "id": "manufacturing-material-059",
+      "industry": "manufacturing",
+      "entity": "material",
+      "source_field": "物料编码",
+      "source_type": "string",
+      "samples": [
+        "M0001"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "material_code",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "manufacturing-material-060",
+      "industry": "manufacturing",
+      "entity": "material",
+      "source_field": "mat_code",
+      "source_type": "string",
+      "samples": [
+        "M0002"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "material_code",
+      "difficulty": "abbreviation",
+      "label_source": "manual"
+    },
+    {
+      "id": "manufacturing-material-061",
+      "industry": "manufacturing",
+      "entity": "material",
+      "source_field": "料号",
+      "source_type": "string",
+      "samples": [
+        "M0003"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "material_code",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "manufacturing-material-062",
+      "industry": "manufacturing",
+      "entity": "material",
+      "source_field": "物料名称",
+      "source_type": "string",
+      "samples": [
+        "不锈钢螺栓"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "material_name",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "manufacturing-material-063",
+      "industry": "manufacturing",
+      "entity": "material",
+      "source_field": "品名",
+      "source_type": "string",
+      "samples": [
+        "铝合金板"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "material_name",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "manufacturing-material-064",
+      "industry": "manufacturing",
+      "entity": "material",
+      "source_field": "规格",
+      "source_type": "string",
+      "samples": [
+        "M8*30"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "spec",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "manufacturing-material-065",
+      "industry": "manufacturing",
+      "entity": "material",
+      "source_field": "规格型号",
+      "source_type": "string",
+      "samples": [
+        "M10*50"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "spec",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "manufacturing-material-066",
+      "industry": "manufacturing",
+      "entity": "material",
+      "source_field": "单位",
+      "source_type": "string",
+      "samples": [
+        "PCS"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "uom",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "manufacturing-material-067",
+      "industry": "manufacturing",
+      "entity": "material",
+      "source_field": "unit",
+      "source_type": "string",
+      "samples": [
+        "KG"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "uom",
+      "difficulty": "mixed_lang",
+      "label_source": "manual"
+    },
+    {
+      "id": "manufacturing-material-068",
+      "industry": "manufacturing",
+      "entity": "material",
+      "source_field": "计量单位",
+      "source_type": "string",
+      "samples": [
+        "米"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "uom",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "manufacturing-material-069",
+      "industry": "manufacturing",
+      "entity": "material",
+      "source_field": "物料分类",
+      "source_type": "string",
+      "samples": [
+        "紧固件"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "category",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "manufacturing-material-070",
+      "industry": "manufacturing",
+      "entity": "material",
+      "source_field": "类别",
+      "source_type": "string",
+      "samples": [
+        "原材料"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "category",
+      "difficulty": "fuzzy",
+      "label_source": "manual"
+    },
+    {
+      "id": "manufacturing-material-071",
+      "industry": "manufacturing",
+      "entity": "material",
+      "source_field": "标准成本",
+      "source_type": "decimal",
+      "samples": [
+        "12.5000"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "unit_cost",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "manufacturing-material-072",
+      "industry": "manufacturing",
+      "entity": "material",
+      "source_field": "单价",
+      "source_type": "decimal",
+      "samples": [
+        "8.20"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "unit_cost",
+      "difficulty": "fuzzy",
+      "label_source": "manual"
+    },
+    {
+      "id": "manufacturing-material-073",
+      "industry": "manufacturing",
+      "entity": "material",
+      "source_field": "cost",
+      "source_type": "decimal",
+      "samples": [
+        "6.50"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "unit_cost",
+      "difficulty": "abbreviation",
+      "label_source": "manual"
+    },
+    {
+      "id": "manufacturing-material-074",
+      "industry": "manufacturing",
+      "entity": "material",
+      "source_field": "供应商编码",
+      "source_type": "string",
+      "samples": [
+        "S0001"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "supplier_code",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "manufacturing-material-075",
+      "industry": "manufacturing",
+      "entity": "material",
+      "source_field": "supplier",
+      "source_type": "string",
+      "samples": [
+        "S0002"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "supplier_code",
+      "difficulty": "abbreviation",
+      "label_source": "manual"
+    },
+    {
+      "id": "manufacturing-material-076",
+      "industry": "manufacturing",
+      "entity": "material",
+      "source_field": "库存数量",
+      "source_type": "integer",
+      "samples": [
+        "1000"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": null,
+      "difficulty": "unmappable",
+      "label_source": "manual"
+    },
+    {
+      "id": "manufacturing-product-077",
+      "industry": "manufacturing",
+      "entity": "product",
+      "source_field": "产品编码",
+      "source_type": "string",
+      "samples": [
+        "P0001"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "product_code",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "manufacturing-product-078",
+      "industry": "manufacturing",
+      "entity": "product",
+      "source_field": "product_code",
+      "source_type": "string",
+      "samples": [
+        "P0002"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "product_code",
+      "difficulty": "abbreviation",
+      "label_source": "manual"
+    },
+    {
+      "id": "manufacturing-product-079",
+      "industry": "manufacturing",
+      "entity": "product",
+      "source_field": "产品名称",
+      "source_type": "string",
+      "samples": [
+        "工业风扇"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "product_name",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "manufacturing-product-080",
+      "industry": "manufacturing",
+      "entity": "product",
+      "source_field": "型号",
+      "source_type": "string",
+      "samples": [
+        "FAN-220"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "model",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "manufacturing-product-081",
+      "industry": "manufacturing",
+      "entity": "product",
+      "source_field": "model",
+      "source_type": "string",
+      "samples": [
+        "FAN-380"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "model",
+      "difficulty": "mixed_lang",
+      "label_source": "manual"
+    },
+    {
+      "id": "manufacturing-product-082",
+      "industry": "manufacturing",
+      "entity": "product",
+      "source_field": "物料编码",
+      "source_type": "string",
+      "samples": [
+        "M0001"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "material_code",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "manufacturing-product-083",
+      "industry": "manufacturing",
+      "entity": "product",
+      "source_field": "标准成本",
+      "source_type": "decimal",
+      "samples": [
+        "1200.00"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "standard_cost",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "manufacturing-product-084",
+      "industry": "manufacturing",
+      "entity": "product",
+      "source_field": "状态",
+      "source_type": "enum",
+      "samples": [
+        "ACTIVE"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "status",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "manufacturing-product-085",
+      "industry": "manufacturing",
+      "entity": "product",
+      "source_field": "重量",
+      "source_type": "decimal",
+      "samples": [
+        "12.5"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": null,
+      "difficulty": "unmappable",
+      "label_source": "manual"
+    },
+    {
+      "id": "manufacturing-bom-086",
+      "industry": "manufacturing",
+      "entity": "bom",
+      "source_field": "BOM编号",
+      "source_type": "string",
+      "samples": [
+        "BOM0001"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "bom_id",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "manufacturing-bom-087",
+      "industry": "manufacturing",
+      "entity": "bom",
+      "source_field": "bom_id",
+      "source_type": "string",
+      "samples": [
+        "BOM0002"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "bom_id",
+      "difficulty": "abbreviation",
+      "label_source": "manual"
+    },
+    {
+      "id": "manufacturing-bom-088",
+      "industry": "manufacturing",
+      "entity": "bom",
+      "source_field": "父件编码",
+      "source_type": "string",
+      "samples": [
+        "P0001"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "parent_code",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "manufacturing-bom-089",
+      "industry": "manufacturing",
+      "entity": "bom",
+      "source_field": "parent_code",
+      "source_type": "string",
+      "samples": [
+        "P0001"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "parent_code",
+      "difficulty": "abbreviation",
+      "label_source": "manual"
+    },
+    {
+      "id": "manufacturing-bom-090",
+      "industry": "manufacturing",
+      "entity": "bom",
+      "source_field": "子件编码",
+      "source_type": "string",
+      "samples": [
+        "M0001"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "child_code",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "manufacturing-bom-091",
+      "industry": "manufacturing",
+      "entity": "bom",
+      "source_field": "child_code",
+      "source_type": "string",
+      "samples": [
+        "M0002"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "child_code",
+      "difficulty": "abbreviation",
+      "label_source": "manual"
+    },
+    {
+      "id": "manufacturing-bom-092",
+      "industry": "manufacturing",
+      "entity": "bom",
+      "source_field": "用量",
+      "source_type": "decimal",
+      "samples": [
+        "2.000000"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "quantity",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "manufacturing-bom-093",
+      "industry": "manufacturing",
+      "entity": "bom",
+      "source_field": "qty",
+      "source_type": "decimal",
+      "samples": [
+        "3"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "quantity",
+      "difficulty": "abbreviation",
+      "label_source": "manual"
+    },
+    {
+      "id": "manufacturing-bom-094",
+      "industry": "manufacturing",
+      "entity": "bom",
+      "source_field": "层级",
+      "source_type": "integer",
+      "samples": [
+        "1"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "level",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "manufacturing-bom-095",
+      "industry": "manufacturing",
+      "entity": "bom",
+      "source_field": "损耗率",
+      "source_type": "decimal",
+      "samples": [
+        "0.02"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "scrap_rate",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "manufacturing-bom-096",
+      "industry": "manufacturing",
+      "entity": "bom",
+      "source_field": "工序",
+      "source_type": "string",
+      "samples": [
+        "冲压"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": null,
+      "difficulty": "unmappable",
+      "label_source": "manual"
+    },
+    {
+      "id": "ecommerce-product-097",
+      "industry": "ecommerce",
+      "entity": "product",
+      "source_field": "商品ID",
+      "source_type": "string",
+      "samples": [
+        "10001"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "product_id",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "ecommerce-product-098",
+      "industry": "ecommerce",
+      "entity": "product",
+      "source_field": "product_id",
+      "source_type": "string",
+      "samples": [
+        "10002"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "product_id",
+      "difficulty": "mixed_lang",
+      "label_source": "manual"
+    },
+    {
+      "id": "ecommerce-product-099",
+      "industry": "ecommerce",
+      "entity": "product",
+      "source_field": "商品标题",
+      "source_type": "string",
+      "samples": [
+        "夏季连衣裙"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "title",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "ecommerce-product-100",
+      "industry": "ecommerce",
+      "entity": "product",
+      "source_field": "商品名称",
+      "source_type": "string",
+      "samples": [
+        "真丝衬衫"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "title",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "ecommerce-product-101",
+      "industry": "ecommerce",
+      "entity": "product",
+      "source_field": "类目",
+      "source_type": "string",
+      "samples": [
+        "女装/连衣裙"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "category",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "ecommerce-product-102",
+      "industry": "ecommerce",
+      "entity": "product",
+      "source_field": "品牌",
+      "source_type": "string",
+      "samples": [
+        "UNIQLO"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "brand",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "ecommerce-product-103",
+      "industry": "ecommerce",
+      "entity": "product",
+      "source_field": "上架状态",
+      "source_type": "enum",
+      "samples": [
+        "ON_SALE"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "status",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "ecommerce-product-104",
+      "industry": "ecommerce",
+      "entity": "product",
+      "source_field": "主图URL",
+      "source_type": "string",
+      "samples": [
+        "https://img.example.com/1.jpg"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": null,
+      "difficulty": "unmappable",
+      "label_source": "manual"
+    },
+    {
+      "id": "ecommerce-sku-105",
+      "industry": "ecommerce",
+      "entity": "sku",
+      "source_field": "SKU编码",
+      "source_type": "string",
+      "samples": [
+        "SKU001"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "sku_code",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "ecommerce-sku-106",
+      "industry": "ecommerce",
+      "entity": "sku",
+      "source_field": "sku",
+      "source_type": "string",
+      "samples": [
+        "SKU002"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "sku_code",
+      "difficulty": "abbreviation",
+      "label_source": "manual"
+    },
+    {
+      "id": "ecommerce-sku-107",
+      "industry": "ecommerce",
+      "entity": "sku",
+      "source_field": "商家编码",
+      "source_type": "string",
+      "samples": [
+        "SHOP-001"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "sku_code",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "ecommerce-sku-108",
+      "industry": "ecommerce",
+      "entity": "sku",
+      "source_field": "商品ID",
+      "source_type": "string",
+      "samples": [
+        "10001"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "product_id",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "ecommerce-sku-109",
+      "industry": "ecommerce",
+      "entity": "sku",
+      "source_field": "规格",
+      "source_type": "string",
+      "samples": [
+        "红色/M"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "spec_values",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "ecommerce-sku-110",
+      "industry": "ecommerce",
+      "entity": "sku",
+      "source_field": "price",
+      "source_type": "decimal",
+      "samples": [
+        "199.00"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "price",
+      "difficulty": "abbreviation",
+      "label_source": "manual"
+    },
+    {
+      "id": "ecommerce-sku-111",
+      "industry": "ecommerce",
+      "entity": "sku",
+      "source_field": "库存",
+      "source_type": "integer",
+      "samples": [
+        "120"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "stock",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "ecommerce-sku-112",
+      "industry": "ecommerce",
+      "entity": "sku",
+      "source_field": "条码",
+      "source_type": "string",
+      "samples": [
+        "6901234567890"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "barcode",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "ecommerce-sku-113",
+      "industry": "ecommerce",
+      "entity": "sku",
+      "source_field": "成本价",
+      "source_type": "decimal",
+      "samples": [
+        "88.00"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": null,
+      "difficulty": "unmappable",
+      "label_source": "manual"
+    },
+    {
+      "id": "ecommerce-order-114",
+      "industry": "ecommerce",
+      "entity": "order",
+      "source_field": "订单号",
+      "source_type": "string",
+      "samples": [
+        "SO20240101"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "order_no",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "ecommerce-order-115",
+      "industry": "ecommerce",
+      "entity": "order",
+      "source_field": "order_no",
+      "source_type": "string",
+      "samples": [
+        "SO20240102"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "order_no",
+      "difficulty": "abbreviation",
+      "label_source": "manual"
+    },
+    {
+      "id": "ecommerce-order-116",
+      "industry": "ecommerce",
+      "entity": "order",
+      "source_field": "买家",
+      "source_type": "string",
+      "samples": [
+        "user_123"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "customer_ref",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "ecommerce-order-117",
+      "industry": "ecommerce",
+      "entity": "order",
+      "source_field": "buyer",
+      "source_type": "string",
+      "samples": [
+        "user_456"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "customer_ref",
+      "difficulty": "abbreviation",
+      "label_source": "manual"
+    },
+    {
+      "id": "ecommerce-order-118",
+      "industry": "ecommerce",
+      "entity": "order",
+      "source_field": "下单时间",
+      "source_type": "datetime",
+      "samples": [
+        "2024-01-01 10:22:00"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "order_time",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "ecommerce-order-119",
+      "industry": "ecommerce",
+      "entity": "order",
+      "source_field": "订单金额",
+      "source_type": "decimal",
+      "samples": [
+        "¥1,299.00"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "total_amount",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "ecommerce-order-120",
+      "industry": "ecommerce",
+      "entity": "order",
+      "source_field": "币种",
+      "source_type": "string",
+      "samples": [
+        "CNY"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "currency",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "ecommerce-order-121",
+      "industry": "ecommerce",
+      "entity": "order",
+      "source_field": "订单状态",
+      "source_type": "enum",
+      "samples": [
+        "PAID"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "status",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "ecommerce-order-122",
+      "industry": "ecommerce",
+      "entity": "order",
+      "source_field": "发货地址",
+      "source_type": "string",
+      "samples": [
+        "上海市浦东新区"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": null,
+      "difficulty": "unmappable",
+      "label_source": "manual"
+    },
+    {
+      "id": "ecommerce-order_item-123",
+      "industry": "ecommerce",
+      "entity": "order_item",
+      "source_field": "明细ID",
+      "source_type": "string",
+      "samples": [
+        "I001"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "item_id",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "ecommerce-order_item-124",
+      "industry": "ecommerce",
+      "entity": "order_item",
+      "source_field": "item_id",
+      "source_type": "string",
+      "samples": [
+        "I002"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "item_id",
+      "difficulty": "abbreviation",
+      "label_source": "manual"
+    },
+    {
+      "id": "ecommerce-order_item-125",
+      "industry": "ecommerce",
+      "entity": "order_item",
+      "source_field": "订单号",
+      "source_type": "string",
+      "samples": [
+        "SO20240101"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "order_no",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "ecommerce-order_item-126",
+      "industry": "ecommerce",
+      "entity": "order_item",
+      "source_field": "SKU编码",
+      "source_type": "string",
+      "samples": [
+        "SKU001"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "sku_code",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "ecommerce-order_item-127",
+      "industry": "ecommerce",
+      "entity": "order_item",
+      "source_field": "数量",
+      "source_type": "integer",
+      "samples": [
+        "2"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "quantity",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "ecommerce-order_item-128",
+      "industry": "ecommerce",
+      "entity": "order_item",
+      "source_field": "单价",
+      "source_type": "decimal",
+      "samples": [
+        "199.00"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "unit_price",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "ecommerce-order_item-129",
+      "industry": "ecommerce",
+      "entity": "order_item",
+      "source_field": "金额",
+      "source_type": "decimal",
+      "samples": [
+        "398.00"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "amount",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "ecommerce-order_item-130",
+      "industry": "ecommerce",
+      "entity": "order_item",
+      "source_field": "优惠金额",
+      "source_type": "decimal",
+      "samples": [
+        "10.00"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": null,
+      "difficulty": "unmappable",
+      "label_source": "manual"
+    },
+    {
+      "id": "marketing-influencer-131",
+      "industry": "marketing",
+      "entity": "influencer",
+      "source_field": "红人ID",
+      "source_type": "string",
+      "samples": [
+        "KOL001"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "influencer_id",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "marketing-influencer-132",
+      "industry": "marketing",
+      "entity": "influencer",
+      "source_field": "influencer_id",
+      "source_type": "string",
+      "samples": [
+        "KOL002"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "influencer_id",
+      "difficulty": "abbreviation",
+      "label_source": "manual"
+    },
+    {
+      "id": "marketing-influencer-133",
+      "industry": "marketing",
+      "entity": "influencer",
+      "source_field": "红人名称",
+      "source_type": "string",
+      "samples": [
+        "Amy Beauty"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "name",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "marketing-influencer-134",
+      "industry": "marketing",
+      "entity": "influencer",
+      "source_field": "昵称",
+      "source_type": "string",
+      "samples": [
+        "小美妆"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "name",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "marketing-influencer-135",
+      "industry": "marketing",
+      "entity": "influencer",
+      "source_field": "层级",
+      "source_type": "enum",
+      "samples": [
+        "MACRO"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "tier",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "marketing-influencer-136",
+      "industry": "marketing",
+      "entity": "influencer",
+      "source_field": "领域",
+      "source_type": "string",
+      "samples": [
+        "美妆"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "category",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "marketing-influencer-137",
+      "industry": "marketing",
+      "entity": "influencer",
+      "source_field": "国家",
+      "source_type": "string",
+      "samples": [
+        "US"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "region",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "marketing-influencer-138",
+      "industry": "marketing",
+      "entity": "influencer",
+      "source_field": "联系邮箱",
+      "source_type": "email",
+      "samples": [
+        "amy@example.com"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "contact_email",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "marketing-influencer-139",
+      "industry": "marketing",
+      "entity": "influencer",
+      "source_field": "微信",
+      "source_type": "string",
+      "samples": [
+        "amy_wx"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": null,
+      "difficulty": "unmappable",
+      "label_source": "manual"
+    },
+    {
+      "id": "marketing-social_account-140",
+      "industry": "marketing",
+      "entity": "social_account",
+      "source_field": "账号ID",
+      "source_type": "string",
+      "samples": [
+        "A001"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "account_id",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "marketing-social_account-141",
+      "industry": "marketing",
+      "entity": "social_account",
+      "source_field": "account_id",
+      "source_type": "string",
+      "samples": [
+        "A002"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "account_id",
+      "difficulty": "abbreviation",
+      "label_source": "manual"
+    },
+    {
+      "id": "marketing-social_account-142",
+      "industry": "marketing",
+      "entity": "social_account",
+      "source_field": "红人ID",
+      "source_type": "string",
+      "samples": [
+        "KOL001"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "influencer_id",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "marketing-social_account-143",
+      "industry": "marketing",
+      "entity": "social_account",
+      "source_field": "平台",
+      "source_type": "string",
+      "samples": [
+        "Instagram"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "platform",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "marketing-social_account-144",
+      "industry": "marketing",
+      "entity": "social_account",
+      "source_field": "账号名",
+      "source_type": "string",
+      "samples": [
+        "@amy"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "handle",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "marketing-social_account-145",
+      "industry": "marketing",
+      "entity": "social_account",
+      "source_field": "粉丝数",
+      "source_type": "integer",
+      "samples": [
+        "120000"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "followers",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "marketing-social_account-146",
+      "industry": "marketing",
+      "entity": "social_account",
+      "source_field": "互动率",
+      "source_type": "decimal",
+      "samples": [
+        "0.035"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "engagement_rate",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "marketing-social_account-147",
+      "industry": "marketing",
+      "entity": "social_account",
+      "source_field": "主页链接",
+      "source_type": "string",
+      "samples": [
+        "https://instagram.com/amy"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": null,
+      "difficulty": "unmappable",
+      "label_source": "manual"
+    },
+    {
+      "id": "marketing-campaign-148",
+      "industry": "marketing",
+      "entity": "campaign",
+      "source_field": "活动ID",
+      "source_type": "string",
+      "samples": [
+        "CMP001"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "campaign_id",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "marketing-campaign-149",
+      "industry": "marketing",
+      "entity": "campaign",
+      "source_field": "campaign_id",
+      "source_type": "string",
+      "samples": [
+        "CMP002"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "campaign_id",
+      "difficulty": "abbreviation",
+      "label_source": "manual"
+    },
+    {
+      "id": "marketing-campaign-150",
+      "industry": "marketing",
+      "entity": "campaign",
+      "source_field": "品牌",
+      "source_type": "string",
+      "samples": [
+        "Loreal"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "brand",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "marketing-campaign-151",
+      "industry": "marketing",
+      "entity": "campaign",
+      "source_field": "活动名称",
+      "source_type": "string",
+      "samples": [
+        "夏季新品"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "name",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "marketing-campaign-152",
+      "industry": "marketing",
+      "entity": "campaign",
+      "source_field": "开始日期",
+      "source_type": "date",
+      "samples": [
+        "2024-06-01"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "start_date",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "marketing-campaign-153",
+      "industry": "marketing",
+      "entity": "campaign",
+      "source_field": "结束日期",
+      "source_type": "date",
+      "samples": [
+        "2024-06-30"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "end_date",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "marketing-campaign-154",
+      "industry": "marketing",
+      "entity": "campaign",
+      "source_field": "预算",
+      "source_type": "decimal",
+      "samples": [
+        "¥100,000.00"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "budget",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "marketing-campaign-155",
+      "industry": "marketing",
+      "entity": "campaign",
+      "source_field": "投放平台",
+      "source_type": "string",
+      "samples": [
+        "Instagram"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": null,
+      "difficulty": "unmappable",
+      "label_source": "manual"
+    },
+    {
+      "id": "marketing-collaboration-156",
+      "industry": "marketing",
+      "entity": "collaboration",
+      "source_field": "合作ID",
+      "source_type": "string",
+      "samples": [
+        "COL001"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "collaboration_id",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "marketing-collaboration-157",
+      "industry": "marketing",
+      "entity": "collaboration",
+      "source_field": "活动ID",
+      "source_type": "string",
+      "samples": [
+        "CMP001"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "campaign_id",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "marketing-collaboration-158",
+      "industry": "marketing",
+      "entity": "collaboration",
+      "source_field": "红人ID",
+      "source_type": "string",
+      "samples": [
+        "KOL001"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "influencer_id",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "marketing-collaboration-159",
+      "industry": "marketing",
+      "entity": "collaboration",
+      "source_field": "合作费用",
+      "source_type": "decimal",
+      "samples": [
+        "¥8,000.00"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "fee",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "marketing-collaboration-160",
+      "industry": "marketing",
+      "entity": "collaboration",
+      "source_field": "状态",
+      "source_type": "enum",
+      "samples": [
+        "SIGNED"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "status",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "marketing-performance-161",
+      "industry": "marketing",
+      "entity": "performance",
+      "source_field": "记录ID",
+      "source_type": "string",
+      "samples": [
+        "PF001"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "record_id",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "marketing-performance-162",
+      "industry": "marketing",
+      "entity": "performance",
+      "source_field": "合作ID",
+      "source_type": "string",
+      "samples": [
+        "COL001"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "collaboration_id",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "marketing-performance-163",
+      "industry": "marketing",
+      "entity": "performance",
+      "source_field": "曝光量",
+      "source_type": "integer",
+      "samples": [
+        "1200000"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "impressions",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "marketing-performance-164",
+      "industry": "marketing",
+      "entity": "performance",
+      "source_field": "点击量",
+      "source_type": "integer",
+      "samples": [
+        "35000"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "clicks",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "marketing-performance-165",
+      "industry": "marketing",
+      "entity": "performance",
+      "source_field": "转化数",
+      "source_type": "integer",
+      "samples": [
+        "1200"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "conversions",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "marketing-performance-166",
+      "industry": "marketing",
+      "entity": "performance",
+      "source_field": "收入",
+      "source_type": "decimal",
+      "samples": [
+        "¥56,000.00"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "revenue",
+      "difficulty": "synonym",
+      "label_source": "manual"
+    },
+    {
+      "id": "marketing-performance-167",
+      "industry": "marketing",
+      "entity": "performance",
+      "source_field": "CPM",
+      "source_type": "decimal",
+      "samples": [
+        "12.50"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": null,
+      "difficulty": "unmappable",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-168",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "企业名称",
+      "source_type": "string",
+      "samples": [
+        "上海恒信科技有限公司"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "customer_name",
+      "difficulty": "fuzzy",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-169",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "编号",
+      "source_type": "string",
+      "samples": [
+        "C000001"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "customer_code",
+      "difficulty": "fuzzy",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-170",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "cust_nm",
+      "source_type": "string",
+      "samples": [
+        "ACME"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "customer_name",
+      "difficulty": "abbreviation",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-171",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "custmer_name",
+      "source_type": "string",
+      "samples": [
+        "Typo Ltd"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "customer_name",
+      "difficulty": "fuzzy",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-172",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "联络方式",
+      "source_type": "phone",
+      "samples": [
+        "13800001234"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "phone",
+      "difficulty": "fuzzy",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-173",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "MobilePhone",
+      "source_type": "phone",
+      "samples": [
+        "13800001234"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "phone",
+      "difficulty": "fuzzy",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-174",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "TelNo",
+      "source_type": "phone",
+      "samples": [
+        "02188886666"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "phone",
+      "difficulty": "abbreviation",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-175",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "E-mail",
+      "source_type": "email",
+      "samples": [
+        "a@example.com"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "email",
+      "difficulty": "mixed_lang",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-176",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "mail_addr",
+      "source_type": "email",
+      "samples": [
+        "b@example.com"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "email",
+      "difficulty": "abbreviation",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-177",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "信用限额",
+      "source_type": "decimal",
+      "samples": [
+        "8000.00"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "credit_limit",
+      "difficulty": "fuzzy",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-178",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "创建时间",
+      "source_type": "datetime",
+      "samples": [
+        "2023-01-05 09:30:00"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "created_date",
+      "difficulty": "type_conflict",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-179",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "录入日期",
+      "source_type": "date",
+      "samples": [
+        "2023/03/04"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "created_date",
+      "difficulty": "fuzzy",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-180",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "所属省份",
+      "source_type": "string",
+      "samples": [
+        "江苏"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "region",
+      "difficulty": "fuzzy",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-181",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "客户状态码",
+      "source_type": "enum",
+      "samples": [
+        "A"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "status",
+      "difficulty": "fuzzy",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-182",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "客户编码(旧)",
+      "source_type": "string",
+      "samples": [
+        "C000009"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "customer_code",
+      "difficulty": "fuzzy",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-183",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "KA等级",
+      "source_type": "enum",
+      "samples": [
+        "KA"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "customer_tier",
+      "difficulty": "fuzzy",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-184",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "级别代码",
+      "source_type": "enum",
+      "samples": [
+        "B"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "customer_tier",
+      "difficulty": "fuzzy",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-185",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "日期",
+      "source_type": "date",
+      "samples": [
+        "2024-01-01"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": null,
+      "difficulty": "fuzzy",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer-186",
+      "industry": "crm",
+      "entity": "customer",
+      "source_field": "统一社会信用代码",
+      "source_type": "string",
+      "samples": [
+        "91310000MA1K3XYZ"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": null,
+      "difficulty": "unmappable",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer_contact-187",
+      "industry": "crm",
+      "entity": "customer_contact",
+      "source_field": "联络人",
+      "source_type": "string",
+      "samples": [
+        "王伟"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "contact_name",
+      "difficulty": "fuzzy",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer_contact-188",
+      "industry": "crm",
+      "entity": "customer_contact",
+      "source_field": "所属客户",
+      "source_type": "string",
+      "samples": [
+        "C000001"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "customer_code",
+      "difficulty": "fuzzy",
+      "label_source": "manual"
+    },
+    {
+      "id": "crm-customer_contact-189",
+      "industry": "crm",
+      "entity": "customer_contact",
+      "source_field": "手机号码",
+      "source_type": "phone",
+      "samples": [
+        "13800001234"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "phone",
+      "difficulty": "fuzzy",
+      "label_source": "manual"
+    },
+    {
+      "id": "manufacturing-material-190",
+      "industry": "manufacturing",
+      "entity": "material",
+      "source_field": "名称",
+      "source_type": "string",
+      "samples": [
+        "不锈钢螺栓"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "material_name",
+      "difficulty": "fuzzy",
+      "label_source": "manual"
+    },
+    {
+      "id": "manufacturing-material-191",
+      "industry": "manufacturing",
+      "entity": "material",
+      "source_field": "供应商",
+      "source_type": "string",
+      "samples": [
+        "S0001"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": null,
+      "difficulty": "fuzzy",
+      "label_source": "manual"
+    },
+    {
+      "id": "manufacturing-material-192",
+      "industry": "manufacturing",
+      "entity": "material",
+      "source_field": "单位成本",
+      "source_type": "decimal",
+      "samples": [
+        "9.90"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "unit_cost",
+      "difficulty": "fuzzy",
+      "label_source": "manual"
+    },
+    {
+      "id": "manufacturing-bom-193",
+      "industry": "manufacturing",
+      "entity": "bom",
+      "source_field": "父物料编码",
+      "source_type": "string",
+      "samples": [
+        "P0001"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "parent_code",
+      "difficulty": "fuzzy",
+      "label_source": "manual"
+    },
+    {
+      "id": "manufacturing-bom-194",
+      "industry": "manufacturing",
+      "entity": "bom",
+      "source_field": "子项物料",
+      "source_type": "string",
+      "samples": [
+        "M0001"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "child_code",
+      "difficulty": "fuzzy",
+      "label_source": "manual"
+    },
+    {
+      "id": "manufacturing-bom-195",
+      "industry": "manufacturing",
+      "entity": "bom",
+      "source_field": "单位用量",
+      "source_type": "decimal",
+      "samples": [
+        "2.5"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "quantity",
+      "difficulty": "fuzzy",
+      "label_source": "manual"
+    },
+    {
+      "id": "manufacturing-bom-196",
+      "industry": "manufacturing",
+      "entity": "bom",
+      "source_field": "BOM层",
+      "source_type": "integer",
+      "samples": [
+        "2"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "level",
+      "difficulty": "fuzzy",
+      "label_source": "manual"
+    },
+    {
+      "id": "manufacturing-bom-197",
+      "industry": "manufacturing",
+      "entity": "bom",
+      "source_field": "不良率",
+      "source_type": "decimal",
+      "samples": [
+        "0.01"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "scrap_rate",
+      "difficulty": "fuzzy",
+      "label_source": "manual"
+    },
+    {
+      "id": "ecommerce-sku-198",
+      "industry": "ecommerce",
+      "entity": "sku",
+      "source_field": "商品编码",
+      "source_type": "string",
+      "samples": [
+        "SKU009"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "sku_code",
+      "difficulty": "fuzzy",
+      "label_source": "manual"
+    },
+    {
+      "id": "ecommerce-sku-199",
+      "industry": "ecommerce",
+      "entity": "sku",
+      "source_field": "销售价",
+      "source_type": "decimal",
+      "samples": [
+        "299.00"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "price",
+      "difficulty": "fuzzy",
+      "label_source": "manual"
+    },
+    {
+      "id": "ecommerce-sku-200",
+      "industry": "ecommerce",
+      "entity": "sku",
+      "source_field": "库存数量",
+      "source_type": "integer",
+      "samples": [
+        "30"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "stock",
+      "difficulty": "fuzzy",
+      "label_source": "manual"
+    },
+    {
+      "id": "ecommerce-sku-201",
+      "industry": "ecommerce",
+      "entity": "sku",
+      "source_field": "国际条码",
+      "source_type": "string",
+      "samples": [
+        "6901234567890"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "barcode",
+      "difficulty": "fuzzy",
+      "label_source": "manual"
+    },
+    {
+      "id": "ecommerce-order-202",
+      "industry": "ecommerce",
+      "entity": "order",
+      "source_field": "下单日期",
+      "source_type": "datetime",
+      "samples": [
+        "2024-02-01 12:00:00"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "order_time",
+      "difficulty": "fuzzy",
+      "label_source": "manual"
+    },
+    {
+      "id": "ecommerce-order-203",
+      "industry": "ecommerce",
+      "entity": "order",
+      "source_field": "应付金额",
+      "source_type": "decimal",
+      "samples": [
+        "¥999.00"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "total_amount",
+      "difficulty": "fuzzy",
+      "label_source": "manual"
+    },
+    {
+      "id": "ecommerce-order-204",
+      "industry": "ecommerce",
+      "entity": "order",
+      "source_field": "结算币别",
+      "source_type": "string",
+      "samples": [
+        "USD"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "currency",
+      "difficulty": "fuzzy",
+      "label_source": "manual"
+    },
+    {
+      "id": "marketing-influencer-205",
+      "industry": "marketing",
+      "entity": "influencer",
+      "source_field": "红人昵称",
+      "source_type": "string",
+      "samples": [
+        "Amy"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "name",
+      "difficulty": "fuzzy",
+      "label_source": "manual"
+    },
+    {
+      "id": "marketing-social_account-206",
+      "industry": "marketing",
+      "entity": "social_account",
+      "source_field": "粉丝数量",
+      "source_type": "integer",
+      "samples": [
+        "50000"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "followers",
+      "difficulty": "fuzzy",
+      "label_source": "manual"
+    },
+    {
+      "id": "marketing-social_account-207",
+      "industry": "marketing",
+      "entity": "social_account",
+      "source_field": "互动率(%)",
+      "source_type": "decimal",
+      "samples": [
+        "3.5%"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "engagement_rate",
+      "difficulty": "fuzzy",
+      "label_source": "manual"
+    },
+    {
+      "id": "marketing-social_account-208",
+      "industry": "marketing",
+      "entity": "social_account",
+      "source_field": "社媒平台",
+      "source_type": "string",
+      "samples": [
+        "TikTok"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "platform",
+      "difficulty": "fuzzy",
+      "label_source": "manual"
+    },
+    {
+      "id": "marketing-social_account-209",
+      "industry": "marketing",
+      "entity": "social_account",
+      "source_field": "平台账号",
+      "source_type": "string",
+      "samples": [
+        "@amy"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": null,
+      "difficulty": "unmappable",
+      "label_source": "manual"
+    },
+    {
+      "id": "marketing-campaign-210",
+      "industry": "marketing",
+      "entity": "campaign",
+      "source_field": "预算金额",
+      "source_type": "decimal",
+      "samples": [
+        "¥50000.00"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "budget",
+      "difficulty": "fuzzy",
+      "label_source": "manual"
+    },
+    {
+      "id": "marketing-campaign-211",
+      "industry": "marketing",
+      "entity": "campaign",
+      "source_field": "开始时间",
+      "source_type": "date",
+      "samples": [
+        "2024-06-01"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "start_date",
+      "difficulty": "fuzzy",
+      "label_source": "manual"
+    },
+    {
+      "id": "marketing-campaign-212",
+      "industry": "marketing",
+      "entity": "campaign",
+      "source_field": "结束时间",
+      "source_type": "date",
+      "samples": [
+        "2024-06-30"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "end_date",
+      "difficulty": "fuzzy",
+      "label_source": "manual"
+    },
+    {
+      "id": "marketing-collaboration-213",
+      "industry": "marketing",
+      "entity": "collaboration",
+      "source_field": "合作金额",
+      "source_type": "decimal",
+      "samples": [
+        "¥8000.00"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "fee",
+      "difficulty": "fuzzy",
+      "label_source": "manual"
+    },
+    {
+      "id": "marketing-performance-214",
+      "industry": "marketing",
+      "entity": "performance",
+      "source_field": "曝光数",
+      "source_type": "integer",
+      "samples": [
+        "100000"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "impressions",
+      "difficulty": "fuzzy",
+      "label_source": "manual"
+    },
+    {
+      "id": "marketing-performance-215",
+      "industry": "marketing",
+      "entity": "performance",
+      "source_field": "点击次数",
+      "source_type": "integer",
+      "samples": [
+        "3000"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "clicks",
+      "difficulty": "fuzzy",
+      "label_source": "manual"
+    },
+    {
+      "id": "marketing-performance-216",
+      "industry": "marketing",
+      "entity": "performance",
+      "source_field": "转化订单数",
+      "source_type": "integer",
+      "samples": [
+        "120"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "conversions",
+      "difficulty": "fuzzy",
+      "label_source": "manual"
+    },
+    {
+      "id": "marketing-performance-217",
+      "industry": "marketing",
+      "entity": "performance",
+      "source_field": "营收",
+      "source_type": "decimal",
+      "samples": [
+        "¥20000.00"
+      ],
+      "business_context": "企业历史数据迁移，需要把旧系统字段对齐到新系统 Schema",
+      "expected": "revenue",
+      "difficulty": "fuzzy",
+      "label_source": "manual"
+    }
+  ]
+}

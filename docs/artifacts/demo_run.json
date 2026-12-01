@@ -1,0 +1,3294 @@
+{
+  "started_at": "2026-12-02T03:27:20",
+  "steps": [],
+  "profile_customer_old": {
+    "source_schema_id": "66a98099-4058-47c1-80a1-bbbe1e9e3751",
+    "sheet_name": "客户主表",
+    "source_file_id": "7f4f01e0-b4ca-47b8-9e04-824172f361b0",
+    "total_rows": 61,
+    "column_count": 9,
+    "columns": [
+      {
+        "name": "客户编号",
+        "inferred_type": "string",
+        "nullable": false,
+        "null_count": 0,
+        "null_ratio": 0.0,
+        "unique_count": 61,
+        "duplicate_count": 0,
+        "duplicate_ratio": 0.0,
+        "top_values": [
+          {
+            "value": "c-1",
+            "count": 1
+          },
+          {
+            "value": "2",
+            "count": 1
+          },
+          {
+            "value": "CUST000003",
+            "count": 1
+          },
+          {
+            "value": "C_000004",
+            "count": 1
+          },
+          {
+            "value": "C000005",
+            "count": 1
+          }
+        ],
+        "length": {
+          "min": 1,
+          "p50": 7,
+          "p95": 10,
+          "max": 10,
+          "avg": 6.36
+        },
+        "format_anomalies": {
+          "count": 0,
+          "ratio": 0.0,
+          "samples": []
+        },
+        "samples": [
+          "c-1",
+          "2",
+          "CUST000003",
+          "C_000004",
+          "C000005"
+        ],
+        "type_confidence": 0.6,
+        "pii_suspected": false
+      },
+      {
+        "name": "客户名称",
+        "inferred_type": "string",
+        "nullable": true,
+        "null_count": 3,
+        "null_ratio": 0.0492,
+        "unique_count": 53,
+        "duplicate_count": 5,
+        "duplicate_ratio": 0.082,
+        "top_values": [
+          {
+            "value": "北京恒信实业集团",
+            "count": 2
+          },
+          {
+            "value": "上海博远贸易有限公司",
+            "count": 2
+          },
+          {
+            "value": "杭州中科贸易有限公司",
+            "count": 2
+          },
+          {
+            "value": "北京博远供应链管理有限公司",
+            "count": 2
+          },
+          {
+            "value": "杭州云启电子商务有限公司",
+            "count": 2
+          }
+        ],
+        "length": {
+          "min": 8,
+          "p50": 10,
+          "p95": 13,
+          "max": 14,
+          "avg": 10.38
+        },
+        "format_anomalies": {
+          "count": 0,
+          "ratio": 0.0,
+          "samples": []
+        },
+        "samples": [
+          "北京恒信实业集团",
+          "广州中科科技有限公司",
+          "北京嘉禾供应链管理有限公司",
+          "上海博远贸易有限公司",
+          "南京嘉禾科技有限公司"
+        ],
+        "type_confidence": 0.6,
+        "pii_suspected": false
+      },
+      {
+        "name": "客户等级",
+        "inferred_type": "enum",
+        "nullable": true,
+        "null_count": 18,
+        "null_ratio": 0.2951,
+        "unique_count": 8,
+        "duplicate_count": 35,
+        "duplicate_ratio": 0.5738,
+        "top_values": [
+          {
+            "value": "NORMAL",
+            "count": 9
+          },
+          {
+            "value": "VIP",
+            "count": 6
+          },
+          {
+            "value": "普通客户",
+            "count": 6
+          },
+          {
+            "value": "VIP客户",
+            "count": 6
+          },
+          {
+            "value": "黑金",
+            "count": 6
+          }
+        ],
+        "length": {
+          "min": 2,
+          "p50": 4,
+          "p95": 6,
+          "max": 6,
+          "avg": 3.81
+        },
+        "format_anomalies": {
+          "count": 0,
+          "ratio": 0.0,
+          "samples": []
+        },
+        "samples": [
+          "VIP",
+          "NORMAL",
+          "普通客户",
+          "VIP客户",
+          "金卡"
+        ],
+        "type_confidence": 0.8,
+        "pii_suspected": false
+      },
+      {
+        "name": "联系电话",
+        "inferred_type": "phone",
+        "nullable": true,
+        "null_count": 8,
+        "null_ratio": 0.1311,
+        "unique_count": 53,
+        "duplicate_count": 0,
+        "duplicate_ratio": 0.0,
+        "top_values": [
+          {
+            "value": "138****0001",
+            "count": 1
+          },
+          {
+            "value": "861****0002",
+            "count": 1
+          },
+          {
+            "value": "138****0003",
+            "count": 1
+          },
+          {
+            "value": "138****0005",
+            "count": 1
+          },
+          {
+            "value": "138****0006",
+            "count": 1
+          }
+        ],
+        "length": {
+          "min": 7,
+          "p50": 11,
+          "p95": 17,
+          "max": 17,
+          "avg": 11.79
+        },
+        "format_anomalies": {
+          "count": 23,
+          "ratio": 0.377,
+          "samples": [
+            "138****0001",
+            "138****0003",
+            "861****0008"
+          ]
+        },
+        "samples": [
+          "138****0001",
+          "861****0002",
+          "138****0003",
+          "138****0005",
+          "138****0006"
+        ],
+        "type_confidence": 0.85,
+        "pii_suspected": true
+      },
+      {
+        "name": "电子邮箱",
+        "inferred_type": "email",
+        "nullable": true,
+        "null_count": 5,
+        "null_ratio": 0.082,
+        "unique_count": 56,
+        "duplicate_count": 0,
+        "duplicate_ratio": 0.0,
+        "top_values": [
+          {
+            "value": "c***@example.com",
+            "count": 1
+          },
+          {
+            "value": "c***@example.com",
+            "count": 1
+          },
+          {
+            "value": "c***@example.com",
+            "count": 1
+          },
+          {
+            "value": "c***@example.com",
+            "count": 1
+          },
+          {
+            "value": "c***@example.com",
+            "count": 1
+          }
+        ],
+        "length": {
+          "min": 15,
+          "p50": 21,
+          "p95": 21,
+          "max": 21,
+          "avg": 20.73
+        },
+        "format_anomalies": {
+          "count": 0,
+          "ratio": 0.0,
+          "samples": []
+        },
+        "samples": [
+          "c***@example.com",
+          "c***@example.com",
+          "c***@example.com",
+          "c***@example.com",
+          "c***@example.com"
+        ],
+        "type_confidence": 0.85,
+        "pii_suspected": true
+      },
+      {
+        "name": "信用额度",
+        "inferred_type": "decimal",
+        "nullable": true,
+        "null_count": 9,
+        "null_ratio": 0.1475,
+        "unique_count": 45,
+        "duplicate_count": 7,
+        "duplicate_ratio": 0.1148,
+        "top_values": [
+          {
+            "value": "-500",
+            "count": 8
+          },
+          {
+            "value": "USD 3,000.00",
+            "count": 1
+          },
+          {
+            "value": "4500",
+            "count": 1
+          },
+          {
+            "value": "6000.5",
+            "count": 1
+          },
+          {
+            "value": "10,500.00",
+            "count": 1
+          }
+        ],
+        "length": {
+          "min": 4,
+          "p50": 9,
+          "p95": 13,
+          "max": 13,
+          "avg": 7.98
+        },
+        "format_anomalies": {
+          "count": 9,
+          "ratio": 0.1475,
+          "samples": [
+            "USD 3,000.00",
+            "USD 13,500.00",
+            "USD 24,000.00"
+          ]
+        },
+        "samples": [
+          "USD 3,000.00",
+          "4500",
+          "6000.5",
+          "-500",
+          "10,500.00"
+        ],
+        "type_confidence": 0.8,
+        "pii_suspected": false
+      },
+      {
+        "name": "状态",
+        "inferred_type": "enum",
+        "nullable": false,
+        "null_count": 0,
+        "null_ratio": 0.0,
+        "unique_count": 3,
+        "duplicate_count": 58,
+        "duplicate_ratio": 0.9508,
+        "top_values": [
+          {
+            "value": "ACTIVE",
+            "count": 21
+          },
+          {
+            "value": "INACTIVE",
+            "count": 20
+          },
+          {
+            "value": "POTENTIAL",
+            "count": 20
+          }
+        ],
+        "length": {
+          "min": 6,
+          "p50": 8,
+          "p95": 9,
+          "max": 9,
+          "avg": 7.64
+        },
+        "format_anomalies": {
+          "count": 0,
+          "ratio": 0.0,
+          "samples": []
+        },
+        "samples": [
+          "INACTIVE",
+          "POTENTIAL",
+          "ACTIVE"
+        ],
+        "type_confidence": 0.8,
+        "pii_suspected": false
+      },
+      {
+        "name": "地区",
+        "inferred_type": "enum",
+        "nullable": false,
+        "null_count": 0,
+        "null_ratio": 0.0,
+        "unique_count": 10,
+        "duplicate_count": 51,
+        "duplicate_ratio": 0.8361,
+        "top_values": [
+          {
+            "value": "南京",
+            "count": 12
+          },
+          {
+            "value": "北京",
+            "count": 11
+          },
+          {
+            "value": "广州",
+            "count": 7
+          },
+          {
+            "value": "武汉",
+            "count": 7
+          },
+          {
+            "value": "苏州",
+            "count": 6
+          }
+        ],
+        "length": {
+          "min": 2,
+          "p50": 2,
+          "p95": 2,
+          "max": 2,
+          "avg": 2.0
+        },
+        "format_anomalies": {
+          "count": 0,
+          "ratio": 0.0,
+          "samples": []
+        },
+        "samples": [
+          "广州",
+          "南京",
+          "上海",
+          "苏州",
+          "杭州"
+        ],
+        "type_confidence": 0.8,
+        "pii_suspected": false
+      },
+      {
+        "name": "创建日期",
+        "inferred_type": "date",
+        "nullable": true,
+        "null_count": 10,
+        "null_ratio": 0.1639,
+        "unique_count": 42,
+        "duplicate_count": 9,
+        "duplicate_ratio": 0.1475,
+        "top_values": [
+          {
+            "value": "2024-13-45",
+            "count": 10
+          },
+          {
+            "value": "2022/01/04",
+            "count": 1
+          },
+          {
+            "value": "20220107",
+            "count": 1
+          },
+          {
+            "value": "2022.01.16",
+            "count": 1
+          },
+          {
+            "value": "2022-01-19",
+            "count": 1
+          }
+        ],
+        "length": {
+          "min": 8,
+          "p50": 10,
+          "p95": 10,
+          "max": 10,
+          "avg": 9.61
+        },
+        "format_anomalies": {
+          "count": 10,
+          "ratio": 0.1639,
+          "samples": [
+            "2024-13-45",
+            "2024-13-45",
+            "2024-13-45"
+          ]
+        },
+        "samples": [
+          "2022/01/04",
+          "20220107",
+          "2024-13-45",
+          "2022.01.16",
+          "2022-01-19"
+        ],
+        "type_confidence": 0.8,
+        "pii_suspected": false
+      }
+    ],
+    "generated_by": "deterministic-profiler/v1"
+  },
+  "mapping_suggestions": {
+    "ai_status": "DISABLED",
+    "ai_error": null,
+    "ai_fields": 0,
+    "mappings": [
+      {
+        "id": "a13f2416-96fa-44a0-a2f7-4f13634af577",
+        "project_id": "61a31cc5-7fcb-4e73-acc1-235ea28b0362",
+        "source_schema_id": "66a98099-4058-47c1-80a1-bbbe1e9e3751",
+        "target_schema_id": "220648bb-219e-451f-b75d-646f94447e8c",
+        "source_field": "客户编号",
+        "target_field": "customer_code",
+        "status": "SUGGESTED",
+        "method": "NAME_MATCH",
+        "confidence": 1.0,
+        "business_meaning": "",
+        "reason": "字段名与目标字段「客户编号」标准化后完全一致",
+        "requires_confirmation": true,
+        "ai_task_id": null,
+        "version": 1,
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "review_note": "",
+        "updated_at": "2026-12-01T19:27:21.015859+00:00"
+      },
+      {
+        "id": "4ba96cb7-cd75-42b9-b2a4-a9dc72da3796",
+        "project_id": "61a31cc5-7fcb-4e73-acc1-235ea28b0362",
+        "source_schema_id": "66a98099-4058-47c1-80a1-bbbe1e9e3751",
+        "target_schema_id": "220648bb-219e-451f-b75d-646f94447e8c",
+        "source_field": "客户名称",
+        "target_field": "customer_name",
+        "status": "SUGGESTED",
+        "method": "NAME_MATCH",
+        "confidence": 1.0,
+        "business_meaning": "",
+        "reason": "字段名与目标字段「客户名称」标准化后完全一致",
+        "requires_confirmation": true,
+        "ai_task_id": null,
+        "version": 1,
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "review_note": "",
+        "updated_at": "2026-12-01T19:27:21.015859+00:00"
+      },
+      {
+        "id": "040f159b-5e69-4f15-9372-5c28faeed295",
+        "project_id": "61a31cc5-7fcb-4e73-acc1-235ea28b0362",
+        "source_schema_id": "66a98099-4058-47c1-80a1-bbbe1e9e3751",
+        "target_schema_id": "220648bb-219e-451f-b75d-646f94447e8c",
+        "source_field": "客户等级",
+        "target_field": "customer_tier",
+        "status": "SUGGESTED",
+        "method": "NAME_MATCH",
+        "confidence": 1.0,
+        "business_meaning": "",
+        "reason": "字段名与目标字段「客户等级」标准化后完全一致；样例值命中目标枚举（1/5）",
+        "requires_confirmation": true,
+        "ai_task_id": null,
+        "version": 1,
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "review_note": "",
+        "updated_at": "2026-12-01T19:27:21.015859+00:00"
+      },
+      {
+        "id": "53a7043b-1c24-435b-881a-f8d056d49ed4",
+        "project_id": "61a31cc5-7fcb-4e73-acc1-235ea28b0362",
+        "source_schema_id": "66a98099-4058-47c1-80a1-bbbe1e9e3751",
+        "target_schema_id": "220648bb-219e-451f-b75d-646f94447e8c",
+        "source_field": "联系电话",
+        "target_field": "phone",
+        "status": "SUGGESTED",
+        "method": "NAME_MATCH",
+        "confidence": 1.0,
+        "business_meaning": "",
+        "reason": "字段名与目标字段「联系电话」标准化后完全一致",
+        "requires_confirmation": true,
+        "ai_task_id": null,
+        "version": 1,
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "review_note": "",
+        "updated_at": "2026-12-01T19:27:21.015859+00:00"
+      },
+      {
+        "id": "3f355fcf-e494-434a-a860-37d9ff09cb90",
+        "project_id": "61a31cc5-7fcb-4e73-acc1-235ea28b0362",
+        "source_schema_id": "66a98099-4058-47c1-80a1-bbbe1e9e3751",
+        "target_schema_id": "220648bb-219e-451f-b75d-646f94447e8c",
+        "source_field": "电子邮箱",
+        "target_field": "email",
+        "status": "SUGGESTED",
+        "method": "NAME_MATCH",
+        "confidence": 1.0,
+        "business_meaning": "",
+        "reason": "字段名与目标字段「电子邮箱」标准化后完全一致",
+        "requires_confirmation": true,
+        "ai_task_id": null,
+        "version": 1,
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "review_note": "",
+        "updated_at": "2026-12-01T19:27:21.015859+00:00"
+      },
+      {
+        "id": "8e41a865-aa12-4d31-b2ab-9c1bdf340a64",
+        "project_id": "61a31cc5-7fcb-4e73-acc1-235ea28b0362",
+        "source_schema_id": "66a98099-4058-47c1-80a1-bbbe1e9e3751",
+        "target_schema_id": "220648bb-219e-451f-b75d-646f94447e8c",
+        "source_field": "信用额度",
+        "target_field": "credit_limit",
+        "status": "SUGGESTED",
+        "method": "NAME_MATCH",
+        "confidence": 1.0,
+        "business_meaning": "",
+        "reason": "字段名与目标字段「信用额度」标准化后完全一致",
+        "requires_confirmation": true,
+        "ai_task_id": null,
+        "version": 1,
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "review_note": "",
+        "updated_at": "2026-12-01T19:27:21.015859+00:00"
+      },
+      {
+        "id": "7636752d-4862-40fb-ae08-3ee092e19949",
+        "project_id": "61a31cc5-7fcb-4e73-acc1-235ea28b0362",
+        "source_schema_id": "66a98099-4058-47c1-80a1-bbbe1e9e3751",
+        "target_schema_id": "220648bb-219e-451f-b75d-646f94447e8c",
+        "source_field": "状态",
+        "target_field": "status",
+        "status": "SUGGESTED",
+        "method": "NAME_MATCH",
+        "confidence": 1.0,
+        "business_meaning": "",
+        "reason": "字段名与目标字段「状态」标准化后完全一致",
+        "requires_confirmation": true,
+        "ai_task_id": null,
+        "version": 1,
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "review_note": "",
+        "updated_at": "2026-12-01T19:27:21.015859+00:00"
+      },
+      {
+        "id": "9c0a8ecc-6f60-40b3-8ea2-1453ff93052f",
+        "project_id": "61a31cc5-7fcb-4e73-acc1-235ea28b0362",
+        "source_schema_id": "66a98099-4058-47c1-80a1-bbbe1e9e3751",
+        "target_schema_id": "220648bb-219e-451f-b75d-646f94447e8c",
+        "source_field": "地区",
+        "target_field": "region",
+        "status": "SUGGESTED",
+        "method": "NAME_MATCH",
+        "confidence": 1.0,
+        "business_meaning": "",
+        "reason": "字段名与目标字段「地区」标准化后完全一致",
+        "requires_confirmation": true,
+        "ai_task_id": null,
+        "version": 1,
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "review_note": "",
+        "updated_at": "2026-12-01T19:27:21.015859+00:00"
+      },
+      {
+        "id": "0db7f374-7c98-41b9-a8ae-16e15a07512f",
+        "project_id": "61a31cc5-7fcb-4e73-acc1-235ea28b0362",
+        "source_schema_id": "66a98099-4058-47c1-80a1-bbbe1e9e3751",
+        "target_schema_id": "220648bb-219e-451f-b75d-646f94447e8c",
+        "source_field": "创建日期",
+        "target_field": "created_date",
+        "status": "SUGGESTED",
+        "method": "NAME_MATCH",
+        "confidence": 1.0,
+        "business_meaning": "",
+        "reason": "字段名与目标字段「创建日期」标准化后完全一致",
+        "requires_confirmation": true,
+        "ai_task_id": null,
+        "version": 1,
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "review_note": "",
+        "updated_at": "2026-12-01T19:27:21.015859+00:00"
+      }
+    ]
+  },
+  "rule_test_amount": {
+    "rule_id": "aa3c4c4f-d529-44d6-a761-cf51233af395",
+    "results": [
+      {
+        "input": "USD 1,000.00",
+        "output": "1000.00",
+        "ok": true,
+        "error": null
+      },
+      {
+        "input": "¥12,345.67",
+        "output": "12345.67",
+        "ok": true,
+        "error": null
+      },
+      {
+        "input": "",
+        "output": "0.00",
+        "ok": true,
+        "error": null
+      },
+      {
+        "input": "-500",
+        "output": "-500.00",
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  "transform_preview": {
+    "items": [
+      {
+        "row_number": 2,
+        "source": {
+          "地区": "广州",
+          "状态": "INACTIVE",
+          "信用额度": "USD 3,000.00",
+          "创建日期": "2022/01/04",
+          "客户名称": "北京恒信实业集团",
+          "客户等级": "VIP",
+          "客户编号": "c-1",
+          "电子邮箱": "contact1@example.com",
+          "联系电话": "138 0001 0001"
+        },
+        "transformed": {
+          "customer_code": "C000001",
+          "customer_name": "北京恒信实业集团",
+          "customer_tier": "VIP",
+          "phone": "13800010001",
+          "email": "contact1@example.com",
+          "credit_limit": "3000.00",
+          "status": "INACTIVE",
+          "region": "广州",
+          "created_date": "2022-01-04"
+        },
+        "rules_applied": [
+          {
+            "target_field": "customer_code",
+            "rule_id": "30512a42-3244-46fe-92f0-be20c47fabb8",
+            "rule_type": "trim",
+            "version": 2,
+            "before": "c-1",
+            "after": "c-1"
+          },
+          {
+            "target_field": "customer_code",
+            "rule_id": "d629f7ed-b123-436e-96e6-18963003e6c1",
+            "rule_type": "normalize_code",
+            "version": 2,
+            "before": "c-1",
+            "after": "C000001"
+          },
+          {
+            "target_field": "customer_name",
+            "rule_id": "1fb608a1-4b75-44bc-a5a6-5ddb1e3e44d1",
+            "rule_type": "trim",
+            "version": 2,
+            "before": "北京恒信实业集团",
+            "after": "北京恒信实业集团"
+          },
+          {
+            "target_field": "customer_tier",
+            "rule_id": "a3bdd57c-acf7-4124-a433-fe815b53aadd",
+            "rule_type": "trim",
+            "version": 2,
+            "before": "VIP",
+            "after": "VIP"
+          },
+          {
+            "target_field": "customer_tier",
+            "rule_id": "5b6c81ca-4674-45f3-a944-e92ea1f1b280",
+            "rule_type": "lookup",
+            "version": 2,
+            "before": "VIP",
+            "after": "VIP"
+          },
+          {
+            "target_field": "customer_tier",
+            "rule_id": "2742971b-45e1-4248-aa8c-d7d93a15f457",
+            "rule_type": "default",
+            "version": 2,
+            "before": "VIP",
+            "after": "VIP"
+          },
+          {
+            "target_field": "customer_tier",
+            "rule_id": "03e37938-9906-4d13-9079-993198d013d0",
+            "rule_type": "enum_map",
+            "version": 2,
+            "before": "VIP",
+            "after": "VIP"
+          },
+          {
+            "target_field": "phone",
+            "rule_id": "de008052-0261-4df9-88ee-5a07c533feff",
+            "rule_type": "phone_normalize",
+            "version": 2,
+            "before": "138 0001 0001",
+            "after": "13800010001"
+          },
+          {
+            "target_field": "email",
+            "rule_id": "2e4353c9-0224-454c-b9d4-98aee6d70d65",
+            "rule_type": "lower",
+            "version": 2,
+            "before": "contact1@example.com",
+            "after": "contact1@example.com"
+          },
+          {
+            "target_field": "email",
+            "rule_id": "b5ff3905-5fc8-4ba7-bcc7-ffa333be2805",
+            "rule_type": "trim",
+            "version": 2,
+            "before": "contact1@example.com",
+            "after": "contact1@example.com"
+          },
+          {
+            "target_field": "credit_limit",
+            "rule_id": "aa3c4c4f-d529-44d6-a761-cf51233af395",
+            "rule_type": "currency_parse",
+            "version": 2,
+            "before": "USD 3,000.00",
+            "after": "3000.00"
+          },
+          {
+            "target_field": "created_date",
+            "rule_id": "cb16ac7d-a82a-4170-ae7d-23afa51026c1",
+            "rule_type": "date_parse",
+            "version": 2,
+            "before": "2022/01/04",
+            "after": "2022-01-04"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "row_number": 3,
+        "source": {
+          "地区": "南京",
+          "状态": "POTENTIAL",
+          "信用额度": "4500",
+          "创建日期": "20220107",
+          "客户名称": "广州中科科技有限公司",
+          "客户等级": "NORMAL",
+          "客户编号": "2",
+          "电子邮箱": "contact2@example.com",
+          "联系电话": "8613800020002"
+        },
+        "transformed": {
+          "customer_code": "C000002",
+          "customer_name": "广州中科科技有限公司",
+          "customer_tier": "STANDARD",
+          "phone": "13800020002",
+          "email": "contact2@example.com",
+          "credit_limit": "4500.00",
+          "status": "POTENTIAL",
+          "region": "南京",
+          "created_date": "2022-01-07"
+        },
+        "rules_applied": [
+          {
+            "target_field": "customer_code",
+            "rule_id": "30512a42-3244-46fe-92f0-be20c47fabb8",
+            "rule_type": "trim",
+            "version": 2,
+            "before": "2",
+            "after": "2"
+          },
+          {
+            "target_field": "customer_code",
+            "rule_id": "d629f7ed-b123-436e-96e6-18963003e6c1",
+            "rule_type": "normalize_code",
+            "version": 2,
+            "before": "2",
+            "after": "C000002"
+          },
+          {
+            "target_field": "customer_name",
+            "rule_id": "1fb608a1-4b75-44bc-a5a6-5ddb1e3e44d1",
+            "rule_type": "trim",
+            "version": 2,
+            "before": "广州中科科技有限公司",
+            "after": "广州中科科技有限公司"
+          },
+          {
+            "target_field": "customer_tier",
+            "rule_id": "a3bdd57c-acf7-4124-a433-fe815b53aadd",
+            "rule_type": "trim",
+            "version": 2,
+            "before": "NORMAL",
+            "after": "NORMAL"
+          },
+          {
+            "target_field": "customer_tier",
+            "rule_id": "5b6c81ca-4674-45f3-a944-e92ea1f1b280",
+            "rule_type": "lookup",
+            "version": 2,
+            "before": "NORMAL",
+            "after": "NORMAL"
+          },
+          {
+            "target_field": "customer_tier",
+            "rule_id": "2742971b-45e1-4248-aa8c-d7d93a15f457",
+            "rule_type": "default",
+            "version": 2,
+            "before": "NORMAL",
+            "after": "NORMAL"
+          },
+          {
+            "target_field": "customer_tier",
+            "rule_id": "03e37938-9906-4d13-9079-993198d013d0",
+            "rule_type": "enum_map",
+            "version": 2,
+            "before": "NORMAL",
+            "after": "STANDARD"
+          },
+          {
+            "target_field": "phone",
+            "rule_id": "de008052-0261-4df9-88ee-5a07c533feff",
+            "rule_type": "phone_normalize",
+            "version": 2,
+            "before": "8613800020002",
+            "after": "13800020002"
+          },
+          {
+            "target_field": "email",
+            "rule_id": "2e4353c9-0224-454c-b9d4-98aee6d70d65",
+            "rule_type": "lower",
+            "version": 2,
+            "before": "contact2@example.com",
+            "after": "contact2@example.com"
+          },
+          {
+            "target_field": "email",
+            "rule_id": "b5ff3905-5fc8-4ba7-bcc7-ffa333be2805",
+            "rule_type": "trim",
+            "version": 2,
+            "before": "contact2@example.com",
+            "after": "contact2@example.com"
+          },
+          {
+            "target_field": "credit_limit",
+            "rule_id": "aa3c4c4f-d529-44d6-a761-cf51233af395",
+            "rule_type": "currency_parse",
+            "version": 2,
+            "before": "4500",
+            "after": "4500.00"
+          },
+          {
+            "target_field": "created_date",
+            "rule_id": "cb16ac7d-a82a-4170-ae7d-23afa51026c1",
+            "rule_type": "date_parse",
+            "version": 2,
+            "before": "20220107",
+            "after": "2022-01-07"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "row_number": 4,
+        "source": {
+          "地区": "上海",
+          "状态": "ACTIVE",
+          "信用额度": "6000.5",
+          "创建日期": "2024-13-45",
+          "客户名称": "北京嘉禾供应链管理有限公司",
+          "客户等级": "普通客户",
+          "客户编号": "CUST000003",
+          "电子邮箱": "contact3@example.com",
+          "联系电话": "1380003"
+        },
+        "transformed": {
+          "customer_code": "C000003",
+          "customer_name": "北京嘉禾供应链管理有限公司",
+          "customer_tier": "STANDARD",
+          "phone": "1380003",
+          "email": "contact3@example.com",
+          "credit_limit": "6000.50",
+          "status": "ACTIVE",
+          "region": "上海",
+          "created_date": null
+        },
+        "rules_applied": [
+          {
+            "target_field": "customer_code",
+            "rule_id": "30512a42-3244-46fe-92f0-be20c47fabb8",
+            "rule_type": "trim",
+            "version": 2,
+            "before": "CUST000003",
+            "after": "CUST000003"
+          },
+          {
+            "target_field": "customer_code",
+            "rule_id": "d629f7ed-b123-436e-96e6-18963003e6c1",
+            "rule_type": "normalize_code",
+            "version": 2,
+            "before": "CUST000003",
+            "after": "C000003"
+          },
+          {
+            "target_field": "customer_name",
+            "rule_id": "1fb608a1-4b75-44bc-a5a6-5ddb1e3e44d1",
+            "rule_type": "trim",
+            "version": 2,
+            "before": "北京嘉禾供应链管理有限公司",
+            "after": "北京嘉禾供应链管理有限公司"
+          },
+          {
+            "target_field": "customer_tier",
+            "rule_id": "a3bdd57c-acf7-4124-a433-fe815b53aadd",
+            "rule_type": "trim",
+            "version": 2,
+            "before": "普通客户",
+            "after": "普通客户"
+          },
+          {
+            "target_field": "customer_tier",
+            "rule_id": "5b6c81ca-4674-45f3-a944-e92ea1f1b280",
+            "rule_type": "lookup",
+            "version": 2,
+            "before": "普通客户",
+            "after": "普通客户"
+          },
+          {
+            "target_field": "customer_tier",
+            "rule_id": "2742971b-45e1-4248-aa8c-d7d93a15f457",
+            "rule_type": "default",
+            "version": 2,
+            "before": "普通客户",
+            "after": "普通客户"
+          },
+          {
+            "target_field": "customer_tier",
+            "rule_id": "03e37938-9906-4d13-9079-993198d013d0",
+            "rule_type": "enum_map",
+            "version": 2,
+            "before": "普通客户",
+            "after": "STANDARD"
+          },
+          {
+            "target_field": "phone",
+            "rule_id": "de008052-0261-4df9-88ee-5a07c533feff",
+            "rule_type": "phone_normalize",
+            "version": 2,
+            "before": "1380003",
+            "after": "1380003"
+          },
+          {
+            "target_field": "email",
+            "rule_id": "2e4353c9-0224-454c-b9d4-98aee6d70d65",
+            "rule_type": "lower",
+            "version": 2,
+            "before": "contact3@example.com",
+            "after": "contact3@example.com"
+          },
+          {
+            "target_field": "email",
+            "rule_id": "b5ff3905-5fc8-4ba7-bcc7-ffa333be2805",
+            "rule_type": "trim",
+            "version": 2,
+            "before": "contact3@example.com",
+            "after": "contact3@example.com"
+          },
+          {
+            "target_field": "credit_limit",
+            "rule_id": "aa3c4c4f-d529-44d6-a761-cf51233af395",
+            "rule_type": "currency_parse",
+            "version": 2,
+            "before": "6000.5",
+            "after": "6000.50"
+          }
+        ],
+        "errors": [
+          "created_date: 无法解析日期: 2024-13-45"
+        ]
+      },
+      {
+        "row_number": 5,
+        "source": {
+          "地区": "广州",
+          "状态": "INACTIVE",
+          "信用额度": "",
+          "创建日期": "",
+          "客户名称": "上海博远贸易有限公司",
+          "客户等级": "",
+          "客户编号": "C_000004",
+          "电子邮箱": "contact4@example.com",
+          "联系电话": ""
+        },
+        "transformed": {
+          "customer_code": "C000004",
+          "customer_name": "上海博远贸易有限公司",
+          "customer_tier": "KEY_ACCOUNT",
+          "phone": null,
+          "email": "contact4@example.com",
+          "credit_limit": "0.00",
+          "status": "INACTIVE",
+          "region": "广州",
+          "created_date": null
+        },
+        "rules_applied": [
+          {
+            "target_field": "customer_code",
+            "rule_id": "30512a42-3244-46fe-92f0-be20c47fabb8",
+            "rule_type": "trim",
+            "version": 2,
+            "before": "C_000004",
+            "after": "C_000004"
+          },
+          {
+            "target_field": "customer_code",
+            "rule_id": "d629f7ed-b123-436e-96e6-18963003e6c1",
+            "rule_type": "normalize_code",
+            "version": 2,
+            "before": "C_000004",
+            "after": "C000004"
+          },
+          {
+            "target_field": "customer_name",
+            "rule_id": "1fb608a1-4b75-44bc-a5a6-5ddb1e3e44d1",
+            "rule_type": "trim",
+            "version": 2,
+            "before": "上海博远贸易有限公司",
+            "after": "上海博远贸易有限公司"
+          },
+          {
+            "target_field": "customer_tier",
+            "rule_id": "a3bdd57c-acf7-4124-a433-fe815b53aadd",
+            "rule_type": "trim",
+            "version": 2,
+            "before": "",
+            "after": ""
+          },
+          {
+            "target_field": "customer_tier",
+            "rule_id": "5b6c81ca-4674-45f3-a944-e92ea1f1b280",
+            "rule_type": "lookup",
+            "version": 2,
+            "before": "",
+            "after": "KA"
+          },
+          {
+            "target_field": "customer_tier",
+            "rule_id": "2742971b-45e1-4248-aa8c-d7d93a15f457",
+            "rule_type": "default",
+            "version": 2,
+            "before": "KA",
+            "after": "KA"
+          },
+          {
+            "target_field": "customer_tier",
+            "rule_id": "03e37938-9906-4d13-9079-993198d013d0",
+            "rule_type": "enum_map",
+            "version": 2,
+            "before": "KA",
+            "after": "KEY_ACCOUNT"
+          },
+          {
+            "target_field": "phone",
+            "rule_id": "de008052-0261-4df9-88ee-5a07c533feff",
+            "rule_type": "phone_normalize",
+            "version": 2,
+            "before": "",
+            "after": null
+          },
+          {
+            "target_field": "email",
+            "rule_id": "2e4353c9-0224-454c-b9d4-98aee6d70d65",
+            "rule_type": "lower",
+            "version": 2,
+            "before": "contact4@example.com",
+            "after": "contact4@example.com"
+          },
+          {
+            "target_field": "email",
+            "rule_id": "b5ff3905-5fc8-4ba7-bcc7-ffa333be2805",
+            "rule_type": "trim",
+            "version": 2,
+            "before": "contact4@example.com",
+            "after": "contact4@example.com"
+          },
+          {
+            "target_field": "credit_limit",
+            "rule_id": "aa3c4c4f-d529-44d6-a761-cf51233af395",
+            "rule_type": "currency_parse",
+            "version": 2,
+            "before": "",
+            "after": "0.00"
+          },
+          {
+            "target_field": "created_date",
+            "rule_id": "cb16ac7d-a82a-4170-ae7d-23afa51026c1",
+            "rule_type": "date_parse",
+            "version": 2,
+            "before": "",
+            "after": null
+          }
+        ],
+        "errors": []
+      },
+      {
+        "row_number": 6,
+        "source": {
+          "地区": "南京",
+          "状态": "POTENTIAL",
+          "信用额度": "-500",
+          "创建日期": "2022.01.16",
+          "客户名称": "南京嘉禾科技有限公司",
+          "客户等级": "VIP客户",
+          "客户编号": "C000005",
+          "电子邮箱": "contact5@example.com",
+          "联系电话": "13800050005"
+        },
+        "transformed": {
+          "customer_code": "C000005",
+          "customer_name": "南京嘉禾科技有限公司",
+          "customer_tier": "VIP",
+          "phone": "13800050005",
+          "email": "contact5@example.com",
+          "credit_limit": "-500.00",
+          "status": "POTENTIAL",
+          "region": "南京",
+          "created_date": "2022-01-16"
+        },
+        "rules_applied": [
+          {
+            "target_field": "customer_code",
+            "rule_id": "30512a42-3244-46fe-92f0-be20c47fabb8",
+            "rule_type": "trim",
+            "version": 2,
+            "before": "C000005",
+            "after": "C000005"
+          },
+          {
+            "target_field": "customer_code",
+            "rule_id": "d629f7ed-b123-436e-96e6-18963003e6c1",
+            "rule_type": "normalize_code",
+            "version": 2,
+            "before": "C000005",
+            "after": "C000005"
+          },
+          {
+            "target_field": "customer_name",
+            "rule_id": "1fb608a1-4b75-44bc-a5a6-5ddb1e3e44d1",
+            "rule_type": "trim",
+            "version": 2,
+            "before": "南京嘉禾科技有限公司",
+            "after": "南京嘉禾科技有限公司"
+          },
+          {
+            "target_field": "customer_tier",
+            "rule_id": "a3bdd57c-acf7-4124-a433-fe815b53aadd",
+            "rule_type": "trim",
+            "version": 2,
+            "before": "VIP客户",
+            "after": "VIP客户"
+          },
+          {
+            "target_field": "customer_tier",
+            "rule_id": "5b6c81ca-4674-45f3-a944-e92ea1f1b280",
+            "rule_type": "lookup",
+            "version": 2,
+            "before": "VIP客户",
+            "after": "VIP客户"
+          },
+          {
+            "target_field": "customer_tier",
+            "rule_id": "2742971b-45e1-4248-aa8c-d7d93a15f457",
+            "rule_type": "default",
+            "version": 2,
+            "before": "VIP客户",
+            "after": "VIP客户"
+          },
+          {
+            "target_field": "customer_tier",
+            "rule_id": "03e37938-9906-4d13-9079-993198d013d0",
+            "rule_type": "enum_map",
+            "version": 2,
+            "before": "VIP客户",
+            "after": "VIP"
+          },
+          {
+            "target_field": "phone",
+            "rule_id": "de008052-0261-4df9-88ee-5a07c533feff",
+            "rule_type": "phone_normalize",
+            "version": 2,
+            "before": "13800050005",
+            "after": "13800050005"
+          },
+          {
+            "target_field": "email",
+            "rule_id": "2e4353c9-0224-454c-b9d4-98aee6d70d65",
+            "rule_type": "lower",
+            "version": 2,
+            "before": "contact5@example.com",
+            "after": "contact5@example.com"
+          },
+          {
+            "target_field": "email",
+            "rule_id": "b5ff3905-5fc8-4ba7-bcc7-ffa333be2805",
+            "rule_type": "trim",
+            "version": 2,
+            "before": "contact5@example.com",
+            "after": "contact5@example.com"
+          },
+          {
+            "target_field": "credit_limit",
+            "rule_id": "aa3c4c4f-d529-44d6-a761-cf51233af395",
+            "rule_type": "currency_parse",
+            "version": 2,
+            "before": "-500",
+            "after": "-500.00"
+          },
+          {
+            "target_field": "created_date",
+            "rule_id": "cb16ac7d-a82a-4170-ae7d-23afa51026c1",
+            "rule_type": "date_parse",
+            "version": 2,
+            "before": "2022.01.16",
+            "after": "2022-01-16"
+          }
+        ],
+        "errors": []
+      }
+    ],
+    "approved_mappings": 9,
+    "approved_rules": 12,
+    "note": "仅执行 APPROVED 状态的规则与映射"
+  },
+  "validation_customer": {
+    "id": "a004329c-6d20-4953-8f94-9f986adef76e",
+    "project_id": "61a31cc5-7fcb-4e73-acc1-235ea28b0362",
+    "target_schema_id": "220648bb-219e-451f-b75d-646f94447e8c",
+    "source_schema_id": "66a98099-4058-47c1-80a1-bbbe1e9e3751",
+    "status": "COMPLETED",
+    "rows_total": 61,
+    "rows_passed": 34,
+    "rows_failed": 27,
+    "rows_quarantined": 27,
+    "duration_ms": 37,
+    "summary": {
+      "rows_total": 61,
+      "rows_passed": 34,
+      "rows_failed": 27,
+      "rows_quarantined": 27,
+      "rules_evaluated": 8,
+      "failures_by_rule": {
+        "CRM-UNQ-CODE": 2,
+        "TRANSFORM": 10,
+        "CRM-FMT-PHONE": 8,
+        "CRM-RNG-CREDIT": 8,
+        "CRM-ENUM-TIER": 6,
+        "CRM-CROSS-CREDIT": 3,
+        "CRM-REQ-NAME": 3
+      },
+      "by_severity": {
+        "ERROR": 37,
+        "WARNING": 0,
+        "INFO": 3
+      }
+    },
+    "created_at": "2026-12-01T19:27:21.217228+00:00"
+  },
+  "quarantine_sample": {
+    "items": [
+      {
+        "id": "748f09c3-aa48-4599-9d69-d8529ff8426f",
+        "run_id": "a004329c-6d20-4953-8f94-9f986adef76e",
+        "rule_id": null,
+        "rule_version": 0,
+        "source_row_id": "dffc81a2-998d-43f0-839c-cc57dda80b3e",
+        "severity": "ERROR",
+        "status": "FAIL",
+        "is_quarantined": true,
+        "message": "转换失败: created_date: 无法解析日期: 2024-13-45",
+        "details": {
+          "field": "",
+          "value": null,
+          "expected": "可转换的源值"
+        },
+        "executed_at": "2026-12-01T19:27:21.217228+00:00",
+        "waived_reason": "",
+        "rule_code": "TRANSFORM",
+        "row_number": 4,
+        "row_data": {
+          "地区": "上海",
+          "状态": "ACTIVE",
+          "信用额度": "6000.5",
+          "创建日期": "2024-13-45",
+          "客户名称": "北京嘉禾供应链管理有限公司",
+          "客户等级": "普通客户",
+          "客户编号": "CUST000003",
+          "电子邮箱": "contact3@example.com",
+          "联系电话": "1380003"
+        }
+      },
+      {
+        "id": "a174e5b1-eebb-4977-8233-614bba0bd546",
+        "run_id": "a004329c-6d20-4953-8f94-9f986adef76e",
+        "rule_id": "5ce0f89d-3833-49d5-bf45-b6012f5b1980",
+        "rule_version": 1,
+        "source_row_id": "dffc81a2-998d-43f0-839c-cc57dda80b3e",
+        "severity": "ERROR",
+        "status": "FAIL",
+        "is_quarantined": true,
+        "message": "手机号格式不合法",
+        "details": {
+          "field": "phone",
+          "value": "138****0003",
+          "expected": "^1[3-9]\\d{9}$"
+        },
+        "executed_at": "2026-12-01T19:27:21.217228+00:00",
+        "waived_reason": "",
+        "rule_code": "CRM-FMT-PHONE",
+        "row_number": 4,
+        "row_data": {
+          "地区": "上海",
+          "状态": "ACTIVE",
+          "信用额度": "6000.5",
+          "创建日期": "2024-13-45",
+          "客户名称": "北京嘉禾供应链管理有限公司",
+          "客户等级": "普通客户",
+          "客户编号": "CUST000003",
+          "电子邮箱": "contact3@example.com",
+          "联系电话": "1380003"
+        }
+      },
+      {
+        "id": "e2c86c35-7ab6-453f-9ab8-41391c846952",
+        "run_id": "a004329c-6d20-4953-8f94-9f986adef76e",
+        "rule_id": "f9935686-401e-457f-8057-fc0d20a26cb8",
+        "rule_version": 1,
+        "source_row_id": "ff38e832-40e0-459c-a7ba-a51c7ace03f9",
+        "severity": "ERROR",
+        "status": "FAIL",
+        "is_quarantined": true,
+        "message": "信用额度必须在合理区间",
+        "details": {
+          "field": "credit_limit",
+          "value": "-500.00",
+          "expected": "0 ~ 100000000"
+        },
+        "executed_at": "2026-12-01T19:27:21.217228+00:00",
+        "waived_reason": "",
+        "rule_code": "CRM-RNG-CREDIT",
+        "row_number": 6,
+        "row_data": {
+          "地区": "南京",
+          "状态": "POTENTIAL",
+          "信用额度": "-500",
+          "创建日期": "2022.01.16",
+          "客户名称": "南京嘉禾科技有限公司",
+          "客户等级": "VIP客户",
+          "客户编号": "C000005",
+          "电子邮箱": "contact5@example.com",
+          "联系电话": "13800050005"
+        }
+      },
+      {
+        "id": "1b9c7ddf-9432-47d4-bcc0-5408b4c152bf",
+        "run_id": "a004329c-6d20-4953-8f94-9f986adef76e",
+        "rule_id": "7f8ac050-bbbf-44b3-ac21-6b80e7d5025e",
+        "rule_version": 1,
+        "source_row_id": "4a74c900-fb35-4ff1-bfd9-f11902477fee",
+        "severity": "ERROR",
+        "status": "FAIL",
+        "is_quarantined": true,
+        "message": "客户等级不在允许范围",
+        "details": {
+          "field": "customer_tier",
+          "value": "黑金",
+          "expected": "KEY_ACCOUNT, PROSPECT, STANDARD, VIP"
+        },
+        "executed_at": "2026-12-01T19:27:21.217228+00:00",
+        "waived_reason": "",
+        "rule_code": "CRM-ENUM-TIER",
+        "row_number": 8,
+        "row_data": {
+          "地区": "杭州",
+          "状态": "INACTIVE",
+          "信用额度": "¥12,000.00",
+          "创建日期": "2022/01/22",
+          "客户名称": "广州宏图电子商务有限公司",
+          "客户等级": "黑金",
+          "客户编号": "C000007",
+          "电子邮箱": "contact7@example.com",
+          "联系电话": "13800070007"
+        }
+      },
+      {
+        "id": "20b22410-9fab-43b2-9926-359c52c75de6",
+        "run_id": "a004329c-6d20-4953-8f94-9f986adef76e",
+        "rule_id": null,
+        "rule_version": 0,
+        "source_row_id": "5bc954f9-0fed-4d53-9d45-e2d7c922df08",
+        "severity": "ERROR",
+        "status": "FAIL",
+        "is_quarantined": true,
+        "message": "转换失败: created_date: 无法解析日期: 2024-13-45",
+        "details": {
+          "field": "",
+          "value": null,
+          "expected": "可转换的源值"
+        },
+        "executed_at": "2026-12-01T19:27:21.217228+00:00",
+        "waived_reason": "",
+        "rule_code": "TRANSFORM",
+        "row_number": 10,
+        "row_data": {
+          "地区": "成都",
+          "状态": "ACTIVE",
+          "信用额度": "15000",
+          "创建日期": "2024-13-45",
+          "客户名称": "杭州中科贸易有限公司",
+          "客户等级": "NORMAL",
+          "客户编号": "9",
+          "电子邮箱": "contact9@example.com",
+          "联系电话": "138 0009 0009"
+        }
+      },
+      {
+        "id": "ef334081-dcf0-4ac2-8427-a50987b567fe",
+        "run_id": "a004329c-6d20-4953-8f94-9f986adef76e",
+        "rule_id": "5ce0f89d-3833-49d5-bf45-b6012f5b1980",
+        "rule_version": 1,
+        "source_row_id": "2b290df2-4e8b-4e1f-a8e8-a89497aa1b9c",
+        "severity": "ERROR",
+        "status": "FAIL",
+        "is_quarantined": true,
+        "message": "手机号格式不合法",
+        "details": {
+          "field": "phone",
+          "value": "138****0011",
+          "expected": "^1[3-9]\\d{9}$"
+        },
+        "executed_at": "2026-12-01T19:27:21.217228+00:00",
+        "waived_reason": "",
+        "rule_code": "CRM-FMT-PHONE",
+        "row_number": 12,
+        "row_data": {
+          "地区": "杭州",
+          "状态": "POTENTIAL",
+          "信用额度": "",
+          "创建日期": "2022.02.03",
+          "客户名称": "成都天成电子商务有限公司",
+          "客户等级": "VIP",
+          "客户编号": "C_000011",
+          "电子邮箱": "",
+          "联系电话": "1380011"
+        }
+      },
+      {
+        "id": "9dbd9cfa-7ada-401f-a78e-d6adcb5dd899",
+        "run_id": "a004329c-6d20-4953-8f94-9f986adef76e",
+        "rule_id": "f9935686-401e-457f-8057-fc0d20a26cb8",
+        "rule_version": 1,
+        "source_row_id": "4e2b964e-b1e0-4828-a772-e9197299269b",
+        "severity": "ERROR",
+        "status": "FAIL",
+        "is_quarantined": true,
+        "message": "信用额度必须在合理区间",
+        "details": {
+          "field": "credit_limit",
+          "value": "-500.00",
+          "expected": "0 ~ 100000000"
+        },
+        "executed_at": "2026-12-01T19:27:21.217228+00:00",
+        "waived_reason": "",
+        "rule_code": "CRM-RNG-CREDIT",
+        "row_number": 13,
+        "row_data": {
+          "地区": "南京",
+          "状态": "ACTIVE",
+          "信用额度": "-500",
+          "创建日期": "2022-02-06",
+          "客户名称": "上海智联供应链管理有限公司",
+          "客户等级": "",
+          "客户编号": "C000012",
+          "电子邮箱": "contact12@example.com",
+          "联系电话": ""
+        }
+      },
+      {
+        "id": "3188d31e-a712-46a0-aa8e-1b92525bf70f",
+        "run_id": "a004329c-6d20-4953-8f94-9f986adef76e",
+        "rule_id": null,
+        "rule_version": 0,
+        "source_row_id": "d1c987be-73ba-4202-bcb5-90782ca58967",
+        "severity": "ERROR",
+        "status": "FAIL",
+        "is_quarantined": true,
+        "message": "转换失败: created_date: 无法解析日期: 2024-13-45",
+        "details": {
+          "field": "",
+          "value": null,
+          "expected": "可转换的源值"
+        },
+        "executed_at": "2026-12-01T19:27:21.217228+00:00",
+        "waived_reason": "",
+        "rule_code": "TRANSFORM",
+        "row_number": 16,
+        "row_data": {
+          "地区": "上海",
+          "状态": "ACTIVE",
+          "信用额度": "USD 24,000.00",
+          "创建日期": "2024-13-45",
+          "客户名称": "西安华创科技有限公司",
+          "客户等级": "VIP客户",
+          "客户编号": "c-15",
+          "电子邮箱": "contact15@example.com",
+          "联系电话": "13800150015"
+        }
+      },
+      {
+        "id": "2b94e113-253c-4b37-8b63-be9cbc1c1d95",
+        "run_id": "a004329c-6d20-4953-8f94-9f986adef76e",
+        "rule_id": "7f8ac050-bbbf-44b3-ac21-6b80e7d5025e",
+        "rule_version": 1,
+        "source_row_id": "5eac5ae4-4384-4407-b36e-7baebe524f8a",
+        "severity": "ERROR",
+        "status": "FAIL",
+        "is_quarantined": true,
+        "message": "客户等级不在允许范围",
+        "details": {
+          "field": "customer_tier",
+          "value": "黑金",
+          "expected": "KEY_ACCOUNT, PROSPECT, STANDARD, VIP"
+        },
+        "executed_at": "2026-12-01T19:27:21.217228+00:00",
+        "waived_reason": "",
+        "rule_code": "CRM-ENUM-TIER",
+        "row_number": 18,
+        "row_data": {
+          "地区": "武汉",
+          "状态": "POTENTIAL",
+          "信用额度": "27000.5",
+          "创建日期": "2022.02.21",
+          "客户名称": "",
+          "客户等级": "黑金",
+          "客户编号": "CUST000017",
+          "电子邮箱": "contact17@example.com",
+          "联系电话": "138 0017 0017"
+        }
+      },
+      {
+        "id": "5b457ae6-e161-40f6-9283-8d25c2f859e5",
+        "run_id": "a004329c-6d20-4953-8f94-9f986adef76e",
+        "rule_id": "36fe6260-5060-42ef-ab3f-b1191c7b72e1",
+        "rule_version": 1,
+        "source_row_id": "a0bacd70-1be2-4c44-a1c2-9750162ff3ec",
+        "severity": "ERROR",
+        "status": "FAIL",
+        "is_quarantined": true,
+        "message": "客户编码重复",
+        "details": {
+          "field": "customer_code",
+          "value": "C000001",
+          "expected": "唯一值"
+        },
+        "executed_at": "2026-12-01T19:27:21.217228+00:00",
+        "waived_reason": "",
+        "rule_code": "CRM-UNQ-CODE",
+        "row_number": 2,
+        "row_data": {
+          "地区": "广州",
+          "状态": "INACTIVE",
+          "信用额度": "USD 3,000.00",
+          "创建日期": "2022/01/04",
+          "客户名称": "北京恒信实业集团",
+          "客户等级": "VIP",
+          "客户编号": "c-1",
+          "电子邮箱": "contact1@example.com",
+          "联系电话": "138 0001 0001"
+        }
+      }
+    ],
+    "total": 37,
+    "run_id": "a004329c-6d20-4953-8f94-9f986adef76e"
+  },
+  "anomaly_explanation": {
+    "source": "rule_engine",
+    "explanation": "规则「转换失败」判定失败：转换失败: created_date: 无法解析日期: 2024-13-45",
+    "likely_cause": "源数据与目标约束不一致",
+    "suggested_fix": "核对源数据与规则配置，修改后重新校验。",
+    "risk": "MEDIUM",
+    "note": "未配置 LLM，以上为由规则元数据生成的确定性解释，不是模型输出。"
+  },
+  "batch_failed": {
+    "id": "1dbccb4b-37be-4d70-9745-2906fd02ca39",
+    "project_id": "61a31cc5-7fcb-4e73-acc1-235ea28b0362",
+    "batch_no": 1,
+    "status": "PARTIAL_SUCCESS",
+    "target_schema_id": "220648bb-219e-451f-b75d-646f94447e8c",
+    "validation_run_id": "a004329c-6d20-4953-8f94-9f986adef76e",
+    "idempotency_key": "demo-61a31cc5-7fcb-4e73-acc1-235ea28b0362-1",
+    "total_records": 61,
+    "succeeded": 33,
+    "updated": 0,
+    "failed": 1,
+    "skipped": 0,
+    "quarantined": 27,
+    "chunk_size": 20,
+    "retry_count": 0,
+    "checkpoint": {
+      "chunk_index": 4,
+      "last_row_number": 64
+    },
+    "dry_run": false,
+    "injected_fault_at": 15,
+    "error_summary": {
+      "failures": [
+        {
+          "row_number": 15,
+          "error": "Injected failure at row 15 (demo fault injection)"
+        }
+      ],
+      "failure_count": 1
+    },
+    "started_at": "2026-12-01T19:27:21.453807+00:00",
+    "finished_at": "2026-12-01T19:27:21.570729+00:00",
+    "created_at": "2026-12-01T19:27:21.315853+00:00",
+    "report": {
+      "batch_id": "1dbccb4b-37be-4d70-9745-2906fd02ca39",
+      "batch_no": 1,
+      "project": "CRM 客户数据迁移（演示）",
+      "industry": "crm",
+      "entity": "customer",
+      "target_table": "tgt_crm_customer",
+      "status": "PARTIAL_SUCCESS",
+      "generated_at": "2026-12-01T19:27:21.590146+00:00",
+      "counts": {
+        "source_total": 61,
+        "quarantined": 27,
+        "succeeded": 33,
+        "updated": 0,
+        "failed": 1,
+        "skipped_duplicate": 0,
+        "transform_failures": 0
+      },
+      "identity": {
+        "formula": "source_total = succeeded + updated + failed + skipped_duplicate + quarantined",
+        "accounted": 61,
+        "difference": 0,
+        "ok": true
+      },
+      "primary_key_check": {
+        "expected": 34,
+        "actual": 33,
+        "missing_count": 1,
+        "extra_count": 0,
+        "missing_samples": [
+          "C000014"
+        ],
+        "extra_samples": [],
+        "ok": false
+      },
+      "field_level_diff": {
+        "fields_checked": 9,
+        "fields_with_mismatch": [],
+        "details": [
+          {
+            "field": "customer_code",
+            "mismatched_rows": 0,
+            "samples": []
+          },
+          {
+            "field": "customer_name",
+            "mismatched_rows": 0,
+            "samples": []
+          },
+          {
+            "field": "customer_tier",
+            "mismatched_rows": 0,
+            "samples": []
+          },
+          {
+            "field": "phone",
+            "mismatched_rows": 0,
+            "samples": []
+          },
+          {
+            "field": "email",
+            "mismatched_rows": 0,
+            "samples": []
+          },
+          {
+            "field": "credit_limit",
+            "mismatched_rows": 0,
+            "samples": []
+          },
+          {
+            "field": "status",
+            "mismatched_rows": 0,
+            "samples": []
+          },
+          {
+            "field": "region",
+            "mismatched_rows": 0,
+            "samples": []
+          },
+          {
+            "field": "created_date",
+            "mismatched_rows": 0,
+            "samples": []
+          }
+        ],
+        "ok": true
+      },
+      "relationship_check": [],
+      "amount_check": [
+        {
+          "field": "credit_limit",
+          "source_total": "1308002.50",
+          "target_total": "1285502.50",
+          "difference": "-22500.00"
+        }
+      ],
+      "duplicate_check": {
+        "duplicate_natural_keys": 0,
+        "samples": []
+      },
+      "error_summary": {
+        "failures": [
+          {
+            "row_number": 15,
+            "error": "Injected failure at row 15 (demo fault injection)"
+          }
+        ],
+        "failure_count": 1
+      }
+    }
+  },
+  "rollback": {
+    "deleted": 33,
+    "restored": 0,
+    "conflicts": [],
+    "message": "回滚完成：删除新增 33 行，还原更新 0 行",
+    "batch": {
+      "id": "1dbccb4b-37be-4d70-9745-2906fd02ca39",
+      "batch_no": 1,
+      "status": "ROLLED_BACK",
+      "target_schema_id": "220648bb-219e-451f-b75d-646f94447e8c",
+      "validation_run_id": "a004329c-6d20-4953-8f94-9f986adef76e",
+      "idempotency_key": "demo-61a31cc5-7fcb-4e73-acc1-235ea28b0362-1",
+      "total_records": 61,
+      "succeeded": 33,
+      "updated": 0,
+      "failed": 1,
+      "skipped": 0,
+      "quarantined": 27,
+      "chunk_size": 20,
+      "retry_count": 0,
+      "checkpoint": {
+        "chunk_index": 4,
+        "last_row_number": 64
+      },
+      "dry_run": false,
+      "injected_fault_at": 15,
+      "error_summary": {
+        "failures": [
+          {
+            "error": "Injected failure at row 15 (demo fault injection)",
+            "row_number": 15
+          }
+        ],
+        "failure_count": 1
+      },
+      "report": {
+        "counts": {
+          "failed": 1,
+          "updated": 0,
+          "succeeded": 33,
+          "quarantined": 27,
+          "source_total": 61,
+          "skipped_duplicate": 0,
+          "transform_failures": 0
+        },
+        "entity": "customer",
+        "status": "PARTIAL_SUCCESS",
+        "project": "CRM 客户数据迁移（演示）",
+        "batch_id": "1dbccb4b-37be-4d70-9745-2906fd02ca39",
+        "batch_no": 1,
+        "identity": {
+          "ok": true,
+          "formula": "source_total = succeeded + updated + failed + skipped_duplicate + quarantined",
+          "accounted": 61,
+          "difference": 0
+        },
+        "industry": "crm",
+        "amount_check": [
+          {
+            "field": "credit_limit",
+            "difference": "-22500.00",
+            "source_total": "1308002.50",
+            "target_total": "1285502.50"
+          }
+        ],
+        "generated_at": "2026-12-01T19:27:21.590146+00:00",
+        "target_table": "tgt_crm_customer",
+        "error_summary": {
+          "failures": [
+            {
+              "error": "Injected failure at row 15 (demo fault injection)",
+              "row_number": 15
+            }
+          ],
+          "failure_count": 1
+        },
+        "duplicate_check": {
+          "samples": [],
+          "duplicate_natural_keys": 0
+        },
+        "field_level_diff": {
+          "ok": true,
+          "details": [
+            {
+              "field": "customer_code",
+              "samples": [],
+              "mismatched_rows": 0
+            },
+            {
+              "field": "customer_name",
+              "samples": [],
+              "mismatched_rows": 0
+            },
+            {
+              "field": "customer_tier",
+              "samples": [],
+              "mismatched_rows": 0
+            },
+            {
+              "field": "phone",
+              "samples": [],
+              "mismatched_rows": 0
+            },
+            {
+              "field": "email",
+              "samples": [],
+              "mismatched_rows": 0
+            },
+            {
+              "field": "credit_limit",
+              "samples": [],
+              "mismatched_rows": 0
+            },
+            {
+              "field": "status",
+              "samples": [],
+              "mismatched_rows": 0
+            },
+            {
+              "field": "region",
+              "samples": [],
+              "mismatched_rows": 0
+            },
+            {
+              "field": "created_date",
+              "samples": [],
+              "mismatched_rows": 0
+            }
+          ],
+          "fields_checked": 9,
+          "fields_with_mismatch": []
+        },
+        "primary_key_check": {
+          "ok": false,
+          "actual": 33,
+          "expected": 34,
+          "extra_count": 0,
+          "extra_samples": [],
+          "missing_count": 1,
+          "missing_samples": [
+            "C000014"
+          ]
+        },
+        "relationship_check": [],
+        "rolled_back_at": "2026-12-01T19:27:21.620176+00:00",
+        "deleted": 33,
+        "restored": 0
+      },
+      "started_at": "2026-12-01T19:27:21.453807+00:00",
+      "finished_at": "2026-12-01T19:27:21.570729+00:00",
+      "created_at": "2026-12-01T19:27:21.315853+00:00",
+      "unresolved_quarantine": 37
+    }
+  },
+  "batch_success": {
+    "id": "b42aeeed-f2d6-4fe4-acb7-2ae7fcd6111c",
+    "project_id": "61a31cc5-7fcb-4e73-acc1-235ea28b0362",
+    "batch_no": 2,
+    "status": "COMPLETED",
+    "target_schema_id": "220648bb-219e-451f-b75d-646f94447e8c",
+    "validation_run_id": "a004329c-6d20-4953-8f94-9f986adef76e",
+    "idempotency_key": "demo-61a31cc5-7fcb-4e73-acc1-235ea28b0362-2",
+    "total_records": 61,
+    "succeeded": 34,
+    "updated": 0,
+    "failed": 0,
+    "skipped": 0,
+    "quarantined": 27,
+    "chunk_size": 20,
+    "retry_count": 0,
+    "checkpoint": {
+      "chunk_index": 4,
+      "last_row_number": 64
+    },
+    "dry_run": false,
+    "injected_fault_at": null,
+    "error_summary": {
+      "failures": [],
+      "failure_count": 0
+    },
+    "started_at": "2026-12-01T19:27:21.700618+00:00",
+    "finished_at": "2026-12-01T19:27:21.794547+00:00",
+    "created_at": "2026-12-01T19:27:21.677460+00:00",
+    "report": {
+      "batch_id": "b42aeeed-f2d6-4fe4-acb7-2ae7fcd6111c",
+      "batch_no": 2,
+      "project": "CRM 客户数据迁移（演示）",
+      "industry": "crm",
+      "entity": "customer",
+      "target_table": "tgt_crm_customer",
+      "status": "COMPLETED",
+      "generated_at": "2026-12-01T19:27:21.812526+00:00",
+      "counts": {
+        "source_total": 61,
+        "quarantined": 27,
+        "succeeded": 34,
+        "updated": 0,
+        "failed": 0,
+        "skipped_duplicate": 0,
+        "transform_failures": 0
+      },
+      "identity": {
+        "formula": "source_total = succeeded + updated + failed + skipped_duplicate + quarantined",
+        "accounted": 61,
+        "difference": 0,
+        "ok": true
+      },
+      "primary_key_check": {
+        "expected": 34,
+        "actual": 34,
+        "missing_count": 0,
+        "extra_count": 0,
+        "missing_samples": [],
+        "extra_samples": [],
+        "ok": true
+      },
+      "field_level_diff": {
+        "fields_checked": 9,
+        "fields_with_mismatch": [],
+        "details": [
+          {
+            "field": "customer_code",
+            "mismatched_rows": 0,
+            "samples": []
+          },
+          {
+            "field": "customer_name",
+            "mismatched_rows": 0,
+            "samples": []
+          },
+          {
+            "field": "customer_tier",
+            "mismatched_rows": 0,
+            "samples": []
+          },
+          {
+            "field": "phone",
+            "mismatched_rows": 0,
+            "samples": []
+          },
+          {
+            "field": "email",
+            "mismatched_rows": 0,
+            "samples": []
+          },
+          {
+            "field": "credit_limit",
+            "mismatched_rows": 0,
+            "samples": []
+          },
+          {
+            "field": "status",
+            "mismatched_rows": 0,
+            "samples": []
+          },
+          {
+            "field": "region",
+            "mismatched_rows": 0,
+            "samples": []
+          },
+          {
+            "field": "created_date",
+            "mismatched_rows": 0,
+            "samples": []
+          }
+        ],
+        "ok": true
+      },
+      "relationship_check": [],
+      "amount_check": [
+        {
+          "field": "credit_limit",
+          "source_total": "1308002.50",
+          "target_total": "1308002.50",
+          "difference": "0.00"
+        }
+      ],
+      "duplicate_check": {
+        "duplicate_natural_keys": 0,
+        "samples": []
+      },
+      "error_summary": {
+        "failures": [],
+        "failure_count": 0
+      }
+    }
+  },
+  "batch_idempotent": {
+    "id": "636052f7-0d37-4e41-b86d-60a646365313",
+    "project_id": "61a31cc5-7fcb-4e73-acc1-235ea28b0362",
+    "batch_no": 3,
+    "status": "COMPLETED",
+    "target_schema_id": "220648bb-219e-451f-b75d-646f94447e8c",
+    "validation_run_id": "a004329c-6d20-4953-8f94-9f986adef76e",
+    "idempotency_key": "demo-61a31cc5-7fcb-4e73-acc1-235ea28b0362-3",
+    "total_records": 61,
+    "succeeded": 0,
+    "updated": 0,
+    "failed": 0,
+    "skipped": 34,
+    "quarantined": 27,
+    "chunk_size": 20,
+    "retry_count": 0,
+    "checkpoint": {
+      "chunk_index": 4,
+      "last_row_number": 64
+    },
+    "dry_run": false,
+    "injected_fault_at": null,
+    "error_summary": {
+      "failures": [],
+      "failure_count": 0
+    },
+    "started_at": "2026-12-01T19:27:21.865737+00:00",
+    "finished_at": "2026-12-01T19:27:21.940386+00:00",
+    "created_at": "2026-12-01T19:27:21.841176+00:00",
+    "report": {
+      "batch_id": "636052f7-0d37-4e41-b86d-60a646365313",
+      "batch_no": 3,
+      "project": "CRM 客户数据迁移（演示）",
+      "industry": "crm",
+      "entity": "customer",
+      "target_table": "tgt_crm_customer",
+      "status": "COMPLETED",
+      "generated_at": "2026-12-01T19:27:21.956517+00:00",
+      "counts": {
+        "source_total": 61,
+        "quarantined": 27,
+        "succeeded": 0,
+        "updated": 0,
+        "failed": 0,
+        "skipped_duplicate": 34,
+        "transform_failures": 0
+      },
+      "identity": {
+        "formula": "source_total = succeeded + updated + failed + skipped_duplicate + quarantined",
+        "accounted": 61,
+        "difference": 0,
+        "ok": true
+      },
+      "primary_key_check": {
+        "expected": 34,
+        "actual": 34,
+        "missing_count": 0,
+        "extra_count": 0,
+        "missing_samples": [],
+        "extra_samples": [],
+        "ok": true
+      },
+      "field_level_diff": {
+        "fields_checked": 9,
+        "fields_with_mismatch": [],
+        "details": [
+          {
+            "field": "customer_code",
+            "mismatched_rows": 0,
+            "samples": []
+          },
+          {
+            "field": "customer_name",
+            "mismatched_rows": 0,
+            "samples": []
+          },
+          {
+            "field": "customer_tier",
+            "mismatched_rows": 0,
+            "samples": []
+          },
+          {
+            "field": "phone",
+            "mismatched_rows": 0,
+            "samples": []
+          },
+          {
+            "field": "email",
+            "mismatched_rows": 0,
+            "samples": []
+          },
+          {
+            "field": "credit_limit",
+            "mismatched_rows": 0,
+            "samples": []
+          },
+          {
+            "field": "status",
+            "mismatched_rows": 0,
+            "samples": []
+          },
+          {
+            "field": "region",
+            "mismatched_rows": 0,
+            "samples": []
+          },
+          {
+            "field": "created_date",
+            "mismatched_rows": 0,
+            "samples": []
+          }
+        ],
+        "ok": true
+      },
+      "relationship_check": [],
+      "amount_check": [
+        {
+          "field": "credit_limit",
+          "source_total": "1308002.50",
+          "target_total": "1308002.50",
+          "difference": "0.00"
+        }
+      ],
+      "duplicate_check": {
+        "duplicate_natural_keys": 0,
+        "samples": []
+      },
+      "error_summary": {
+        "failures": [],
+        "failure_count": 0
+      }
+    }
+  },
+  "report_customer": {
+    "batch_id": "b42aeeed-f2d6-4fe4-acb7-2ae7fcd6111c",
+    "batch_no": 2,
+    "project": "CRM 客户数据迁移（演示）",
+    "industry": "crm",
+    "entity": "customer",
+    "target_table": "tgt_crm_customer",
+    "status": "COMPLETED",
+    "generated_at": "2026-12-01T19:27:22.002785+00:00",
+    "counts": {
+      "source_total": 61,
+      "quarantined": 27,
+      "succeeded": 34,
+      "updated": 0,
+      "failed": 0,
+      "skipped_duplicate": 0,
+      "transform_failures": 0
+    },
+    "identity": {
+      "formula": "source_total = succeeded + updated + failed + skipped_duplicate + quarantined",
+      "accounted": 61,
+      "difference": 0,
+      "ok": true
+    },
+    "primary_key_check": {
+      "expected": 34,
+      "actual": 34,
+      "missing_count": 0,
+      "extra_count": 0,
+      "missing_samples": [],
+      "extra_samples": [],
+      "ok": true
+    },
+    "field_level_diff": {
+      "fields_checked": 9,
+      "fields_with_mismatch": [],
+      "details": [
+        {
+          "field": "customer_code",
+          "mismatched_rows": 0,
+          "samples": []
+        },
+        {
+          "field": "customer_name",
+          "mismatched_rows": 0,
+          "samples": []
+        },
+        {
+          "field": "customer_tier",
+          "mismatched_rows": 0,
+          "samples": []
+        },
+        {
+          "field": "phone",
+          "mismatched_rows": 0,
+          "samples": []
+        },
+        {
+          "field": "email",
+          "mismatched_rows": 0,
+          "samples": []
+        },
+        {
+          "field": "credit_limit",
+          "mismatched_rows": 0,
+          "samples": []
+        },
+        {
+          "field": "status",
+          "mismatched_rows": 0,
+          "samples": []
+        },
+        {
+          "field": "region",
+          "mismatched_rows": 0,
+          "samples": []
+        },
+        {
+          "field": "created_date",
+          "mismatched_rows": 0,
+          "samples": []
+        }
+      ],
+      "ok": true
+    },
+    "relationship_check": [],
+    "amount_check": [
+      {
+        "field": "credit_limit",
+        "source_total": "1308002.50",
+        "target_total": "1308002.50",
+        "difference": "0.00"
+      }
+    ],
+    "duplicate_check": {
+      "duplicate_natural_keys": 0,
+      "samples": []
+    },
+    "error_summary": {
+      "failures": [],
+      "failure_count": 0
+    }
+  },
+  "lineage_sample": {
+    "target_record_id": "C000002",
+    "target_table": "tgt_crm_customer",
+    "source": {
+      "file": "customer_old.xlsx",
+      "file_id": "7f4f01e0-b4ca-47b8-9e04-824172f361b0",
+      "file_sha256": "8b04b905950cccbc6dc4d7236959068dc3b4a5d18b52e59d020dc62a7b9bd310",
+      "sheet": "客户主表",
+      "row_number": 3,
+      "source_record_id": "94d9fd3a-a3e9-4709-8d90-554da0e9e51e",
+      "row_data": {
+        "地区": "南京",
+        "状态": "POTENTIAL",
+        "信用额度": "4500",
+        "创建日期": "20220107",
+        "客户名称": "广州中科科技有限公司",
+        "客户等级": "NORMAL",
+        "客户编号": "2",
+        "电子邮箱": "contact2@example.com",
+        "联系电话": "8613800020002"
+      }
+    },
+    "mappings": [
+      {
+        "source_field": "客户等级",
+        "target_field": "customer_tier",
+        "method": "NAME_MATCH",
+        "confidence": 1.0,
+        "version": 2,
+        "reviewed_at": "2026-12-01T19:27:21.063821+00:00"
+      },
+      {
+        "source_field": "创建日期",
+        "target_field": "created_date",
+        "method": "NAME_MATCH",
+        "confidence": 1.0,
+        "version": 2,
+        "reviewed_at": "2026-12-01T19:27:21.065972+00:00"
+      },
+      {
+        "source_field": "电子邮箱",
+        "target_field": "email",
+        "method": "NAME_MATCH",
+        "confidence": 1.0,
+        "version": 2,
+        "reviewed_at": "2026-12-01T19:27:21.064612+00:00"
+      },
+      {
+        "source_field": "客户名称",
+        "target_field": "customer_name",
+        "method": "NAME_MATCH",
+        "confidence": 1.0,
+        "version": 2,
+        "reviewed_at": "2026-12-01T19:27:21.063241+00:00"
+      },
+      {
+        "source_field": "联系电话",
+        "target_field": "phone",
+        "method": "NAME_MATCH",
+        "confidence": 1.0,
+        "version": 2,
+        "reviewed_at": "2026-12-01T19:27:21.064238+00:00"
+      },
+      {
+        "source_field": "状态",
+        "target_field": "status",
+        "method": "NAME_MATCH",
+        "confidence": 1.0,
+        "version": 2,
+        "reviewed_at": "2026-12-01T19:27:21.065346+00:00"
+      },
+      {
+        "source_field": "信用额度",
+        "target_field": "credit_limit",
+        "method": "NAME_MATCH",
+        "confidence": 1.0,
+        "version": 2,
+        "reviewed_at": "2026-12-01T19:27:21.065052+00:00"
+      },
+      {
+        "source_field": "地区",
+        "target_field": "region",
+        "method": "NAME_MATCH",
+        "confidence": 1.0,
+        "version": 2,
+        "reviewed_at": "2026-12-01T19:27:21.065657+00:00"
+      },
+      {
+        "source_field": "客户编号",
+        "target_field": "customer_code",
+        "method": "NAME_MATCH",
+        "confidence": 1.0,
+        "version": 2,
+        "reviewed_at": "2026-12-01T19:27:21.062219+00:00"
+      }
+    ],
+    "rules": [
+      {
+        "id": "cb16ac7d-a82a-4170-ae7d-23afa51026c1",
+        "field": "created_date",
+        "type": "date_parse",
+        "version": 2,
+        "status": "APPROVED",
+        "approved_at": "2026-12-01T19:27:21.111178+00:00"
+      },
+      {
+        "id": "aa3c4c4f-d529-44d6-a761-cf51233af395",
+        "field": "credit_limit",
+        "type": "currency_parse",
+        "version": 2,
+        "status": "APPROVED",
+        "approved_at": "2026-12-01T19:27:21.111191+00:00"
+      },
+      {
+        "id": "30512a42-3244-46fe-92f0-be20c47fabb8",
+        "field": "customer_code",
+        "type": "trim",
+        "version": 2,
+        "status": "APPROVED",
+        "approved_at": "2026-12-01T19:27:21.111194+00:00"
+      },
+      {
+        "id": "d629f7ed-b123-436e-96e6-18963003e6c1",
+        "field": "customer_code",
+        "type": "normalize_code",
+        "version": 2,
+        "status": "APPROVED",
+        "approved_at": "2026-12-01T19:27:21.111197+00:00"
+      },
+      {
+        "id": "1fb608a1-4b75-44bc-a5a6-5ddb1e3e44d1",
+        "field": "customer_name",
+        "type": "trim",
+        "version": 2,
+        "status": "APPROVED",
+        "approved_at": "2026-12-01T19:27:21.111200+00:00"
+      },
+      {
+        "id": "a3bdd57c-acf7-4124-a433-fe815b53aadd",
+        "field": "customer_tier",
+        "type": "trim",
+        "version": 2,
+        "status": "APPROVED",
+        "approved_at": "2026-12-01T19:27:21.111202+00:00"
+      },
+      {
+        "id": "5b6c81ca-4674-45f3-a944-e92ea1f1b280",
+        "field": "customer_tier",
+        "type": "lookup",
+        "version": 2,
+        "status": "APPROVED",
+        "approved_at": "2026-12-01T19:27:21.157369+00:00"
+      },
+      {
+        "id": "2742971b-45e1-4248-aa8c-d7d93a15f457",
+        "field": "customer_tier",
+        "type": "default",
+        "version": 2,
+        "status": "APPROVED",
+        "approved_at": "2026-12-01T19:27:21.111205+00:00"
+      },
+      {
+        "id": "03e37938-9906-4d13-9079-993198d013d0",
+        "field": "customer_tier",
+        "type": "enum_map",
+        "version": 2,
+        "status": "APPROVED",
+        "approved_at": "2026-12-01T19:27:21.111210+00:00"
+      },
+      {
+        "id": "2e4353c9-0224-454c-b9d4-98aee6d70d65",
+        "field": "email",
+        "type": "lower",
+        "version": 2,
+        "status": "APPROVED",
+        "approved_at": "2026-12-01T19:27:21.111213+00:00"
+      },
+      {
+        "id": "b5ff3905-5fc8-4ba7-bcc7-ffa333be2805",
+        "field": "email",
+        "type": "trim",
+        "version": 2,
+        "status": "APPROVED",
+        "approved_at": "2026-12-01T19:27:21.111216+00:00"
+      },
+      {
+        "id": "de008052-0261-4df9-88ee-5a07c533feff",
+        "field": "phone",
+        "type": "phone_normalize",
+        "version": 2,
+        "status": "APPROVED",
+        "approved_at": "2026-12-01T19:27:21.111218+00:00"
+      }
+    ],
+    "rules_applied": [
+      {
+        "after": "2",
+        "before": "2",
+        "rule_id": "30512a42-3244-46fe-92f0-be20c47fabb8",
+        "version": 2,
+        "rule_type": "trim",
+        "target_field": "customer_code"
+      },
+      {
+        "after": "C000002",
+        "before": "2",
+        "rule_id": "d629f7ed-b123-436e-96e6-18963003e6c1",
+        "version": 2,
+        "rule_type": "normalize_code",
+        "target_field": "customer_code"
+      },
+      {
+        "after": "广州中科科技有限公司",
+        "before": "广州中科科技有限公司",
+        "rule_id": "1fb608a1-4b75-44bc-a5a6-5ddb1e3e44d1",
+        "version": 2,
+        "rule_type": "trim",
+        "target_field": "customer_name"
+      },
+      {
+        "after": "NORMAL",
+        "before": "NORMAL",
+        "rule_id": "a3bdd57c-acf7-4124-a433-fe815b53aadd",
+        "version": 2,
+        "rule_type": "trim",
+        "target_field": "customer_tier"
+      },
+      {
+        "after": "NORMAL",
+        "before": "NORMAL",
+        "rule_id": "5b6c81ca-4674-45f3-a944-e92ea1f1b280",
+        "version": 2,
+        "rule_type": "lookup",
+        "target_field": "customer_tier"
+      },
+      {
+        "after": "NORMAL",
+        "before": "NORMAL",
+        "rule_id": "2742971b-45e1-4248-aa8c-d7d93a15f457",
+        "version": 2,
+        "rule_type": "default",
+        "target_field": "customer_tier"
+      },
+      {
+        "after": "STANDARD",
+        "before": "NORMAL",
+        "rule_id": "03e37938-9906-4d13-9079-993198d013d0",
+        "version": 2,
+        "rule_type": "enum_map",
+        "target_field": "customer_tier"
+      },
+      {
+        "after": "13800020002",
+        "before": "8613800020002",
+        "rule_id": "de008052-0261-4df9-88ee-5a07c533feff",
+        "version": 2,
+        "rule_type": "phone_normalize",
+        "target_field": "phone"
+      },
+      {
+        "after": "contact2@example.com",
+        "before": "contact2@example.com",
+        "rule_id": "2e4353c9-0224-454c-b9d4-98aee6d70d65",
+        "version": 2,
+        "rule_type": "lower",
+        "target_field": "email"
+      },
+      {
+        "after": "contact2@example.com",
+        "before": "contact2@example.com",
+        "rule_id": "b5ff3905-5fc8-4ba7-bcc7-ffa333be2805",
+        "version": 2,
+        "rule_type": "trim",
+        "target_field": "email"
+      },
+      {
+        "after": "4500.00",
+        "before": "4500",
+        "rule_id": "aa3c4c4f-d529-44d6-a761-cf51233af395",
+        "version": 2,
+        "rule_type": "currency_parse",
+        "target_field": "credit_limit"
+      },
+      {
+        "after": "2022-01-07",
+        "before": "20220107",
+        "rule_id": "cb16ac7d-a82a-4170-ae7d-23afa51026c1",
+        "version": 2,
+        "rule_type": "date_parse",
+        "target_field": "created_date"
+      }
+    ],
+    "validation": [],
+    "batch": {
+      "id": "b42aeeed-f2d6-4fe4-acb7-2ae7fcd6111c",
+      "batch_no": 2,
+      "status": "COMPLETED",
+      "validation_run_id": "a004329c-6d20-4953-8f94-9f986adef76e",
+      "finished_at": "2026-12-01T19:27:21.794547+00:00",
+      "reviewed_rules_version_note": "规则版本取自 migration_records.lineage 快照"
+    },
+    "migration_record": {
+      "id": "5f76952d-96a2-4df7-a30f-cd31fca1b4c9",
+      "batch_id": "b42aeeed-f2d6-4fe4-acb7-2ae7fcd6111c",
+      "source_row_id": "62e91c45-93f0-4cd1-964f-f417066b729a",
+      "source_record_id": "94d9fd3a-a3e9-4709-8d90-554da0e9e51e",
+      "target_table": "tgt_crm_customer",
+      "target_record_id": "C000002",
+      "status": "SUCCESS",
+      "attempt": 1,
+      "error": "",
+      "lineage": {
+        "rules": [
+          {
+            "after": "2",
+            "before": "2",
+            "rule_id": "30512a42-3244-46fe-92f0-be20c47fabb8",
+            "version": 2,
+            "rule_type": "trim",
+            "target_field": "customer_code"
+          },
+          {
+            "after": "C000002",
+            "before": "2",
+            "rule_id": "d629f7ed-b123-436e-96e6-18963003e6c1",
+            "version": 2,
+            "rule_type": "normalize_code",
+            "target_field": "customer_code"
+          },
+          {
+            "after": "广州中科科技有限公司",
+            "before": "广州中科科技有限公司",
+            "rule_id": "1fb608a1-4b75-44bc-a5a6-5ddb1e3e44d1",
+            "version": 2,
+            "rule_type": "trim",
+            "target_field": "customer_name"
+          },
+          {
+            "after": "NORMAL",
+            "before": "NORMAL",
+            "rule_id": "a3bdd57c-acf7-4124-a433-fe815b53aadd",
+            "version": 2,
+            "rule_type": "trim",
+            "target_field": "customer_tier"
+          },
+          {
+            "after": "NORMAL",
+            "before": "NORMAL",
+            "rule_id": "5b6c81ca-4674-45f3-a944-e92ea1f1b280",
+            "version": 2,
+            "rule_type": "lookup",
+            "target_field": "customer_tier"
+          },
+          {
+            "after": "NORMAL",
+            "before": "NORMAL",
+            "rule_id": "2742971b-45e1-4248-aa8c-d7d93a15f457",
+            "version": 2,
+            "rule_type": "default",
+            "target_field": "customer_tier"
+          },
+          {
+            "after": "STANDARD",
+            "before": "NORMAL",
+            "rule_id": "03e37938-9906-4d13-9079-993198d013d0",
+            "version": 2,
+            "rule_type": "enum_map",
+            "target_field": "customer_tier"
+          },
+          {
+            "after": "13800020002",
+            "before": "8613800020002",
+            "rule_id": "de008052-0261-4df9-88ee-5a07c533feff",
+            "version": 2,
+            "rule_type": "phone_normalize",
+            "target_field": "phone"
+          },
+          {
+            "after": "contact2@example.com",
+            "before": "contact2@example.com",
+            "rule_id": "2e4353c9-0224-454c-b9d4-98aee6d70d65",
+            "version": 2,
+            "rule_type": "lower",
+            "target_field": "email"
+          },
+          {
+            "after": "contact2@example.com",
+            "before": "contact2@example.com",
+            "rule_id": "b5ff3905-5fc8-4ba7-bcc7-ffa333be2805",
+            "version": 2,
+            "rule_type": "trim",
+            "target_field": "email"
+          },
+          {
+            "after": "4500.00",
+            "before": "4500",
+            "rule_id": "aa3c4c4f-d529-44d6-a761-cf51233af395",
+            "version": 2,
+            "rule_type": "currency_parse",
+            "target_field": "credit_limit"
+          },
+          {
+            "after": "2022-01-07",
+            "before": "20220107",
+            "rule_id": "cb16ac7d-a82a-4170-ae7d-23afa51026c1",
+            "version": 2,
+            "rule_type": "date_parse",
+            "target_field": "created_date"
+          }
+        ],
+        "batch_no": 2,
+        "row_number": 3,
+        "target_key": "C000002",
+        "migrated_at": "2026-12-01T19:27:21.721065+00:00",
+        "source_file": "客户主表",
+        "target_row_id": 34,
+        "source_record_id": "94d9fd3a-a3e9-4709-8d90-554da0e9e51e",
+        "validation_run_id": "a004329c-6d20-4953-8f94-9f986adef76e"
+      },
+      "duration_ms": 5,
+      "migrated_at": "2026-12-01T19:27:21.714735+00:00"
+    },
+    "target_record": {
+      "id": "34",
+      "customer_code": "C000002",
+      "customer_name": "广州中科科技有限公司",
+      "customer_tier": "STANDARD",
+      "phone": "13800020002",
+      "email": "contact2@example.com",
+      "credit_limit": "4500.00",
+      "status": "POTENTIAL",
+      "region": "南京",
+      "created_date": "2022-01-07",
+      "_source_record_id": "94d9fd3a-a3e9-4709-8d90-554da0e9e51e",
+      "_migration_id": "b42aeeed-f2d6-4fe4-acb7-2ae7fcd6111c",
+      "_row_version": "1",
+      "_loaded_at": "2026-12-01 19:27:21.714735+00:00",
+      "_updated_at": "2026-12-01 19:27:21.714735+00:00"
+    }
+  },
+  "contacts": {
+    "validation": {
+      "id": "d12d4941-a74b-435e-81a9-23f59a68252a",
+      "project_id": "61a31cc5-7fcb-4e73-acc1-235ea28b0362",
+      "target_schema_id": "0d893487-c844-42a0-ad76-cf4d15c934c3",
+      "source_schema_id": "09f0ee5b-d5c4-4bcf-bc29-d988d3ca3e41",
+      "status": "COMPLETED",
+      "rows_total": 80,
+      "rows_passed": 23,
+      "rows_failed": 57,
+      "rows_quarantined": 57,
+      "duration_ms": 27,
+      "summary": {
+        "rows_total": 80,
+        "rows_passed": 23,
+        "rows_failed": 57,
+        "rows_quarantined": 57,
+        "rules_evaluated": 5,
+        "failures_by_rule": {
+          "CTC-FK-CUSTOMER": 48,
+          "CTC-REQ-NAME": 16,
+          "CTC-FMT-PHONE": 10
+        },
+        "by_severity": {
+          "ERROR": 74,
+          "WARNING": 0,
+          "INFO": 0
+        }
+      },
+      "created_at": "2026-12-01T19:27:22.167410+00:00"
+    },
+    "batch": {
+      "id": "0fe10732-06f2-4f2e-9f8d-e8161a93cb2e",
+      "project_id": "61a31cc5-7fcb-4e73-acc1-235ea28b0362",
+      "batch_no": 4,
+      "status": "COMPLETED",
+      "target_schema_id": "0d893487-c844-42a0-ad76-cf4d15c934c3",
+      "validation_run_id": "d12d4941-a74b-435e-81a9-23f59a68252a",
+      "idempotency_key": "demo-61a31cc5-7fcb-4e73-acc1-235ea28b0362-contacts",
+      "total_records": 80,
+      "succeeded": 23,
+      "updated": 0,
+      "failed": 0,
+      "skipped": 0,
+      "quarantined": 57,
+      "chunk_size": 50,
+      "retry_count": 0,
+      "checkpoint": {
+        "chunk_index": 2,
+        "last_row_number": 81
+      },
+      "dry_run": false,
+      "injected_fault_at": null,
+      "error_summary": {
+        "failures": [],
+        "failure_count": 0
+      },
+      "started_at": "2026-12-01T19:27:22.338015+00:00",
+      "finished_at": "2026-12-01T19:27:22.393390+00:00",
+      "created_at": "2026-12-01T19:27:22.216157+00:00",
+      "report": {
+        "batch_id": "0fe10732-06f2-4f2e-9f8d-e8161a93cb2e",
+        "batch_no": 4,
+        "project": "CRM 客户数据迁移（演示）",
+        "industry": "crm",
+        "entity": "customer_contact",
+        "target_table": "tgt_crm_customer_contact",
+        "status": "COMPLETED",
+        "generated_at": "2026-12-01T19:27:22.404876+00:00",
+        "counts": {
+          "source_total": 80,
+          "quarantined": 57,
+          "succeeded": 23,
+          "updated": 0,
+          "failed": 0,
+          "skipped_duplicate": 0,
+          "transform_failures": 0
+        },
+        "identity": {
+          "formula": "source_total = succeeded + updated + failed + skipped_duplicate + quarantined",
+          "accounted": 80,
+          "difference": 0,
+          "ok": true
+        },
+        "primary_key_check": {
+          "expected": 23,
+          "actual": 23,
+          "missing_count": 0,
+          "extra_count": 0,
+          "missing_samples": [],
+          "extra_samples": [],
+          "ok": true
+        },
+        "field_level_diff": {
+          "fields_checked": 8,
+          "fields_with_mismatch": [],
+          "details": [
+            {
+              "field": "contact_code",
+              "mismatched_rows": 0,
+              "samples": []
+            },
+            {
+              "field": "customer_code",
+              "mismatched_rows": 0,
+              "samples": []
+            },
+            {
+              "field": "contact_name",
+              "mismatched_rows": 0,
+              "samples": []
+            },
+            {
+              "field": "phone",
+              "mismatched_rows": 0,
+              "samples": []
+            },
+            {
+              "field": "email",
+              "mismatched_rows": 0,
+              "samples": []
+            },
+            {
+              "field": "title",
+              "mismatched_rows": 0,
+              "samples": []
+            },
+            {
+              "field": "department",
+              "mismatched_rows": 0,
+              "samples": []
+            },
+            {
+              "field": "is_primary",
+              "mismatched_rows": 0,
+              "samples": []
+            }
+          ],
+          "ok": true
+        },
+        "relationship_check": [
+          {
+            "rule": "CTC-FK-CUSTOMER",
+            "field": "customer_code",
+            "reference": "tgt_crm_customer.customer_code",
+            "orphan_rows": 0
+          }
+        ],
+        "amount_check": [],
+        "duplicate_check": {
+          "duplicate_natural_keys": 0,
+          "samples": []
+        },
+        "error_summary": {
+          "failures": [],
+          "failure_count": 0
+        }
+      }
+    }
+  },
+  "report_contacts": {
+    "batch_id": "0fe10732-06f2-4f2e-9f8d-e8161a93cb2e",
+    "batch_no": 4,
+    "project": "CRM 客户数据迁移（演示）",
+    "industry": "crm",
+    "entity": "customer_contact",
+    "target_table": "tgt_crm_customer_contact",
+    "status": "COMPLETED",
+    "generated_at": "2026-12-01T19:27:22.434092+00:00",
+    "counts": {
+      "source_total": 80,
+      "quarantined": 57,
+      "succeeded": 23,
+      "updated": 0,
+      "failed": 0,
+      "skipped_duplicate": 0,
+      "transform_failures": 0
+    },
+    "identity": {
+      "formula": "source_total = succeeded + updated + failed + skipped_duplicate + quarantined",
+      "accounted": 80,
+      "difference": 0,
+      "ok": true
+    },
+    "primary_key_check": {
+      "expected": 23,
+      "actual": 23,
+      "missing_count": 0,
+      "extra_count": 0,
+      "missing_samples": [],
+      "extra_samples": [],
+      "ok": true
+    },
+    "field_level_diff": {
+      "fields_checked": 8,
+      "fields_with_mismatch": [],
+      "details": [
+        {
+          "field": "contact_code",
+          "mismatched_rows": 0,
+          "samples": []
+        },
+        {
+          "field": "customer_code",
+          "mismatched_rows": 0,
+          "samples": []
+        },
+        {
+          "field": "contact_name",
+          "mismatched_rows": 0,
+          "samples": []
+        },
+        {
+          "field": "phone",
+          "mismatched_rows": 0,
+          "samples": []
+        },
+        {
+          "field": "email",
+          "mismatched_rows": 0,
+          "samples": []
+        },
+        {
+          "field": "title",
+          "mismatched_rows": 0,
+          "samples": []
+        },
+        {
+          "field": "department",
+          "mismatched_rows": 0,
+          "samples": []
+        },
+        {
+          "field": "is_primary",
+          "mismatched_rows": 0,
+          "samples": []
+        }
+      ],
+      "ok": true
+    },
+    "relationship_check": [
+      {
+        "rule": "CTC-FK-CUSTOMER",
+        "field": "customer_code",
+        "reference": "tgt_crm_customer.customer_code",
+        "orphan_rows": 0
+      }
+    ],
+    "amount_check": [],
+    "duplicate_check": {
+      "duplicate_natural_keys": 0,
+      "samples": []
+    },
+    "error_summary": {
+      "failures": [],
+      "failure_count": 0
+    }
+  },
+  "audit_sample": {
+    "items": [
+      {
+        "id": "7160f91c-e7a8-40a6-9dfc-1ebd69f94038",
+        "action": "migration.finished",
+        "actor_email": "admin@demo.local",
+        "entity_type": "migration_batch",
+        "entity_id": "0fe10732-06f2-4f2e-9f8d-e8161a93cb2e",
+        "detail": {
+          "failed": 0,
+          "status": "COMPLETED",
+          "skipped": 0,
+          "updated": 0,
+          "succeeded": 23,
+          "retry_count": 0
+        },
+        "ip": "172.18.0.4",
+        "created_at": "2026-12-01T19:27:22.392654+00:00"
+      },
+      {
+        "id": "3fba494f-f387-4915-895d-5278db6f0078",
+        "action": "migration.created",
+        "actor_email": "admin@demo.local",
+        "entity_type": "migration_batch",
+        "entity_id": "0fe10732-06f2-4f2e-9f8d-e8161a93cb2e",
+        "detail": {
+          "target": "tgt_crm_customer_contact",
+          "dry_run": false,
+          "batch_no": 4,
+          "quarantined": 57,
+          "total_records": 80,
+          "inject_fault_at": null
+        },
+        "ip": "172.18.0.4",
+        "created_at": "2026-12-01T19:27:22.216157+00:00"
+      },
+      {
+        "id": "abec37ce-fddc-4b7d-9376-f794c82fb2f3",
+        "action": "validation.completed",
+        "actor_email": "admin@demo.local",
+        "entity_type": "validation_run",
+        "entity_id": "d12d4941-a74b-435e-81a9-23f59a68252a",
+        "detail": {
+          "rows": 80,
+          "duration_ms": 27,
+          "quarantined": 57,
+          "target_schema": "CRM 客户联系人"
+        },
+        "ip": "172.18.0.4",
+        "created_at": "2026-12-01T19:27:22.167410+00:00"
+      },
+      {
+        "id": "2f813fd8-576f-4fdd-9260-439926fa9e33",
+        "action": "transform_rule.bulk_approved",
+        "actor_email": "admin@demo.local",
+        "entity_type": "target_schema",
+        "entity_id": "0d893487-c844-42a0-ad76-cf4d15c934c3",
+        "detail": {
+          "count": 6,
+          "fields": [
+            "contact_code",
+            "contact_name",
+            "customer_code",
+            "email",
+            "is_primary",
+            "phone"
+          ]
+        },
+        "ip": "172.18.0.4",
+        "created_at": "2026-12-01T19:27:22.147090+00:00"
+      },
+      {
+        "id": "94392d9c-9c4f-410c-ac47-c1cd542fc1b0",
+        "action": "mapping.approved",
+        "actor_email": "admin@demo.local",
+        "entity_type": "field_mapping",
+        "entity_id": "3f08dd98-756f-445a-9e64-ea1ef569fe6b",
+        "detail": {
+          "ids": [
+            "3f08dd98-756f-445a-9e64-ea1ef569fe6b",
+            "a6e6260a-4159-459a-8a6e-0ea76f7044b8",
+            "9d89b124-269f-462c-8be9-bb241e8fb705",
+            "e2fb7919-c17a-45de-a3a2-8aca4afd48d7",
+            "f6c668d7-8e9e-48fe-a7cd-7875f756d4dc",
+            "f6ea4ff7-b54d-4eee-a992-74f440600ad7",
+            "af9676ff-a71a-4e34-96f4-ded83d2a4a0a",
+            "b4f031ab-db48-47e1-af56-f5a315aea1be"
+          ],
+          "note": "联系人映射复核",
+          "count": 8
+        },
+        "ip": "172.18.0.4",
+        "created_at": "2026-12-01T19:27:22.120841+00:00"
+      },
+      {
+        "id": "cdac8744-6a5e-4822-9ce3-6d4c436722fb",
+        "action": "mapping.suggested",
+        "actor_email": "admin@demo.local",
+        "entity_type": "target_schema",
+        "entity_id": "0d893487-c844-42a0-ad76-cf4d15c934c3",
+        "detail": {
+          "use_ai": true,
+          "ai_status": "DISABLED",
+          "proposals": 8
+        },
+        "ip": "172.18.0.4",
+        "created_at": "2026-12-01T19:27:22.082842+00:00"
+      },
+      {
+        "id": "79c1e9b2-5e81-458b-8777-4eade5376f98",
+        "action": "target_schema.created",
+        "actor_email": "admin@demo.local",
+        "entity_type": "target_schema",
+        "entity_id": "0d893487-c844-42a0-ad76-cf4d15c934c3",
+        "detail": {
+          "entity": "customer_contact",
+          "physical_table": "tgt_crm_customer_contact",
+          "seeded_transform_rules": 6,
+          "seeded_validation_rules": 5
+        },
+        "ip": "172.18.0.4",
+        "created_at": "2026-12-01T19:27:22.057555+00:00"
+      },
+      {
+        "id": "9b243b3c-f400-4322-8e84-dafb2be52adc",
+        "action": "migration.finished",
+        "actor_email": "admin@demo.local",
+        "entity_type": "migration_batch",
+        "entity_id": "636052f7-0d37-4e41-b86d-60a646365313",
+        "detail": {
+          "failed": 0,
+          "status": "COMPLETED",
+          "skipped": 34,
+          "updated": 0,
+          "succeeded": 0,
+          "retry_count": 0
+        },
+        "ip": "172.18.0.4",
+        "created_at": "2026-12-01T19:27:21.939625+00:00"
+      },
+      {
+        "id": "bbef96aa-1ef2-4ef4-9050-a1329753df7c",
+        "action": "migration.created",
+        "actor_email": "admin@demo.local",
+        "entity_type": "migration_batch",
+        "entity_id": "636052f7-0d37-4e41-b86d-60a646365313",
+        "detail": {
+          "target": "tgt_crm_customer",
+          "dry_run": false,
+          "batch_no": 3,
+          "quarantined": 27,
+          "total_records": 61,
+          "inject_fault_at": null
+        },
+        "ip": "172.18.0.4",
+        "created_at": "2026-12-01T19:27:21.841176+00:00"
+      },
+      {
+        "id": "4d7d3416-3b7c-4757-9fe5-06cc27c3d674",
+        "action": "migration.finished",
+        "actor_email": "admin@demo.local",
+        "entity_type": "migration_batch",
+        "entity_id": "b42aeeed-f2d6-4fe4-acb7-2ae7fcd6111c",
+        "detail": {
+          "failed": 0,
+          "status": "COMPLETED",
+          "skipped": 0,
+          "updated": 0,
+          "succeeded": 34,
+          "retry_count": 0
+        },
+        "ip": "172.18.0.4",
+        "created_at": "2026-12-01T19:27:21.793486+00:00"
+      }
+    ],
+    "total": 29,
+    "page": 1,
+    "page_size": 10
+  },
+  "target_rows_sample": {
+    "items": [
+      {
+        "id": "34",
+        "customer_code": "C000002",
+        "customer_name": "广州中科科技有限公司",
+        "customer_tier": "STANDARD",
+        "phone": "13800020002",
+        "email": "contact2@example.com",
+        "credit_limit": "4500.00",
+        "status": "POTENTIAL",
+        "region": "南京",
+        "created_date": "2022-01-07",
+        "_source_record_id": "94d9fd3a-a3e9-4709-8d90-554da0e9e51e",
+        "_migration_id": "b42aeeed-f2d6-4fe4-acb7-2ae7fcd6111c",
+        "_row_version": "1",
+        "_loaded_at": "2026-12-01 19:27:21.714735+00:00",
+        "_updated_at": "2026-12-01 19:27:21.714735+00:00"
+      },
+      {
+        "id": "35",
+        "customer_code": "C000004",
+        "customer_name": "上海博远贸易有限公司",
+        "customer_tier": "KEY_ACCOUNT",
+        "phone": null,
+        "email": "contact4@example.com",
+        "credit_limit": "0.00",
+        "status": "INACTIVE",
+        "region": "广州",
+        "created_date": null,
+        "_source_record_id": "77c2b6e3-0f77-42be-b8ac-eb47dbd6db57",
+        "_migration_id": "b42aeeed-f2d6-4fe4-acb7-2ae7fcd6111c",
+        "_row_version": "1",
+        "_loaded_at": "2026-12-01 19:27:21.714735+00:00",
+        "_updated_at": "2026-12-01 19:27:21.714735+00:00"
+      },
+      {
+        "id": "36",
+        "customer_code": "C000006",
+        "customer_name": "广州智联电子商务有限公司",
+        "customer_tier": "VIP",
+        "phone": "13800060006",
+        "email": "contact6@example.com",
+        "credit_limit": "10500.00",
+        "status": "ACTIVE",
+        "region": "苏州",
+        "created_date": "2022-01-19",
+        "_source_record_id": "f083cf68-8d17-4bed-a23a-edebc9b1916a",
+        "_migration_id": "b42aeeed-f2d6-4fe4-acb7-2ae7fcd6111c",
+        "_row_version": "1",
+        "_loaded_at": "2026-12-01 19:27:21.714735+00:00",
+        "_updated_at": "2026-12-01 19:27:21.714735+00:00"
+      }
+    ],
+    "total": 34,
+    "page": 1,
+    "page_size": 3,
+    "table": "tgt_crm_customer"
+  },
+  "finished_at": "2026-12-02T03:27:22",
+  "project_id": "61a31cc5-7fcb-4e73-acc1-235ea28b0362"
+}

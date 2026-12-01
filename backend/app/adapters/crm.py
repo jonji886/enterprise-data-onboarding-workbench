@@ -1,0 +1,137 @@
+"""CRM demo adapter (used by the end-to-end acceptance scenario)."""
+
+from __future__ import annotations
+
+from app.adapters.base import EntitySpec, f, tr, vr
+
+TIERS = ["KEY_ACCOUNT", "VIP", "STANDARD", "PROSPECT"]
+
+CUSTOMER = EntitySpec(
+    industry="crm",
+    entity="customer",
+    name="CRM 客户主数据",
+    description="旧系统客户主数据迁移到新 CRM 的客户实体，含等级、联系方式与信用额度。",
+    fields=[
+        f("customer_code", "string", required=True, max_length=40, description="客户唯一编码",
+          aliases=["客户编号", "客户编码", "客户号", "cust_code", "customer_no", "客户ID", "客户id", "code"]),
+        f("customer_name", "string", required=True, max_length=200, description="客户名称",
+          aliases=["客户名称", "客户姓名", "cust_name", "client_name", "customer", "名称", "公司名称"]),
+        f("customer_tier", "string", enum=TIERS, description="客户等级",
+          aliases=["客户等级", "客户级别", "cust_type", "客户类型", "level", "tier", "客户分类"]),
+        f("phone", "phone", pii=True, description="联系电话",
+          aliases=["手机号", "电话", "联系电话", "mobile", "tel", "phone_no", "手机"]),
+        f("email", "email", pii=True, description="电子邮箱",
+          aliases=["邮箱", "电子邮箱", "email", "mail", "邮件地址"]),
+        f("credit_limit", "decimal", precision=18, scale=2, description="信用额度",
+          aliases=["信用额度", "授信额度", "credit", "credit_limit", "额度"]),
+        f("status", "string", max_length=20, description="客户状态",
+          aliases=["状态", "客户状态", "status", "state"]),
+        f("region", "string", max_length=80, description="所属区域",
+          aliases=["地区", "区域", "region", "province", "省份", "城市"]),
+        f("created_date", "date", description="客户创建日期",
+          aliases=["创建日期", "建立日期", "created_at", "create_date", "注册日期"]),
+    ],
+    natural_key=["customer_code"],
+    aliases={
+        "customer_code": ["客户编号", "客户编码", "客户号", "cust_code", "customer_no", "客户id"],
+        "customer_name": ["客户名称", "客户姓名", "cust_name", "client_name", "公司名称"],
+        "customer_tier": ["客户等级", "客户级别", "cust_type", "客户类型", "level"],
+    },
+    transform_rules=[
+        tr("customer_code", "trim", name="去除编码空格", priority=10),
+        tr("customer_code", "normalize_code", {"prefix": "C", "width": 6}, name="统一客户编码格式", priority=20),
+        tr("customer_name", "trim", name="去除名称空格", priority=10),
+        tr("customer_tier", "trim", priority=10),
+        tr("customer_tier", "default", {"value": "STANDARD"}, name="缺失等级默认标准客户", priority=15),
+        tr(
+            "customer_tier",
+            "enum_map",
+            {
+                "case_insensitive": True,
+                "mapping": {
+                    "KA": "KEY_ACCOUNT",
+                    "KEY": "KEY_ACCOUNT",
+                    "KEY_ACCOUNT": "KEY_ACCOUNT",
+                    "大客户": "KEY_ACCOUNT",
+                    "重点客户": "KEY_ACCOUNT",
+                    "战略客户": "KEY_ACCOUNT",
+                    "VIP": "VIP",
+                    "VIP客户": "VIP",
+                    "金卡": "VIP",
+                    "NORMAL": "STANDARD",
+                    "STANDARD": "STANDARD",
+                    "普通": "STANDARD",
+                    "普通客户": "STANDARD",
+                    "PROSPECT": "PROSPECT",
+                    "潜在客户": "PROSPECT",
+                },
+            },
+            name="客户等级枚举标准化",
+            priority=20,
+        ),
+        tr("phone", "phone_normalize", name="手机号标准化", priority=10),
+        tr("email", "lower", priority=10),
+        tr("email", "trim", priority=20),
+        tr("credit_limit", "currency_parse", {"quantize": "0.01", "default": "0"}, name="金额解析", priority=10),
+        tr("created_date", "date_parse", {"formats": ["%Y-%m-%d", "%Y/%m/%d", "%Y.%m.%d", "%Y%m%d"]}, priority=10),
+    ],
+    validation_rules=[
+        vr("CRM-REQ-CODE", "客户编码必填", "required", ["customer_code"], message="客户编码不能为空"),
+        vr("CRM-UNQ-CODE", "客户编码唯一", "unique", ["customer_code"], message="客户编码重复"),
+        vr("CRM-REQ-NAME", "客户名称必填", "required", ["customer_name"], message="客户名称不能为空"),
+        vr("CRM-FMT-PHONE", "手机号格式", "regex", ["phone"], {"pattern": "^1[3-9]\\d{9}$"}, "ERROR",
+           "手机号格式不合法"),
+        vr("CRM-ENUM-TIER", "客户等级合法", "enum", ["customer_tier"], {"allowed": TIERS}, "ERROR",
+           "客户等级不在允许范围"),
+        vr("CRM-RNG-CREDIT", "信用额度非负", "range", ["credit_limit"], {"min": 0, "max": 100000000}, "ERROR",
+           "信用额度必须在合理区间"),
+        vr("CRM-FMT-EMAIL", "邮箱格式", "regex", ["email"], {"pattern": "^[^@\\s]+@[^@\\s]+\\.[A-Za-z]{2,}$"},
+           "WARNING", "邮箱格式可疑"),
+        vr("CRM-CROSS-CREDIT", "大客户额度提示", "cross_field", ["customer_tier", "credit_limit"],
+           {"expression": "customer_tier != 'KEY_ACCOUNT' or credit_limit >= 0"}, "INFO", "大客户额度建议校验"),
+    ],
+)
+
+CONTACT = EntitySpec(
+    industry="crm",
+    entity="customer_contact",
+    name="CRM 客户联系人",
+    description="客户联系人，需关联到已迁移的客户主数据。",
+    fields=[
+        f("contact_code", "string", required=True, max_length=40, aliases=["联系人编号", "contact_id", "联系人ID"]),
+        f("customer_code", "string", required=True, max_length=40, description="所属客户编码",
+          aliases=["客户编号", "客户编码", "customer_code", "客户号"]),
+        f("contact_name", "string", required=True, max_length=120, aliases=["联系人", "姓名", "联系人姓名", "name"]),
+        f("phone", "phone", pii=True, aliases=["手机号", "电话", "mobile", "tel"]),
+        f("email", "email", pii=True, aliases=["邮箱", "email", "mail"]),
+        f("title", "string", max_length=80, aliases=["职位", "职务", "title", "position"]),
+        f("department", "string", max_length=80, aliases=["部门", "department", "dept"]),
+        f("is_primary", "boolean", description="是否主联系人", aliases=["主联系人", "is_primary", "是否主联系"]),
+    ],
+    natural_key=["contact_code"],
+    aliases={
+        "contact_code": ["联系人编号", "联系人id", "contact_id"],
+        "customer_code": ["客户编号", "客户编码", "customer_code", "客户号"],
+        "contact_name": ["联系人", "姓名", "联系人姓名", "name"],
+        "phone": ["手机号", "电话", "mobile", "tel"],
+    },
+    transform_rules=[
+        tr("contact_code", "trim", priority=10),
+        tr("customer_code", "normalize_code", {"prefix": "C", "width": 6}, priority=10),
+        tr("contact_name", "trim", priority=10),
+        tr("phone", "phone_normalize", priority=10),
+        tr("email", "lower", priority=10),
+        tr("is_primary", "boolean_parse", priority=10),
+    ],
+    validation_rules=[
+        vr("CTC-REQ-CODE", "联系人编号必填", "required", ["contact_code"], message="联系人编号不能为空"),
+        vr("CTC-UNQ-CODE", "联系人编号唯一", "unique", ["contact_code"], message="联系人编号重复"),
+        vr("CTC-REQ-NAME", "联系人姓名必填", "required", ["contact_name"], message="联系人姓名不能为空"),
+        vr("CTC-FK-CUSTOMER", "客户必须存在", "foreign_key", ["customer_code"],
+           {"ref_table": "tgt_crm_customer", "ref_column": "customer_code"}, "ERROR", "客户编码在客户主数据中不存在"),
+        vr("CTC-FMT-PHONE", "联系人手机号格式", "regex", ["phone"], {"pattern": "^1[3-9]\\d{9}$"}, "ERROR",
+           "手机号格式不合法"),
+    ],
+)
+
+SPECS: list[EntitySpec] = [CUSTOMER, CONTACT]

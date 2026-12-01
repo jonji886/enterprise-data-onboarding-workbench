@@ -1,0 +1,21 @@
+# 容器化部署校验（真实执行记录）
+2026-12-02 03:27:26
+
+## docker compose ps
+SERVICE   STATUS                        PORTS
+api       Up About a minute (healthy)   0.0.0.0:8010->8000/tcp, [::]:8010->8000/tcp
+db        Up About a minute (healthy)   5432/tcp
+web       Up About a minute (healthy)   0.0.0.0:8081->80/tcp, [::]:8081->80/tcp
+
+## 镜像大小
+REPOSITORY:TAG                                    SIZE
+edow-web:local                                    49.5MB
+enterprise-data-onboarding-workbench-web:latest   49.5MB
+edow-api:local                                    367MB
+enterprise-data-onboarding-workbench-api:latest   367MB
+
+## 通过 nginx 反向代理的登录接口
+POST /api/v1/auth/login -> 200
+
+## 20 步端到端演示（对容器化环境执行）
+结果：DEMO PASSED（见上一步终端输出，project_id=61a31cc5-7fcb-4e73-acc1-235ea28b0362）

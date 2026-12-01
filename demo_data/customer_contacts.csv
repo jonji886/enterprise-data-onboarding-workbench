@@ -1,0 +1,81 @@
+联系人编号,客户编号,联系人姓名,手机号,邮箱,职位,部门,是否主联系人
+CT0001,c-1,李超,13801010101,person1@example.com,IT 总监,信息部,否
+CT0002,2,徐敏,13801020102,person2@example.com,财务,财务部,Y
+CT0003,CUST000003,黄洋,13801030103,person3@example.com,总经理,总经办,N
+CT0004,C_000004,赵桂英,+86 138-0104-0104,person4@example.com,,采购部,
+CT0005,C000005 ,胡静,138 0105 0105,person5@example.com,采购经理,信息部,是
+CT0006,c000006,朱磊,8613801060106,person6@example.com,IT 总监,财务部,否
+CT0007,C000007,周霞,1380107,person7@example.com,财务,总经办,Y
+CT0008,c-8,黄娜,,person8@example.com,总经理,采购部,N
+CT0009,9,胡桂英,13801090109,,,信息部,
+CT0010,CUST000010,刘芳,13801100110,person10@example.com,采购经理,财务部,是
+CT0011,C_000011,林伟,13801110111,person11@example.com,IT 总监,总经办,否
+CT0012,C000012 ,张勇,+86 138-0112-0112,person12@example.com,财务,采购部,Y
+CT0013,C900013,杨秀英,138 0113 0113,person13@example.com,总经理,信息部,N
+CT0014,C000014,郭平,8613801140114,person14@example.com,,财务部,
+CT0015,c-15,赵超,1380115,person15@example.com,采购经理,总经办,是
+CT0016,16,李磊,,person16@example.com,IT 总监,采购部,否
+CT0017,CUST000017,马伟,13801170117,person17@example.com,财务,信息部,Y
+CT0018,C_000018,马艳,13801180118,,总经理,财务部,N
+CT0019,C000019 ,胡杰,13801190119,person19@example.com,,总经办,
+CT0020,c000020,朱桂英,+86 138-0120-0120,person20@example.com,采购经理,采购部,是
+CT0021,C000021,郭静,138 0121 0121,person21@example.com,IT 总监,信息部,否
+CT0022,c-22,赵杰,8613801220122,person22@example.com,财务,财务部,Y
+CT0023,23,赵芳,1380123,person23@example.com,总经理,总经办,N
+CT0024,CUST000024,林芳,,person24@example.com,,采购部,
+CT0025,C_000025,徐芳,13801250125,person25@example.com,采购经理,信息部,是
+CT0026,C900026,李平,13801260126,person26@example.com,IT 总监,财务部,否
+CT0027,c000027,何刚,13801270127,,财务,总经办,Y
+CT0028,C000028,杨芳,+86 138-0128-0128,person28@example.com,总经理,采购部,N
+CT0029,c-29,何娜,138 0129 0129,person29@example.com,,信息部,
+CT0030,30,杨娜,8613801300130,person30@example.com,采购经理,财务部,是
+CT0031,CUST000031,张勇,1380131,person31@example.com,IT 总监,总经办,否
+CT0032,C_000032,马敏,,person32@example.com,财务,采购部,Y
+CT0033,C000033 ,黄芳,13801330133,person33@example.com,总经理,信息部,N
+CT0034,c000034,张秀英,13801340134,person34@example.com,,财务部,
+CT0035,C000035,何涛,13801350135,person35@example.com,采购经理,总经办,是
+CT0036,c-36,周洋,+86 138-0136-0136,,IT 总监,采购部,否
+CT0037,37,徐勇,138 0137 0137,person37@example.com,财务,信息部,Y
+CT0038,CUST000038,周超,8613801380138,person38@example.com,总经理,财务部,N
+CT0039,C900039,陈杰,1380139,person39@example.com,,总经办,
+CT0040,C000040 ,胡涛,,person40@example.com,采购经理,采购部,是
+CT0041,c000041,张伟,13801410141,person41@example.com,IT 总监,信息部,否
+CT0042,C000042,胡敏,13801420142,person42@example.com,财务,财务部,Y
+CT0043,c-43,张桂英,13801430143,person43@example.com,总经理,总经办,N
+CT0044,44,赵刚,+86 138-0144-0144,person44@example.com,,采购部,
+CT0045,CUST000045,周静,138 0145 0145,,采购经理,信息部,是
+CT0046,C_000046,孙娜,8613801460146,person46@example.com,IT 总监,财务部,否
+CT0047,C000047 ,黄明,1380147,person47@example.com,财务,总经办,Y
+CT0048,c000048,吴磊,,person48@example.com,总经理,采购部,N
+CT0049,C000049,胡桂英,13801490149,person49@example.com,,信息部,
+CT0050,c-50,吴刚,13801500150,person50@example.com,采购经理,财务部,是
+CT0051,51,王桂英,13801510151,person51@example.com,IT 总监,总经办,否
+CT0052,C900052,吴敏,+86 138-0152-0152,person52@example.com,财务,采购部,Y
+CT0053,C_000053,陈艳,138 0153 0153,person53@example.com,总经理,信息部,N
+CT0054,C000054 ,刘敏,8613801540154,,,财务部,
+CT0055,c000055,林静,1380155,person55@example.com,采购经理,总经办,是
+CT0056,C000056,周杰,,person56@example.com,IT 总监,采购部,否
+CT0057,c-57,赵涛,13801570157,person57@example.com,财务,信息部,Y
+CT0058,58,赵艳,13801580158,person58@example.com,总经理,财务部,N
+CT0059,CUST000059,何平,13801590159,person59@example.com,,总经办,
+CT0060,C_000060,周芳,+86 138-0160-0160,person60@example.com,采购经理,采购部,是
+CT0061,C000061 ,张秀英,138 0161 0161,person61@example.com,IT 总监,信息部,否
+CT0062,c000062,周芳,8613801620162,person62@example.com,财务,财务部,Y
+CT0063,C000063,王涛,1380163,,总经理,总经办,N
+CT0064,c-64,陈艳,,person64@example.com,,采购部,
+CT0065,C900065,杨霞,13801650165,person65@example.com,采购经理,信息部,是
+CT0066,CUST000066,林秀英,13801660166,person66@example.com,IT 总监,财务部,否
+CT0067,C_000067,林伟,13801670167,person67@example.com,财务,总经办,Y
+CT0068,C000068 ,刘娜,+86 138-0168-0168,person68@example.com,总经理,采购部,N
+CT0069,c000069,陈桂英,138 0169 0169,person69@example.com,,信息部,
+CT0070,C000070,李明,8613801700170,person70@example.com,采购经理,财务部,是
+CT0071,c-71,林静,1380171,person71@example.com,IT 总监,总经办,否
+CT0072,72,朱静,,,财务,采购部,Y
+CT0073,CUST000073,李杰,13801730173,person73@example.com,总经理,信息部,N
+CT0074,C_000074,孙芳,13801740174,person74@example.com,,财务部,
+CT0075,C000075 ,孙洋,13801750175,person75@example.com,采购经理,总经办,是
+CT0076,c000076,黄敏,+86 138-0176-0176,person76@example.com,IT 总监,采购部,否
+CT0077,C000077,孙桂英,138 0177 0177,person77@example.com,财务,信息部,Y
+CT0078,C900078,朱静,8613801780178,person78@example.com,总经理,财务部,N
+CT0079,79,黄磊,1380179,person79@example.com,,总经办,
+CT0080,CUST000080,杨秀英,,person80@example.com,采购经理,采购部,是
