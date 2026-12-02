@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import time
 import uuid
+from dataclasses import dataclass
 from typing import Any
 
 import jsonschema
@@ -366,3 +367,107 @@ def _guess_fix(rule: dict[str, Any]) -> str:
         "required": "确认源字段是否选错，或增加默认值规则（需业务确认）。",
     }
     return mapping.get(rtype, "核对源数据与规则配置，修改后重新校验。")
+
+
+# ---------------------------------------------------------------------------
+# v2：评测与语义分析通道（真实 LLM，独立于线上 suggest_field_mapping）
+# ---------------------------------------------------------------------------
+
+MAPPING_SCHEMA_V2 = {
+    "type": "object",
+    "required": ["source_field", "candidates", "decision", "requires_confirmation", "risk_flags", "explanation"],
+    "properties": {
+        "source_field": {"type": "string"},
+        "candidates": {
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+                "type": "object",
+                "required": ["target_field", "reason", "confidence"],
+                "properties": {
+                    "target_field": {"type": "string"},
+                    "reason": {"type": "string"},
+                    "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+                },
+                "additionalProperties": False,
+            },
+        },
+        "decision": {"type": "string", "enum": ["suggested", "uncertain", "no_match"]},
+        "requires_confirmation": {"type": "boolean"},
+        "risk_flags": {"type": "array", "items": {"type": "string"}},
+        "explanation": {"type": "string"},
+    },
+    "additionalProperties": False,
+}
+
+
+@dataclass
+class MappingAnalysis:
+    parsed: dict[str, Any]
+    model: str
+    prompt_tokens: int
+    completion_tokens: int
+    latency_ms: int
+    prompt_version: str
+    raw_text: str
+
+
+def analyze_mapping_v2(
+    *,
+    source_name: str,
+    source_type: str,
+    samples: list[Any],
+    business_description: str,
+    target_schema: str,
+    target_fields: list[dict[str, Any]],
+    industry_context: str = "",
+    null_rate: float | None = None,
+    unique_rate: float | None = None,
+    value_distribution: list[dict[str, Any]] | None = None,
+) -> MappingAnalysis:
+    """调用真实模型做字段语义分析。
+
+    与 v1 的区别：输出多候选 + decision + risk_flags，严格 Schema 校验；
+    任何失败都向上抛出，由调用方计入 failure，绝不静默降级成"成功"。
+    """
+    if not settings.ai_enabled:
+        raise AiUnavailable("AI Provider 未配置（缺少 API Key 或 provider=heuristic）")
+    if _breaker["open_until"] > time.time():
+        raise AiUnavailable("AI 熔断中，稍后重试")
+
+    user, _injection = prompts.build_mapping_user_v2(
+        source_name=source_name,
+        source_type=source_type,
+        samples=samples,
+        null_rate=null_rate,
+        unique_rate=unique_rate,
+        value_distribution=value_distribution,
+        business_description=business_description,
+        target_schema=target_schema,
+        target_fields=target_fields,
+        industry_context=industry_context,
+    )
+    try:
+        result = _provider().chat(prompts.SYSTEM_MAPPING_V2, user, max_tokens=800, temperature=0.0)
+    except ProviderError:
+        _breaker["fails"] += 1
+        if _breaker["fails"] >= 5:
+            _breaker["open_until"] = time.time() + 60
+        raise
+
+    _breaker["fails"] = 0
+    parsed = _extract_json(result.text)
+    jsonschema.validate(parsed, MAPPING_SCHEMA_V2)
+    allowed = {f["name"] for f in target_fields}
+    for cand in parsed["candidates"]:
+        if cand["target_field"] not in allowed:
+            raise ValueError(f"模型返回了不存在的目标字段: {cand['target_field']}")
+    return MappingAnalysis(
+        parsed=parsed,
+        model=result.model,
+        prompt_tokens=result.prompt_tokens,
+        completion_tokens=result.completion_tokens,
+        latency_ms=result.latency_ms,
+        prompt_version=prompts.MAPPING_PROMPT_VERSION_V2,
+        raw_text=result.text,
+    )

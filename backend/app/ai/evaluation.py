@@ -1,169 +1,307 @@
+"""AI 字段映射评测引擎（双通道）。
+
+设计要点：
+1. **通道隔离**：`run_baseline` 只跑确定性规则，`run_llm` 只跑真实模型调用。
+   两者产出同构的 results，但报告必须分别标注，禁止互相冒充。
+2. **失败即失败**：模型调用异常记为 error，不计入成功率，也不从分母删除。
+3. **无 Key 不伪造**：未配置 Provider 时 `run_llm` 返回 `status="NOT_RUN"`。
+4. **口径集中**：指标全部由 `eval_metrics.compute_metrics` 计算，避免多处口径漂移。
+"""
+
 from __future__ import annotations
 
 import json
 import time
 import uuid
-from collections import defaultdict
 from pathlib import Path
-from typing import Any
-
-from sqlalchemy.orm import Session
+from typing import Any, Callable
 
 from app.adapters import get_spec
 from app.ai import service as ai_service
+from app.ai.eval_metrics import by_tag, classify, compute_metrics
 from app.core.config import settings
 
-DATASET_PATH = Path(__file__).resolve().parents[2] / "eval" / "field_mapping_gold.json"
+EVAL_DIR = Path(__file__).resolve().parents[2] / "eval"
+DATASET_V2 = EVAL_DIR / "field_mapping_gold_v2.jsonl"
+DATASET_V1 = EVAL_DIR / "field_mapping_gold.json"
 
 
-def load_dataset(limit: int | None = None) -> dict[str, Any]:
-    payload = json.loads(DATASET_PATH.read_text(encoding="utf-8"))
-    samples = payload["samples"]
+# ---------------------------------------------------------------------------
+# 数据集
+# ---------------------------------------------------------------------------
+
+
+def load_dataset(limit: int | None = None, path: Path | None = None) -> dict[str, Any]:
+    """加载评测集。默认 v2（JSONL）；不存在时回退 v1。"""
+    target = path or (DATASET_V2 if DATASET_V2.exists() else DATASET_V1)
+    if target.suffix == ".jsonl":
+        samples = [json.loads(line) for line in target.read_text(encoding="utf-8").splitlines() if line.strip()]
+        meta_path = target.with_suffix(".meta.json")
+        meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
+        payload = {"version": meta.get("version", "2.0.0"), "samples": samples, "meta": meta}
+    else:
+        payload = json.loads(target.read_text(encoding="utf-8"))
+        payload.setdefault("meta", {})
+        # v1 字段名不同，统一成 v2 结构，便于同一套指标计算
+        for item in payload["samples"]:
+            item.setdefault("case_id", item.get("id"))
+            item.setdefault("expected_top1", item.get("expected"))
+            item.setdefault("expected_top3", [item["expected"]] if item.get("expected") else [])
+            item.setdefault("expected_decision", "suggested" if item.get("expected") else "no_match")
+            item.setdefault("tags", [item.get("difficulty", "unknown")])
+            item.setdefault("split", "test")
     if limit:
-        samples = samples[:limit]
-    return {**payload, "samples": samples}
+        payload["samples"] = payload["samples"][:limit]
+    payload["path"] = str(target)
+    return payload
 
 
-def _predict(sample: dict[str, Any]) -> dict[str, Any]:
+# ---------------------------------------------------------------------------
+# 通道 A：确定性基线
+# ---------------------------------------------------------------------------
+
+
+def _baseline_predict(sample: dict[str, Any]) -> dict[str, Any]:
     from app.services.mapping import rank_candidates
 
     spec = get_spec(sample["industry"], sample["entity"])
     source_field = {
         "name": sample["source_field"],
         "inferred_type": sample.get("source_type", "string"),
-        "samples": sample.get("samples", []),
+        "samples": sample.get("source_samples") or sample.get("samples") or [],
         "nullable": False,
     }
     ranked = rank_candidates(source_field, spec.fields, spec.aliases, sample.get("business_context", ""))
+    top = ranked[:3]
+    # 基线用自己的判定阈值：0.65 是「分数-误映射」曲线的拐点
+    # （>=0.65 时建议精度 0.958、误映射率 0.022；再降阈值只增加覆盖不增加精度）。
+    # 该阈值与 LLM 的 confidence 阈值不是同一个概念，不可混用。
+    if not top:
+        decision = "no_match"
+    elif top[0].score < 0.65:
+        decision = "uncertain"
+    else:
+        decision = "suggested"
     return {
-        "top1": ranked[0].target_field if ranked else None,
-        "top1_score": ranked[0].score if ranked else 0.0,
-        "top3": [c.target_field for c in ranked[:3]],
-        "requires_confirmation": (not ranked) or ranked[0].score < settings.ai_confidence_threshold,
+        "top1": top[0].target_field if top and decision != "no_match" else None,
+        "top1_score": round(top[0].score, 4) if top else 0.0,
+        "top3": [c.target_field for c in top],
+        "decision": decision,
     }
 
 
-def evaluate(limit: int = 120, provider: str | None = None, db: Session | None = None, tenant_id: uuid.UUID | None = None) -> dict[str, Any]:
-    dataset = load_dataset(limit)
-    samples = dataset["samples"]
-    provider_name = provider or ("heuristic" if not settings.ai_enabled else settings.ai_provider)
-    use_llm = provider_name not in ("heuristic", "baseline")
-
+def run_baseline(dataset: dict[str, Any]) -> dict[str, Any]:
+    started = time.perf_counter()
     results: list[dict[str, Any]] = []
-    started_all = time.perf_counter()
-    for sample in samples:
-        started = time.perf_counter()
+    for sample in dataset["samples"]:
+        t0 = time.perf_counter()
         try:
-            if use_llm:
-                spec = get_spec(sample["industry"], sample["entity"])
-                from app.services.mapping import rank_candidates
-
-                source_field = {
-                    "name": sample["source_field"],
-                    "inferred_type": sample.get("source_type", "string"),
-                    "samples": sample.get("samples", []),
-                    "nullable": False,
-                }
-                ranked = rank_candidates(source_field, spec.fields, spec.aliases, sample.get("business_context", ""))
-                parsed, _task = ai_service.suggest_field_mapping(
-                    db,
-                    project=None,
-                    tenant_id=tenant_id or uuid.UUID(int=0),
-                    source_field=source_field,
-                    candidates=[c.as_dict() for c in ranked[:5]],
-                    target_spec=spec,
-                    business_context=sample.get("business_context", ""),
-                ) if db is not None else (None, None)
-                if parsed is None:
-                    raise RuntimeError("评测 LLM 需要数据库会话以记录 ai_task")
-                prediction = {
-                    "top1": parsed.get("suggested_target_field"),
-                    "top1_score": float(parsed.get("confidence") or 0),
-                    "top3": [c["target_field"] for c in [x.as_dict() for x in ranked[:3]]],
-                    "requires_confirmation": bool(parsed.get("requires_confirmation", True)),
-                }
-                tokens = 0
-                latency = int((time.perf_counter() - started) * 1000)
-            else:
-                prediction = _predict(sample)
-                tokens = 0
-                latency = int((time.perf_counter() - started) * 1000)
-            expected = sample.get("expected")
-            top1_correct = prediction["top1"] == expected if expected else (
-                prediction["top1"] is None or prediction["requires_confirmation"]
-            )
-            results.append(
-                {
-                    "id": sample["id"],
-                    "difficulty": sample.get("difficulty", "unknown"),
-                    "expected": expected,
-                    "predicted": prediction["top1"],
-                    "score": round(prediction["top1_score"], 3),
-                    "top3": prediction["top3"],
-                    "correct": bool(top1_correct),
-                    "top3_hit": (expected in prediction["top3"]) if expected else (not prediction["top3"] or prediction["requires_confirmation"]),
-                    "uncertain": prediction["top1"] is None or prediction["requires_confirmation"],
-                    "latency_ms": latency,
-                    "tokens": tokens,
-                }
-            )
+            pred = _baseline_predict(sample)
+            verdict = classify(pred, sample.get("expected_top1"))
         except Exception as exc:  # noqa: BLE001
-            results.append(
-                {
-                    "id": sample["id"],
-                    "difficulty": sample.get("difficulty", "unknown"),
-                    "expected": sample.get("expected"),
-                    "predicted": None,
-                    "score": 0,
-                    "top3": [],
-                    "correct": False,
-                    "top3_hit": False,
-                    "uncertain": True,
-                    "latency_ms": int((time.perf_counter() - started) * 1000),
-                    "tokens": 0,
-                    "error": str(exc),
-                }
-            )
-
-    total = len(results)
-    correct = sum(1 for r in results if r["correct"])
-    top3_hits = sum(1 for r in results if r["top3_hit"])
-    wrong = sum(1 for r in results if r["predicted"] and r["expected"] and r["predicted"] != r["expected"])
-    failures = sum(1 for r in results if r.get("error"))
-    null_samples = [r for r in results if not r["expected"]]
-    null_flagged = sum(1 for r in null_samples if r["uncertain"])
-    by_difficulty: dict[str, dict[str, Any]] = defaultdict(lambda: {"total": 0, "correct": 0})
-    for r in results:
-        by_difficulty[r["difficulty"]]["total"] += 1
-        by_difficulty[r["difficulty"]]["correct"] += 1 if r["correct"] else 0
-    for value in by_difficulty.values():
-        value["accuracy"] = round(value["correct"] / value["total"], 4) if value["total"] else 0
-
-    latencies = [r["latency_ms"] for r in results if not r.get("error")]
-    metrics = {
-        "total": total,
-        "top1_accuracy": round(correct / total, 4) if total else 0,
-        "top3_recall": round(top3_hits / total, 4) if total else 0,
-        "human_modification_rate": round((total - correct) / total, 4) if total else 0,
-        "wrong_mapping_rate": round(wrong / total, 4) if total else 0,
-        "uncertainty_recognition_rate": round(null_flagged / len(null_samples), 4) if null_samples else None,
-        "unmappable_sample_count": len(null_samples),
-        "failure_rate": round(failures / total, 4) if total else 0,
-        "avg_latency_ms": round(sum(latencies) / len(latencies), 2) if latencies else 0,
-        "avg_tokens": round(sum(r["tokens"] for r in results) / total, 2) if total else 0,
-        "by_difficulty": dict(by_difficulty),
-        "duration_ms": int((time.perf_counter() - started_all) * 1000),
-    }
+            pred = {"top1": None, "top3": [], "decision": "no_match"}
+            verdict = {"correct": False, "top3_hit": False, "wrong": False, "abstained": True, "uncertain_ok": False}
+            verdict["error"] = str(exc)
+        results.append(
+            {
+                "id": sample.get("case_id") or sample.get("id"),
+                "industry": sample.get("industry"),
+                "entity": sample.get("entity"),
+                "tags": sample.get("tags") or [],
+                "expected": sample.get("expected_top1"),
+                "expected_decision": sample.get("expected_decision"),
+                "predicted": pred["top1"],
+                "top3": pred["top3"],
+                "decision": pred["decision"],
+                "score": pred.get("top1_score", 0.0),
+                "latency_ms": int((time.perf_counter() - t0) * 1000),
+                "prompt_tokens": 0,
+                "completion_tokens": 0,
+                **verdict,
+            }
+        )
+    metrics = compute_metrics(results)
+    metrics["by_tag"] = by_tag(results)
     return {
-        "provider": provider_name,
-        "mode": "llm" if use_llm else "deterministic_baseline",
+        "channel": "deterministic_baseline",
+        "status": "COMPLETED",
+        "provider": "heuristic",
+        "model": "baseline-name-similarity-v1",
         "dataset_version": dataset.get("version"),
-        "sample_count": total,
+        "sample_count": len(results),
         "metrics": metrics,
         "results": results,
+        "duration_ms": int((time.perf_counter() - started) * 1000),
         "disclaimer": (
-            "指标由人工标注 Ground Truth 计算；模型返回的 confidence 不是准确率。"
-            if use_llm
-            else "当前为确定性基线（名称/类型/同义词/样例规则），不是大模型结果；仅用于离线回归与降级路径验证。"
+            "本通道为确定性规则基线：列名归一化 + 同义词 + 字符相似度 + 类型亲和。"
+            "不使用大模型，因此其耗时与 token 不得描述为模型时延或模型成本。"
         ),
     }
+
+
+# ---------------------------------------------------------------------------
+# 通道 B：真实 LLM
+# ---------------------------------------------------------------------------
+
+
+def _llm_predict(sample: dict[str, Any]) -> dict[str, Any]:
+    spec = get_spec(sample["industry"], sample["entity"])
+    analysis = ai_service.analyze_mapping_v2(
+        source_name=sample["source_field"],
+        source_type=sample.get("source_type", "string"),
+        samples=sample.get("source_samples") or [],
+        business_description=sample.get("business_context", ""),
+        target_schema=sample.get("target_schema") or f"{sample['industry']}.{sample['entity']}",
+        target_fields=spec.fields,
+        industry_context=sample.get("industry", ""),
+    )
+    parsed = analysis.parsed
+    candidates = parsed.get("candidates") or []
+    decision = parsed.get("decision") or "no_match"
+    top1 = candidates[0]["target_field"] if candidates and decision != "no_match" else None
+    return {
+        "top1": top1,
+        "top3": [c["target_field"] for c in candidates][:3],
+        "decision": decision,
+        "score": float(candidates[0]["confidence"]) if candidates else 0.0,
+        "latency_ms": analysis.latency_ms,
+        "prompt_tokens": analysis.prompt_tokens,
+        "completion_tokens": analysis.completion_tokens,
+        "model": analysis.model,
+        "risk_flags": parsed.get("risk_flags") or [],
+        "raw_text": analysis.raw_text,
+    }
+
+
+def run_llm(
+    dataset: dict[str, Any],
+    *,
+    progress: Callable[[int, int], None] | None = None,
+) -> dict[str, Any]:
+    if not settings.ai_enabled:
+        return {
+            "channel": "llm",
+            "status": "NOT_RUN",
+            "reason": "未配置 AI Provider（AI_API_KEY 为空或 AI_PROVIDER=heuristic）",
+            "provider": settings.ai_provider,
+            "model": "",
+            "dataset_version": dataset.get("version"),
+            "sample_count": len(dataset["samples"]),
+            "metrics": None,
+            "results": [],
+            "disclaimer": "LLM Evaluation: NOT RUN —— 本项目不生成任何未经真实调用的模型指标。",
+        }
+
+    started = time.perf_counter()
+    results: list[dict[str, Any]] = []
+    calls = 0
+    total = len(dataset["samples"])
+    for index, sample in enumerate(dataset["samples"], start=1):
+        calls += 1
+        t0 = time.perf_counter()
+        try:
+            pred = _llm_predict(sample)
+            verdict = classify(pred, sample.get("expected_top1"))
+            error = None
+        except Exception as exc:  # noqa: BLE001
+            pred = {
+                "top1": None,
+                "top3": [],
+                "decision": "no_match",
+                "latency_ms": int((time.perf_counter() - t0) * 1000),
+                "prompt_tokens": 0,
+                "completion_tokens": 0,
+                "model": settings.ai_model,
+            }
+            verdict = {"correct": False, "top3_hit": False, "wrong": False, "abstained": True, "uncertain_ok": False}
+            error = f"{type(exc).__name__}: {exc}"[:300]
+        results.append(
+            {
+                "id": sample.get("case_id") or sample.get("id"),
+                "industry": sample.get("industry"),
+                "entity": sample.get("entity"),
+                "tags": sample.get("tags") or [],
+                "expected": sample.get("expected_top1"),
+                "expected_decision": sample.get("expected_decision"),
+                "predicted": pred["top1"],
+                "top3": pred["top3"],
+                "decision": pred["decision"],
+                "score": pred.get("score", 0.0),
+                "latency_ms": int((time.perf_counter() - t0) * 1000),
+                "prompt_tokens": pred.get("prompt_tokens", 0),
+                "completion_tokens": pred.get("completion_tokens", 0),
+                "model": pred.get("model", ""),
+                "risk_flags": pred.get("risk_flags", []),
+                "error": error,
+                **verdict,
+            }
+        )
+        if progress and (index % 25 == 0 or index == total):
+            progress(index, total)
+
+    metrics = compute_metrics(
+        results,
+        calls=calls,
+        price_input_per_1m=settings.ai_price_input_per_1m,
+        price_output_per_1m=settings.ai_price_output_per_1m,
+    )
+    metrics["by_tag"] = by_tag(results)
+    return {
+        "channel": "llm",
+        "status": "COMPLETED",
+        "provider": settings.ai_provider,
+        "model": settings.ai_model or "(provider default)",
+        "prompt_version": ai_service.prompts.MAPPING_PROMPT_VERSION_V2,
+        "dataset_version": dataset.get("version"),
+        "sample_count": len(results),
+        "metrics": metrics,
+        "results": results,
+        "duration_ms": int((time.perf_counter() - started) * 1000),
+        "disclaimer": (
+            "本通道为真实模型调用。confidence 是模型自评，不是准确率；"
+            "准确率由人工设计的 Ground Truth 计算。"
+        ),
+    }
+
+
+# ---------------------------------------------------------------------------
+# 统一入口
+# ---------------------------------------------------------------------------
+
+
+def evaluate(
+    limit: int = 500,
+    provider: str | None = None,
+    db: Any | None = None,
+    tenant_id: uuid.UUID | None = None,
+    *,
+    mode: str = "auto",
+) -> dict[str, Any]:
+    """兼容旧调用：默认跑基线；mode=llm 且已配置 Key 时跑真实模型。"""
+    dataset = load_dataset(limit)
+    baseline = run_baseline(dataset)
+    payload: dict[str, Any] = {
+        "dataset_version": dataset.get("version"),
+        "dataset_path": dataset.get("path"),
+        "dataset_meta": dataset.get("meta"),
+        "sample_count": len(dataset["samples"]),
+        "mode": mode,
+        "baseline": baseline,
+        # 兼容 v1 调用方：顶层直接暴露基线指标
+        "provider": baseline["provider"],
+        "metrics": baseline["metrics"],
+        "results": baseline["results"],
+        "disclaimer": baseline["disclaimer"],
+    }
+    if mode in ("llm", "auto", "both"):
+        llm = run_llm(dataset)
+        payload["llm"] = llm
+        if llm["status"] == "COMPLETED":
+            payload["mode"] = "llm"
+            payload["provider"] = llm["provider"]
+            payload["metrics"] = llm["metrics"]
+            payload["results"] = llm["results"]
+            payload["disclaimer"] = llm["disclaimer"]
+        elif mode in ("llm", "auto"):
+            payload["mode"] = "deterministic_baseline"
+    return payload

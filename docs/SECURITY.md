@@ -67,29 +67,66 @@
 
 ## 8. 配置与密钥
 
-`.env`（不入库）：
+`.env`（不入库，仓库只提交 `.env.example` 占位符）：
 ```
-DATABASE_URL=postgresql+psycopg://edow:edow_dev_pwd@localhost:5432/edow
-AUTH_SECRET=change-me-in-production
-AI_PROVIDER=heuristic|deepseek|qwen
+APP_ENV=prod
+AUTH_SECRET=<32 位以上随机串>
+SEED_DEMO_DATA=false
+ALLOW_FAULT_INJECTION=false
 AI_API_KEY=
-AI_BASE_URL=
-AI_MODEL=
 ```
-- 启动时若 `APP_ENV=production` 且 `AUTH_SECRET` 为默认值 → 拒绝启动。
 - 日志过滤器屏蔽 `api_key|authorization|password|token`。
 - 仓库仅提交 `.env.example`；CI 增加 secret 扫描（grep 关键词 + gitleaks 可选）。
 
+### 8.1 生产启动自检（拒绝启动，而不是打印警告）
+
+`core/config.py: assert_safe_settings()` 在进程启动阶段执行，任一条件命中直接 `RuntimeError`：
+
+| 条件 | 原因 |
+|---|---|
+| `APP_ENV` 为 `prod`/`production` 且 `AUTH_SECRET` 少于 32 位或以 `dev-`/`please-`/`change-me` 开头 | 防止示例密钥进生产 |
+| prod 且 `SEED_DEMO_DATA=true` 且未设 `ALLOW_DEMO_SEED_IN_PROD=true` | 演示种子会写入固定演示账号 |
+| prod 且开启种子但未给 `DEMO_ADMIN_PASSWORD` | 不允许内置默认管理员口令 |
+| prod 且 `ALLOW_FAULT_INJECTION=true` | 故障注入是演示后门 |
+
+> 修复记录：旧实现只判断 `app_env == "production"`，而 compose 写的是 `APP_ENV=prod`，
+> 导致上述护栏在生产实际**全部失效**（典型「有代码没生效」）。现已统一 `is_prod` 属性并加回归测试
+> `test_prod_and_production_are_treated_the_same`。
+
+### 8.2 管理员初始化
+
+- 容器入口**不再自动建号**：`entrypoint.sh` 只跑 `alembic upgrade head`，并打印初始化命令。
+- 首次管理员必须显式执行：
+  ```bash
+  echo '<口令>' | python -m app.cli.create_admin --tenant Acme --email admin@acme.com --password-stdin
+  ```
+  口令只从 stdin 或 `INITIAL_ADMIN_PASSWORD` 读取（避免进 shell history），最短 12 位；用户已存在默认拒绝，重置需 `--reset-password`；操作写审计 `admin.created` / `admin.password_reset`。
+- 演示种子口令：dev/demo 使用文档化口令（README 标明「仅演示」）；prod 必须显式 `DEMO_ADMIN_PASSWORD`。
+
 ## 9. 部署基线
 
-- 容器非 root 运行；Postgres 不暴露公网端口（compose 仅内网）。
-- 反代统一加 `X-Content-Type-Options/nosniff`、`X-Frame-Options:DENY`、CSP。
-- 备份：`pg_dump` 每日 + 归档目录快照（文档给出命令，不在代码内实现调度）。
-- 已知限制（必须在 README 声明）：v1 为单租户演示部署，未接入 SSO、未做字段级加密、未做速率限制；生产前需补齐。
+编排拆成三个文件，**生产基线只对外暴露 web**：
+
+| 文件 | 用途 | db 端口 | api 端口 | 演示开关 |
+|---|---|---|---|---|
+| `docker-compose.yml` | 生产基线 | 不发布（仅 `expose`） | 不发布（仅 `expose`） | `SEED_DEMO_DATA=false`、`ALLOW_FAULT_INJECTION=false` |
+| `docker-compose.demo.yml` | 演示机 | 发布 | 发布 | 全开，`APP_ENV=demo` |
+| `docker-compose.dev.yml` | 本地开发 | 发布 | 发布 | 全开 + 代码挂载 |
+
+- 容器非 root（uid 10001）运行；Nginx 统一入口，API 与数据库不映射主机端口。
+- 响应头：`X-Content-Type-Options:nosniff`、`X-Frame-Options:DENY`、`Referrer-Policy:no-referrer`、`Permissions-Policy`；`APP_ENV=prod` 额外加 HSTS。
+- 请求体上限：中间件按 `Content-Length` 直接 413（`MAX_REQUEST_MB`，默认 60），上传接口再按 `MAX_UPLOAD_MB` 二次校验。
+- 登录失败限流：同一 `IP + 邮箱` 在窗口内失败 `LOGIN_MAX_ATTEMPTS`（默认 5）次后锁定 `LOGIN_LOCKOUT_SECONDS`（默认 300s），期间返回 429 + `retry_after_seconds`；成功登录清零。**进程内实现，单实例语义**，多实例需换共享存储。
+- 备份：`pg_dump` 每日 + 归档目录快照（`deploy/backup.sh`，调度不进代码）。
+- 不提供原始文件下载接口：文件只经租户校验的列表/预览访问，减少「下载即外泄」面。
+- 已知限制（README 同步声明）：单租户演示形态，未接 SSO、无字段级加密、限流为单实例内存版。
 
 ## 10. 安全检查清单（发布前）
 
 - [ ] 仓库无 `.env`、无真实 Key、无客户数据
+- [ ] `APP_ENV=prod` 启动自检四条件全部生效（弱密钥 / 演示种子 / 无口令 / 故障注入）
+- [ ] 首次管理员通过 `app.cli.create_admin` 显式创建，日志里没有口令
+- [ ] 生产编排未发布 db / api 端口
 - [ ] 所有写接口鉴权 + 租户校验
 - [ ] 动态标识符全部白名单校验
 - [ ] 上传类型/大小/文件名测试通过
@@ -116,6 +153,15 @@ AI_MODEL=
 | 归档项目只读 | `api/projects.py / api/files.py / services/migration.py` | `test_reporting_lifecycle.py::test_archived_project_is_read_only_for_engineer` |
 | 回滚前冲突校验 | `services/migration.py: rollback_batch` | `test_migration.py::test_rollback_conflict_is_detected` |
 | 密钥不入库 | `.gitignore`、`.env.example` | 仓库扫描：`git ls-files | grep -c "^.env$"` = 0 |
+| 生产配置自检 | `core/config.py: assert_safe_settings` | `test_deploy_security.py`（6 个拒绝启动用例，含 prod/production 等价回归） |
+| 演示种子与默认口令 | `app/seed.py`、`app/cli/create_admin.py` | `test_seed_refuses_to_write_demo_accounts_in_prod` |
+| 登录失败限流 | `core/ratelimit.py` + `api/auth.py` | `test_login_lockout_after_repeated_failures`、`test_throttle_window_resets_on_success` |
+| 请求体上限 | `main.py: body_limit_middleware` | `test_oversized_request_is_rejected` |
+| 安全响应头 | `main.py: request_id_middleware` | `test_security_headers_present` |
+| 编排端口收敛 | `docker-compose*.yml` | `test_compose_does_not_expose_db_and_api_in_prod_baseline` |
+| 环境变量样例无真实口令 | `.env.example` | `test_env_example_has_no_real_credentials` |
+| 首次管理员不被自动创建 | `backend/entrypoint.sh` | `test_entrypoint_does_not_seed_by_default` |
+| 导出公式注入 | `api/reconciliation.py: _csv_safe` | `test_reconciliation.py::test_differences_api_and_csv_export` |
 
 ## 12. 本轮安全相关修复记录
 
@@ -126,7 +172,8 @@ AI_MODEL=
 ## 13. 生产前待补（明确声明，不做假装）
 
 - SSO / OIDC、会话吊销列表（当前 Token 无状态，登出仅前端清除）；
-- 接口速率限制与账户锁定（防爆破）；
+- 分布式限流（当前登录限流是进程内字典，多副本部署不共享计数）；
+- 接口级通用速率限制（当前只做了登录爆破防护）；
 - 字段级加密（当前仅掩码展示，落库明文以支持迁移）；
 - 目标表触发器或 CDC（检测业务侧静默改数，提升回滚冲突识别率）；
 - 安全扫描进 CI（gitleaks / bandit / npm audit）。

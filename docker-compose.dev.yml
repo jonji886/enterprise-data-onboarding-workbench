@@ -1,0 +1,18 @@
+# 开发 override：代码热挂载 + 数据库端口暴露，方便本地 psql/pytest 连接。
+# 用法：docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d
+services:
+  api:
+    environment:
+      APP_ENV: development
+      ALLOW_FAULT_INJECTION: "true"
+      SEED_DEMO_DATA: "true"
+      LOG_LEVEL: DEBUG
+    volumes:
+      - ./backend/app:/app/app
+      - filedata:/data/storage
+    ports:
+      - "${API_PORT:-8000}:8000"
+
+  db:
+    ports:
+      - "${PG_PORT:-5432}:5432"

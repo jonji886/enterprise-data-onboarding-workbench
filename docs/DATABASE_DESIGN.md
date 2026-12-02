@@ -38,6 +38,8 @@ industry_templates (全局字典，无 tenant)
 | 13 | `migration_records` | 行级迁移记录与 lineage 快照 |
 | 14 | `audit_logs` | 操作审计（脱敏） |
 | 15 | `ai_tasks` | AI 调用记录（provider/model/prompt 版本/用量） |
+| 19 | `reconciliation_runs` | 一次数据核对：12 维度结果、结论、耗时 |
+| 20 | `reconciliation_differences` | 逐条差异：维度/类型/源引用/目标引用/预期/实际 |
 | 16 | `industry_templates` | 行业模板字典 |
 | 17 | `schema_templates` | 可复用映射方案（按项目保存/套用） |
 | 18 | `eval_runs` | AI 评测运行记录（指标 JSON） |
@@ -174,17 +176,28 @@ industry_templates (全局字典，无 tenant)
 | id | uuid PK (= migration_id) | |
 | project_id / target_schema_id / tenant_id | uuid | |
 | batch_no | int | 项目内递增，唯一 |
-| status | text | 状态机 |
+| status | text | 状态机：VALIDATING/READY/RUNNING/COMPLETED/PARTIAL_SUCCESS/FAILED/ROLLING_BACK/ROLLED_BACK |
 | idempotency_key | text | 唯一 `(project_id, idempotency_key)` |
 | total_records / succeeded / updated / failed / skipped / quarantined | int | |
 | chunk_size | int | |
-| checkpoint | jsonb | `{chunk_index,last_row_number}` |
+| checkpoint | jsonb | `{chunk_index,last_row_number}`；批次未全部成功时断点回退到最早失败行之前 |
 | retry_count | int | |
 | injected_fault_at | int | 演示用故障注入行号（审计可见） |
 | started_at / finished_at | timestamptz | |
 | report | jsonb | 核对报告快照 |
 | error_summary | jsonb | |
 | created_by | uuid | |
+
+并发控制索引（关键）：
+
+```sql
+CREATE UNIQUE INDEX uq_batch_active_target ON migration_batches (target_schema_id)
+  WHERE status IN ('VALIDATING', 'READY', 'RUNNING');
+```
+
+同一目标表同一时刻只允许一个活跃批次。谓词包含 `VALIDATING`：批次插入时就是该状态，
+若只覆盖 `READY/RUNNING`，两个并发创建会各自插入 `VALIDATING` 行、直到转 `READY` 才冲突，
+窗口内数据库里已经出现两条批次。
 
 ### migration_records
 | 列 | 类型 | 说明 |
@@ -208,7 +221,9 @@ industry_templates (全局字典，无 tenant)
 `pre_image` 由迁移引擎在 UPSERT 前按自然键一次性查询得到（`_load_pre_images`），
 回滚时按字段类型 `coerce_value` 还原，因此"覆盖已有行"的批次也能安全退货。
 
-迁移版本：`c87f3693c18c`（初始 18 表）→ `67b119dcc22d`（新增 `pre_image`）。
+迁移版本：`c87f3693c18c`（初始 18 表）→ `67b119dcc22d`（新增 `pre_image`）
+→ `2bbdeaada0ef`（活跃批次部分唯一索引）→ `f0d2d2fd4401`（状态机允许 `ROLLING_BACK`）
+→ `9c1a4f7b2e83`（活跃索引纳入 `VALIDATING`）→ `b4d7c1e9a502`（核对运行与差异明细两张表）。
 
 ### audit_logs
 `id, tenant_id, project_id, actor_id, actor_email, action, entity_type, entity_id, detail jsonb, ip, user_agent, created_at`

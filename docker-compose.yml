@@ -1,3 +1,7 @@
+# 生产基线：只对外暴露 web（Nginx 80）。db 与 api 不发布主机端口，靠 compose 内部网络通信。
+# 演示/开发环境请叠加 override：
+#   演示：docker compose -f docker-compose.yml -f docker-compose.demo.yml up -d
+#   开发：docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d
 services:
   db:
     image: postgres:16-alpine
@@ -7,6 +11,9 @@ services:
       POSTGRES_DB: ${POSTGRES_DB:-edow}
     volumes:
       - pgdata:/var/lib/postgresql/data
+    # 不 publish 端口：数据库只在 compose 网络内可达
+    expose:
+      - "5432"
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-edow} -d ${POSTGRES_DB:-edow}"]
       interval: 5s
@@ -25,9 +32,12 @@ services:
       AUTH_SECRET: ${AUTH_SECRET:?AUTH_SECRET is required}
       STORAGE_DIR: /data/storage
       MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-50}
+      MAX_REQUEST_MB: ${MAX_REQUEST_MB:-60}
       MASK_SENSITIVE: ${MASK_SENSITIVE:-true}
+      # 生产默认全部关闭：故障注入是演示后门，演示种子会写入固定演示账号
       ALLOW_FAULT_INJECTION: ${ALLOW_FAULT_INJECTION:-false}
-      SEED_DEMO_DATA: ${SEED_DEMO_DATA:-true}
+      SEED_DEMO_DATA: ${SEED_DEMO_DATA:-false}
+      ALLOW_DEMO_SEED_IN_PROD: ${ALLOW_DEMO_SEED_IN_PROD:-false}
       AI_PROVIDER: ${AI_PROVIDER:-heuristic}
       AI_API_KEY: ${AI_API_KEY:-}
       AI_BASE_URL: ${AI_BASE_URL:-}
@@ -37,8 +47,9 @@ services:
       AI_CONFIDENCE_THRESHOLD: ${AI_CONFIDENCE_THRESHOLD:-0.75}
     volumes:
       - filedata:/data/storage
-    ports:
-      - "${API_PORT:-8000}:8000"
+    # 不 publish 端口：只有 web 容器能访问 api:8000
+    expose:
+      - "8000"
     restart: unless-stopped
 
   web:

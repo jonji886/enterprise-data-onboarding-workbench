@@ -10,6 +10,9 @@ os.environ["STORAGE_DIR"] = "/tmp/edow-test-storage"
 os.environ["APP_ENV"] = "test"
 os.environ["AUTH_SECRET"] = "test-secret-key"
 os.environ["AI_PROVIDER"] = "heuristic"
+# 故障注入默认在生产/默认配置下关闭；测试需要显式打开（不依赖本地 .env 是否存在）
+os.environ["ALLOW_FAULT_INJECTION"] = "true"
+os.environ["SEED_DEMO_DATA"] = "true"
 
 import pytest  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
@@ -58,6 +61,17 @@ def clean_state(database):
 @pytest.fixture(scope="session")
 def client():
     with TestClient(app) as c:
+        yield c
+
+
+@pytest.fixture(scope="session")
+def client_no_raise():
+    """不把服务端未捕获异常重新抛给测试的客户端。
+
+    Starlette 的 TestClient 默认会把 500 的原始异常 raise 出来（raise_server_exceptions=True），
+    这样测试就无法观察「接口返回 500 之后数据库最终状态」。这个客户端用于故障注入类用例。
+    """
+    with TestClient(app, raise_server_exceptions=False) as c:
         yield c
 
 

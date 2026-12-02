@@ -1,0 +1,44 @@
+﻿账号ID,达人ID,平台,平台账号ID,账号名,主页链接,粉丝数,是否认证,最近同步时间,互动率
+ACC001,KOL001,instagram,UID1001,@kol001_0,https://social.example.com/UID1001,366315,false,2024-07-01 10:00:00,3.20%
+ACC002,KOL002,YouTube,UID1002,@kol002_0,https://social.example.com/UID1002,127906,true,1720000000,4.5%
+ACC003,KOL003,Facebook,UID1003,@kol003_0,https://social.example.com/UID1003,34970,是,1720000000,0.045
+ACC004,KOL003,YouTube,UID2003,@kol003_1,https://social.example.com/UID2003,40203,否,2024/07/01 10:00,4.5%
+ACC005,KOL004,Facebook,UID1004,@kol004_0,https://social.example.com/UID1004,7181,true,2024-07-01 10:00:00,4.5%
+ACC006,KOL005,Facebook,UID1005,@kol005_0,https://social.example.com/UID1005,2139563,是,2024/07/01 10:00,0.045
+ACC007,KOL006,YouTube,UID1006,@kol006_0,https://social.example.com/UID1006,658290,否,2024-07-01T10:00:00,4.5%
+ACC008,KOL006,yt,UID2006,@kol006_1,https://social.example.com/UID2006,663429,是,2024-07-01T10:00:00,0.045
+ACC009,KOL007,YouTube,UID1007,@kol007_0,https://social.example.com/UID1007,167968,true,1720000000,3.20%
+ACC010,KOL008,yt,UID1008,@kol008_0,https://social.example.com/UID1008,35672,否,1720000000,4.5%
+ACC011,KOL009,Facebook,UID1009,@kol009_0,https://social.example.com/UID1009,7k,否,2024-07-01 10:00:00,4.5%
+ACC012,KOL009,tk,UID2009,@kol009_1,https://social.example.com/UID2009,0.5万,是,2024-07-01 10:00:00,3.20%
+ACC013,KOL010,yt,UID1010,@kol010_0,https://social.example.com/UID1010,248.0万,true,1720000000,4.5%
+ACC014,KOL011,TikTok,UID1011,@kol011_0,https://social.example.com/UID1011,691240,true,2024-07-01 10:00:00,0.045
+ACC015,KOL012,IG,UID1012,@kol012_0,https://social.example.com/UID1012,130791,否,2024-07-01T10:00:00,0.045
+ACC016,KOL012,tk,UID2012,@kol012_1,https://social.example.com/UID2012,152249,true,2024/07/01 10:00,4.5%
+ACC017,KOL013,tk,UID1013,@kol013_0,https://social.example.com/UID1013,24k,否,2024-07-01T10:00:00,3.20%
+ACC018,KOL014,tk,UID1014,@kol014_0,https://social.example.com/UID1014,7564,蓝V,2024-07-01 10:00:00,0.045
+ACC019,KOL015,YouTube,UID1015,@kol015_0,https://social.example.com/UID1015,2222322,true,2024/07/01 10:00,0.045
+ACC020,KOL015,xhs,UID2015,@kol015_1,https://social.example.com/UID2015,2094251,true,1720000000,4.5%
+ACC021,KOL016,instagram,UID1016,@kol016_0,https://social.example.com/UID1016,396033,蓝V,2024-07-01T10:00:00,4.5%
+ACC022,KOL017,Facebook,UID1017,@kol017_0,https://social.example.com/UID1017,122497,是,1720000000,4.5%
+ACC023,KOL018,IG,UID1018,@kol018_0,https://social.example.com/UID1018,38k,蓝V,2024-07-01T10:00:00,4.5%
+ACC024,KOL018,instagram,UID2018,@kol018_1,https://social.example.com/UID2018,36570,true,2024-07-01 10:00:00,4.5%
+ACC025,KOL019,tk,UID1019,@kol019_0,https://social.example.com/UID1019,8294,否,2024-07-01 10:00:00,3.20%
+ACC026,KOL020,IG,UID1020,@kol020_0,https://social.example.com/UID1020,253.4万,false,1720000000,0.045
+ACC027,KOL021,tk,UID1021,@kol021_0,https://social.example.com/UID1021,523426,是,2024/07/01 10:00,4.5%
+ACC028,KOL021,小红书,UID2021,@kol021_1,https://social.example.com/UID2021,498900,蓝V,2024-07-01 10:00:00,0.045
+ACC029,KOL022,yt,UID1022,@kol022_0,https://social.example.com/UID1022,133657,是,2024-07-01T10:00:00,3.20%
+ACC030,KOL023,Facebook,UID1023,@kol023_0,https://social.example.com/UID1023,38k,是,2024/07/01 10:00,0.045
+ACC031,KOL024,tk,UID1024,@kol024_0,https://social.example.com/UID1024,5014,蓝V,2024-07-01T10:00:00,0.045
+ACC032,KOL024,小红书,UID2024,@kol024_1,https://social.example.com/UID2024,8141,否,2024-07-01 10:00:00,3.20%
+ACC033,KOL025,TikTok,UID1025,@kol025_0,https://social.example.com/UID1025,1514k,否,1720000000,4.5%
+ACC034,KOL026,IG,UID1026,@kol026_0,https://social.example.com/UID1026,683550,蓝V,2024/07/01 10:00,0.045
+ACC035,KOL027,tk,UID1027,@kol027_0,https://social.example.com/UID1027,12.0万,是,1720000000,3.20%
+ACC036,KOL027,IG,UID2027,@kol027_1,https://social.example.com/UID2027,100638,否,2024-07-01 10:00:00,3.20%
+ACC037,KOL028,IG,UID1028,@kol028_0,https://social.example.com/UID1028,37735,是,2024-07-01 10:00:00,0.045
+ACC038,KOL029,小红书,UID1029,@kol029_0,https://social.example.com/UID1029,8278,true,1720000000,3.20%
+ACC039,KOL030,小红书,UID1030,@kol030_0,https://social.example.com/UID1030,2092378,true,2024-07-01T10:00:00,4.5%
+ACC040,KOL030,Facebook,UID2030,@kol030_1,https://social.example.com/UID2030,2594024,否,1720000000,3.20%
+ACC901,KOL003,TikTok,UID1003,@kol003_old_name,https://social.example.com/UID1003,88000,true,2024-05-01 09:00:00,4.10%
+ACC902,KOL099,IG,UID99902,@orphan_902,https://social.example.com/orphan,12000,false,2024-07-01 10:00:00,0.020
+ACC903,KOL099,IG,UID99903,@orphan_903,https://social.example.com/orphan,12000,false,2024-07-01 10:00:00,0.020

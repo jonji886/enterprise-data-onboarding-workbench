@@ -215,6 +215,17 @@ POST /mappings/suggest
 | MIGRATION_NOT_READY | 422 | 前置条件不满足 |
 | MAPPING_CONFLICT | 409 | 同一目标字段存在多条待审批映射，需人工决策 |
 | ROLLBACK_CONFLICT | 409 | 回滚冲突（行被接管/无快照/行数不一致） |
+| MIGRATION_NOT_READY | 422 | 批次状态不允许该操作（执行/回滚/核对） |
+
+## 数据核对
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| POST | `/migrations/{batch_id}/reconciliation` | 运行 12 维度核对并落库，返回 checks + differences |
+| GET | `/migrations/{batch_id}/reconciliation` | 最近一次核对（无记录 404） |
+| GET | `/reconciliation/runs/{run_id}` | 指定运行结果 |
+| GET | `/reconciliation/runs/{run_id}/differences` | 差异分页，支持 dimension / difference_type / severity |
+| GET | `/reconciliation/runs/{run_id}/export.csv` | 差异导出（CSV 公式注入防护） |
 | PROJECT_ARCHIVED | 409 | 项目已归档，禁止继续变更数据 |
 | AI_UNAVAILABLE | 503 | AI 不可用（前端降级提示） |
 | RULE_SANDBOX_VIOLATION | 422 | 表达式越权 |

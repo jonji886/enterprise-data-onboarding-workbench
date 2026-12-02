@@ -6,7 +6,7 @@ import uuid
 
 from fastapi import APIRouter, Query
 from fastapi.responses import PlainTextResponse
-from sqlalchemy import func, select, text
+from sqlalchemy import func, or_, select, text
 
 from app.api import serializers
 from app.api.deps import Ctx, CurrentUser, DbContext, EngineerUser
@@ -270,9 +270,17 @@ def lineage_target(
 
 @router.get("/lineage/source/{source_row_id}")
 def lineage_source(source_row_id: uuid.UUID, user: CurrentUser, db: DbContext):
+    # 目标表的 "_source_record_id" 写的是 source_record_id（业务幂等键），
+    # 而 SourceRow 主键是 source_row_id；两个 ID 都可能被调用方传入，这里都接受。
     record = db.scalar(
         select(MigrationRecord)
-        .where(MigrationRecord.source_row_id == source_row_id, MigrationRecord.tenant_id == user.tenant_id)
+        .where(
+            or_(
+                MigrationRecord.source_row_id == source_row_id,
+                MigrationRecord.source_record_id == source_row_id,
+            ),
+            MigrationRecord.tenant_id == user.tenant_id,
+        )
         .order_by(MigrationRecord.migrated_at.desc())
         .limit(1)
     )

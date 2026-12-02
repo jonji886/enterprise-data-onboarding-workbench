@@ -153,17 +153,24 @@ deploy/           # 部署辅助
 | [docs/HLD.md](docs/HLD.md) | 10 条 ADR 与详细设计决策 |
 | [docs/DATABASE_DESIGN.md](docs/DATABASE_DESIGN.md) | 18 张表结构、索引、目标表 DDL、迁移版本 |
 | [docs/API_DESIGN.md](docs/API_DESIGN.md) | 全量 REST 端点、错误码、幂等与回滚语义 |
+| [docs/TENANT_BOUNDARY.md](docs/TENANT_BOUNDARY.md) | 单租户定位声明、权限矩阵、资源 ID 边界、升级为多租户的最小清单 |
+| [docs/RECONCILIATION.md](docs/RECONCILIATION.md) | 12 个核对维度、8 种差异类型、Expected 计算路径、差异跳转与导出 |
+| [docs/CONCURRENCY_AND_RECOVERY.md](docs/CONCURRENCY_AND_RECOVERY.md) | 6 类并发竞态的选型取舍、幂等语义、8 类故障注入矩阵、回滚保护规则 |
 | [docs/SECURITY.md](docs/SECURITY.md) | 威胁模型、控制项与测试映射、生产前待补 |
-| [docs/TEST_REPORT.md](docs/TEST_REPORT.md) | 96+14+19 项测试数据、工程属性验证、已知限制 |
-| [docs/AI_EVALUATION_REPORT.md](docs/AI_EVALUATION_REPORT.md) | 217 条评测集、8 类难例、指标计算方式 |
+| [docs/TEST_REPORT.md](docs/TEST_REPORT.md) | 全量测试数据、并发/故障注入结果、工程属性验证、已知限制 |
+| [docs/AI_EVALUATION_REPORT.md](docs/AI_EVALUATION_REPORT.md) | 319 条评测集、9 类难例、双通道（基线 / LLM）指标与口径 |
 | [docs/DEMO_GUIDE.md](docs/DEMO_GUIDE.md) | 20 步演示脚本、页面路径、预期输出、FAQ |
 | [docs/DEVELOPMENT_LOG.md](docs/DEVELOPMENT_LOG.md) | 分阶段开发记录、12 个真实缺陷与修复、待办 |
 
 ## 9. 生产使用前必读
 
-- `AUTH_SECRET` 必须替换（`APP_ENV=prod` 时使用默认值会拒绝启动）；AI Key 只走环境变量。
-- `ALLOW_FAULT_INJECTION` 生产必须 `false`（关闭故障注入入口）。
-- 当前是单租户演示形态：未接 SSO、无限流、无字段级加密；数据落库明文以支持真实迁移，展示与审计层做掩码。
+- `AUTH_SECRET` 至少 32 位随机串；`APP_ENV=prod` 下弱密钥 / 示例密钥会**拒绝启动**。
+- `SEED_DEMO_DATA` 生产默认 `false`；`APP_ENV=prod` 且开启种子时，必须额外 `ALLOW_DEMO_SEED_IN_PROD=true` 并提供 `DEMO_ADMIN_PASSWORD`，否则拒绝启动。
+- `ALLOW_FAULT_INJECTION` 生产必须 `false`（prod 开启会拒绝启动）。
+- 首次管理员**不会自动创建**：`echo '<口令>' | python -m app.cli.create_admin --tenant <租户> --email <邮箱> --password-stdin`。
+- 生产基线编排只对外暴露 `web`（Nginx），`db` / `api` 不映射主机端口；演示/开发用 `docker-compose.demo.yml` / `.dev.yml` 叠加。
+- 登录失败限流为**单实例内存实现**（`LOGIN_MAX_ATTEMPTS` / `LOGIN_LOCKOUT_SECONDS`），多副本需换共享存储。
+- 当前是**单租户**交付形态（见 [docs/TENANT_BOUNDARY.md](docs/TENANT_BOUNDARY.md)）：未接 SSO、无字段级加密、不宣称多租户隔离；数据落库明文以支持真实迁移，展示与审计层做掩码。
 - 目标表按实体全局共享（主数据收敛），后迁移项目会覆盖同自然键记录，已用快照 + 接管检测保证可回滚。
 
 ## 10. 演示账号

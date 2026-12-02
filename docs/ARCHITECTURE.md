@@ -48,7 +48,9 @@ flowchart TD
         S4["transform 清洗算子"]
         S5["validation 质量校验"]
         S6["migration 迁移/回滚"]
-        S7["reporting 核对报告"]
+        S7["reporting 报告适配视图"]
+        S8["reconciliation 12 维核对"]
+        S9["migration 批次执行/回滚"]
         S8["audit 审计"]
     end
     subgraph AI["ai/ 语义层（与被迁移数据物理隔离）"]
@@ -74,6 +76,11 @@ flowchart TD
 ```
 
 **硬规则**：`services/*` 不得 `import fastapi`；`api/*` 不得写 SQL 计算逻辑；`ai/*` 不得直接写业务表（只写 `ai_tasks`）。
+
+**核对口径单点**：`services/reconciliation.py` 是 12 个核对维度的唯一计算出口，
+`reporting.build_report` 只是它的字段兼容视图（历史 markdown/前端不变），避免「多处各算一遍、改一处漏一处」。
+预期目标值由**已审批映射 + 已审批转换规则**经 `transform_row` 重算，与迁移执行同源，
+不允许直接拿源数据比目标数据。详见 `docs/RECONCILIATION.md`。
 
 ## 5. 主流程数据流（20 步验收对应）
 

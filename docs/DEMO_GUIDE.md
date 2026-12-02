@@ -104,7 +104,8 @@ python3 scripts/demo_e2e.py --base-url http://127.0.0.1:8080
 | 6 | `/quality` | 执行校验 → 看按规则分组的失败 → 豁免 | `quality.png` |
 | 7 | `/migration` | 执行迁移（可勾选注入故障）→ 看批次 → 重试/回滚 | `migration.png` |
 | 8 | `/lineage` | 输入 `C000002` → 查询链路 | `lineage.png`、`lineage_result.png` |
-| 9 | `/reports` | 数量核对、字段差异、外键、金额、AI 评测 | `reports.png` |
+| 9 | `/reconciliation` | 运行核对 → 12 维度逐项结论 → 差异筛选 → 点「查看追溯」跳源行 → 导出 CSV | `reconciliation.png` |
+| 10 | `/reports` | 数量核对、字段差异、外键、金额、AI 评测 | `reports.png` |
 
 自动化校验（19 条断言 + 控制台零告警）：
 
@@ -113,6 +114,9 @@ python3 scripts/ui_e2e.py --web http://127.0.0.1:5173 --api http://127.0.0.1:800
 ```
 
 ---
+
+> 「数据核对」页是新增的独立模块：不再用一句绿色「迁移成功」代替核对，12 个维度各自给预期值、实际值、差异与错误数，
+> 任一维度 FAIL 顶部结论条立刻变红，并可按维度/类型筛出差异、从差异跳到 `/lineage` 看源文件第几行。
 
 ## 3. 演示时值得强调的 5 个点
 

@@ -1,8 +1,8 @@
 # 测试报告 — Enterprise Data Onboarding Workbench
 
-- 报告生成时间：2026-12-02 03:28（Asia/Shanghai）
+- 报告生成时间：2026-12-02 10:30（Asia/Shanghai）
 - 执行环境：Ubuntu 22.04 / Python 3.11.1 / Node 22.13 / PostgreSQL 16
-- 结论：**后端 98 项、前端 14 项、UI 端到端 19 项断言全部通过；AI 评测 217 条 Ground Truth 完成；20 步验收场景在本地与容器化环境各跑通一次。**
+- 结论：**后端 148 项、前端 14 项全部通过；19 步红人营销演示与 20 步 CRM 验收场景均跑通；AI 评测 319 条 Ground Truth 完成基线通道，LLM 通道在未配置 Key 时显式 NOT RUN。**
 
 > 本报告所有数字均来自实际命令输出，未做任何估算。测试用例中的断言全部针对真实 PostgreSQL 与真实 HTTP 接口，不使用 mock 数据库或伪造结果。
 
@@ -12,13 +12,13 @@
 
 | 层次 | 工具 | 规模 | 结果 | 耗时 |
 |---|---|---:|---|---:|
-| 后端单元 / 集成 / 工程测试 | pytest 8.3.4 | 98 个用例 | 98 passed, 0 failed, 0 error, 0 skipped | 36.98 s |
+| 后端单元 / 集成 / 工程测试 | pytest 8.3.4 | 148 个用例 | 148 passed, 0 failed, 0 error, 0 skipped | 278.32 s |
 | 前端单元测试 | Vitest 2.1.8 + Testing Library | 14 个用例（2 个文件） | 14 passed | 1.94 s |
 | 前端类型检查 | tsc 5.7 `--noEmit` | 全量 | 0 error | 4.1 s |
 | 前端生产构建 | Vite 5.4 | 1 次 | 成功，产物 gzip 后 395 kB | 5.63 s |
 | UI 端到端 | Playwright + Chromium | 8 页面 / 19 条断言 | 19 passed，控制台 0 error | 52 s |
 | 20 步验收场景 | `scripts/demo_e2e.py` | 27 个步骤日志 | DEMO PASSED（本地 + 容器各 1 次） | 本地 41 s / 容器 58 s |
-| AI 映射评测 | `scripts/run_ai_eval.py` | 217 条人工标注 | Top-1 92.63%，错误映射率 0.46% | 0.12 s |
+| AI 映射评测（基线通道） | `scripts/run_ai_eval.py` | 319 条人工标注 | 基线 Top-1 78.68%，覆盖率 68.97%，错误映射率 2.51%；LLM 通道 NOT RUN | 1.98 s |
 | 容器化部署 | Docker 27.5 + Compose v2 | 3 个服务 | db/api/web 全部 healthy | 首次构建 6 分 12 秒 |
 
 ```text
@@ -40,11 +40,15 @@ $ cd backend && python3 -m pytest tests -q
 | `test_migration.py` | 8 | 4.24 s | 幂等、`idempotency_key` 复用、故障注入 + 断点重试、回滚冲突、快照还原、追溯链路 |
 | `test_parsing.py` | 8 | 1.99 s | 编码探测（GBK/BOM）、分隔符、表头去重、类型推断（含列名提示）、非法标识符拦截 |
 | `test_api_ingest.py` | 7 | 2.07 s | 上传→解析→画像、重复文件去重、扩展名/魔数/空文件/路径穿越拦截、GBK CSV |
-| `test_ai_eval.py` | 7 | 1.71 s | 数据集规模与 8 类难例、指标由 Ground Truth 计算、Prompt 注入识别、Schema 校验、JSON 解析 |
+| `test_ai_eval.py` | 17 | 6.4 s | 319 条数据集与 9 类最低数量、confidence 不当成 accuracy、无 Provider 时 NOT RUN、失败不伪造成功、未知目标字段拒绝 |
 | `test_reporting_lifecycle.py` | 7 | 3.70 s | 数量恒等式、主键缺失检测、Decimal 金额核对、Markdown 导出、项目归档只读、仪表盘统计口径 |
 | `test_profiling.py` | 5 | 1.72 s | 空值/唯一/重复统计、PII 掩码、格式异常、长度分位、未知 Schema 报错 |
 | `test_adapters.py` | 5 | 2.57 s | 三行业（制造/电商/营销）+ 多实体共用同一引擎、BOM 外键规则 |
 | `test_mapping.py` | 5 | 2.19 s | 建议生成与覆盖率、拒绝映射阻断迁移、**同目标字段冲突审批 409**、布尔列优先匹配布尔字段 |
+| `test_concurrency.py` | 12 | 24.14 s | 6 类并发竞态 + 8 类故障注入，断言数据库最终状态（见第 3 节） |
+| `test_reconciliation.py` | 9 | 19.61 s | 12 维度结构、干净批次 0 误报、6 类人为改数识别、PII 脱敏、差异筛选/导出 |
+| `test_deploy_security.py` | 14 | 21.61 s | 生产启动自检 4 条件拒绝启动、prod/production 等价、种子拒绝、登录限流、请求体上限、安全头、编排端口、样例无口令 |
+| `test_tenant_boundary.py` | 5 | 12.56 s | 跨租户 5 条路径 404、核对运行继承租户、VIEWER 不能核对、ENGINEER 不能回滚 |
 
 ---
 
@@ -100,6 +104,50 @@ $ cd backend && python3 -m pytest tests -q
 - PII：画像样例、校验明细、审计日志、报告字段差异中的手机号/邮箱均为掩码值（`138****0001`），已用断言验证原始号码不出现在响应体中。
 
 ---
+
+## 3.1 并发与故障注入（`tests/test_concurrency.py`）
+
+```text
+$ python3 -m pytest tests/test_concurrency.py -q
+............                                                             [100%]
+12 passed in 24.14s
+```
+
+| 场景 | 断言落点 | 结果 |
+|---|---|---|
+| 同幂等键并发 | 数据库只有 1 条批次 | 通过 |
+| 目标表已有活跃批次 | 第二个批次 409 `MIGRATION_CONFLICT` + `active_batch_id` | 通过 |
+| 同批次并发执行 | 后来者 409，批次状态仍 `RUNNING` | 通过 |
+| RUNNING 超时接管 | 接管后 `COMPLETED`，`retry_count >= 1` | 通过 |
+| 回滚中途抛错 | 接口 500，但目标行数不变、批次仍 `COMPLETED` | 通过 |
+| 故障注入 + 重试 | 目标行数 = 成功+更新，自然键无重复 | 通过 |
+| 单行失败隔离 | `failed=1`，其余行落库 | 通过 |
+| 断连中途 | 已提交分片保留、断连分片回滚、批次 `RUNNING`；重启接管后补齐 | 通过 |
+| 断点落后于数据 | 回退断点重放不重复插入 | 通过 |
+| 两批次同自然键 | 行数不变、`_row_version>=2`、归属切换 | 通过 |
+| 回滚前被后续批次改 | 409 `ROLLBACK_CONFLICT`，一行不删 | 通过 |
+
+## 3.2 数据核对（`tests/test_reconciliation.py`）
+
+```text
+$ python3 -m pytest tests/test_reconciliation.py -q
+.........                                                                [100%]
+9 passed in 19.61s
+```
+
+干净批次：12 维度全部 PASS/SKIP、差异 0（不误报）；人为改数：删行 / 插行 / 改值 / 必填写空 / 改金额 / 断溯源 六类均被对应维度识别，差异带 `source_ref.row_number` 与 `target_ref.natural_key`；手机号差异输出 `139****9999`；CSV 导出对 `=1+1` 加前导单引号。
+
+## 3.3 部署安全与租户边界
+
+```text
+$ python3 -m pytest tests/test_deploy_security.py tests/test_tenant_boundary.py -q
+...................                                                      [100%]
+19 passed
+```
+
+- 生产自检：弱/示例 `AUTH_SECRET`、`prod + SEED_DEMO_DATA`、缺 `DEMO_ADMIN_PASSWORD`、`prod + ALLOW_FAULT_INJECTION` 四种组合均**拒绝启动**；`APP_ENV=prod` 与 `production` 等价（旧实现只认后者，护栏曾整体失效）。
+- 编排：`docker compose config` 验证生产基线 `db/api` 无 `published` 端口，仅 `web` 对外；demo 叠加才发布 8010/5432。
+- 跨租户：批次、核对运行、差异列表、CSV 导出、迁移明细 5 条路径统一 404（不泄露存在性）。
 
 ## 4. 前端测试
 

@@ -1,0 +1,15 @@
+# 演示环境 override：允许故障注入与演示种子，并把 API 端口暴露到主机方便 curl 演示。
+# 用法：docker compose -f docker-compose.yml -f docker-compose.demo.yml up -d
+# 注意：APP_ENV=demo 不是生产配置，不要用于承载真实数据。
+services:
+  api:
+    environment:
+      APP_ENV: demo
+      ALLOW_FAULT_INJECTION: "true"
+      SEED_DEMO_DATA: "true"
+    ports:
+      - "${API_PORT:-8000}:8000"
+
+  db:
+    ports:
+      - "${PG_PORT:-5432}:5432"

@@ -104,6 +104,10 @@ def coerce_value(field: dict[str, Any], value: Any) -> Any:
         value = value.strip()
         if value == "":
             return None
+    if isinstance(value, str):
+        from app.services.parsing import expand_quantity
+
+        value = expand_quantity(value)
     ftype = field.get("type", "string")
     name = field.get("name", "")
     max_length = field.get("max_length")

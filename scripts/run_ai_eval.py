@@ -1,163 +1,263 @@
-"""Run the field-mapping evaluation and render docs/AI_EVALUATION_REPORT.md."""
+"""生成 AI 字段映射评测报告（双通道）。
+
+用法：
+    # 只跑确定性基线（无需 API Key，CI 默认）
+    python scripts/run_ai_eval.py --mode baseline
+
+    # 真实模型（需 AI_PROVIDER + AI_API_KEY）
+    AI_PROVIDER=deepseek AI_API_KEY=xxx AI_MODEL=deepseek-chat \
+        python scripts/run_ai_eval.py --mode both --output docs/AI_EVALUATION_REPORT.md
+
+报告原则：
+- 未配置 Provider 时，LLM 段落必须是 "NOT RUN"，不得出现任何推测数字。
+- 基线耗时不得写成"模型响应时间"；token 恒为 0 时不得写"平均 token 消耗"。
+"""
 
 from __future__ import annotations
 
+import argparse
 import json
-import statistics
 import sys
-import uuid
 from datetime import datetime
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "backend"))
-
-from app.ai.evaluation import evaluate  # noqa: E402
-from app.core.config import settings  # noqa: E402
-from app.core.db import SessionLocal  # noqa: E402
-from app.models import EvalRun  # noqa: E402
-
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "docs" / "AI_EVALUATION_REPORT.md"
+sys.path.insert(0, str(ROOT / "backend"))
+
+from app.ai.evaluation import load_dataset, run_baseline, run_llm  # noqa: E402
+from app.core.config import settings  # noqa: E402
+
+DEFAULT_OUT = ROOT / "docs" / "AI_EVALUATION_REPORT.md"
 
 
-def main(argv: list[str] | None = None) -> None:
-    import argparse
+def _pct(value: float | None) -> str:
+    if value is None:
+        return "n/a"
+    return f"{value * 100:.2f}%"
 
+
+def _metric_rows(baseline: dict, llm: dict | None) -> list[str]:
+    b = baseline["metrics"]
+    l = llm["metrics"] if llm and llm.get("status") == "COMPLETED" else None
+    rows = [
+        ("样本数", str(b["total"]), str(l["total"]) if l else "—"),
+        ("Top-1 Accuracy", _pct(b["top1_accuracy"]), _pct(l["top1_accuracy"]) if l else "—"),
+        ("Top-3 Recall", _pct(b["top3_recall"]), _pct(l["top3_recall"]) if l else "—"),
+        ("Mapping Coverage", _pct(b["mapping_coverage"]), _pct(l["mapping_coverage"]) if l else "—"),
+        ("Wrong Mapping Rate", _pct(b["wrong_mapping_rate"]), _pct(l["wrong_mapping_rate"]) if l else "—"),
+        ("Abstention Rate", _pct(b["abstention_rate"]), _pct(l["abstention_rate"]) if l else "—"),
+        (
+            "Uncertainty Detection",
+            _pct(b["uncertainty_detection_rate"]),
+            _pct(l["uncertainty_detection_rate"]) if l else "—",
+        ),
+        ("Manual Correction Rate", _pct(b["manual_correction_rate"]), _pct(l["manual_correction_rate"]) if l else "—"),
+        ("API Success Rate", "n/a（无 API 调用）", _pct(l["api_success_rate"]) if l else "—"),
+        ("P50 Latency", f"{b['p50_latency_ms']} ms（本地计算）", f"{l['p50_latency_ms']} ms" if l else "—"),
+        ("P95 Latency", f"{b['p95_latency_ms']} ms（本地计算）", f"{l['p95_latency_ms']} ms" if l else "—"),
+        ("Avg Tokens", "0（未调用模型）", f"{l['avg_tokens']}" if l else "—"),
+        (
+            "Estimated Cost",
+            "0（未调用模型）",
+            (f"${l['estimated_cost_usd']}" if l["cost_known"] else "unknown（未配置单价）") if l else "—",
+        ),
+    ]
+    return [f"| {name} | {b_val} | {l_val} |" for name, b_val, l_val in rows]
+
+
+def _tag_table(report: dict) -> list[str]:
+    tags = report["metrics"]["by_tag"]
+    lines = ["| 标签 | 样本数 | 正确 | 准确率 |", "|---|---:|---:|---:|"]
+    for tag, item in sorted(tags.items(), key=lambda kv: -kv[1]["total"]):
+        lines.append(f"| `{tag}` | {item['total']} | {item['correct']} | {_pct(item['accuracy'])} |")
+    return lines
+
+
+def _bad_cases(results: list[dict], limit: int = 12) -> list[str]:
+    wrong = [r for r in results if r.get("predicted") and r.get("expected") and r["predicted"] != r["expected"]]
+    wrong.sort(key=lambda r: (r.get("score") or 0), reverse=True)
+    if not wrong:
+        return ["无：所有给出预测的样本均与 Ground Truth 一致。"]
+    lines = ["| case | 源标签 | 期望 | 预测 | 自评置信度 | 标签 |", "|---|---|---|---|---:|---|"]
+    for r in wrong[:limit]:
+        lines.append(
+            f"| `{r['id']}` | {r.get('industry')}.{r.get('entity')} | `{r['expected']}` | "
+            f"`{r['predicted']}` | {r.get('score')} | {', '.join(r.get('tags') or [])} |"
+        )
+    return lines
+
+
+def build_report(baseline: dict, llm: dict | None, dataset: dict) -> str:
+    now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    meta = dataset.get("meta") or {}
+    llm_done = bool(llm and llm.get("status") == "COMPLETED")
+
+    lines: list[str] = []
+    lines.append("# AI 字段映射评测报告")
+    lines.append("")
+    lines.append(f"- 生成时间：{now}")
+    lines.append(f"- 数据集版本：`{dataset.get('version')}`，样本数 **{len(dataset['samples'])}**")
+    lines.append(f"- 数据集文件：`{Path(dataset.get('path', '')).name}`")
+    lines.append(f"- 标注来源：`{meta.get('label_source', 'engineer_designed')}`")
+    lines.append("")
+    lines.append("> **标注声明**：全部样本由工程师依据目标 Schema 逐条设计，AI 未参与标注；")
+    lines.append("> 未经第三方独立复核，本报告不声称多人标注或一致性系数。")
+    lines.append("")
+
+    lines.append("## 1. 运行模式（先看这里）")
+    lines.append("")
+    lines.append("| 通道 | 状态 | Provider | 模型 | 是否真实调用 |")
+    lines.append("|---|---|---|---|---|")
+    lines.append("| Deterministic Baseline | COMPLETED | heuristic | `baseline-name-similarity-v1` | 否（本地规则） |")
+    if llm_done:
+        lines.append(
+            f"| LLM Mapping | COMPLETED | `{llm['provider']}` | `{llm['model']}` | 是（{llm['metrics']['calls']} 次调用） |"
+        )
+    else:
+        lines.append("| LLM Mapping | **NOT RUN** | — | — | 否 |")
+    lines.append("")
+    if not llm_done:
+        reason = (llm or {}).get("reason") or "未配置 AI Provider"
+        lines.append(f"> ⚠️ **LLM Evaluation: NOT RUN** —— {reason}。")
+        lines.append("> 本报告中不存在任何大模型准确率、模型时延或 token 消耗数据；")
+        lines.append("> 基线指标不得被表述为模型效果。配置方式见 `docs/AI_EVALUATION_DATASET.md`。")
+    else:
+        lines.append(f"> LLM 通道为真实调用：provider=`{llm['provider']}`，model=`{llm['model']}`。")
+    lines.append("")
+
+    lines.append("## 2. 数据集构成")
+    lines.append("")
+    counts = meta.get("category_counts") or {}
+    if counts:
+        lines.append("| 类别 | 数量 | 最低要求 |")
+        lines.append("|---|---:|---:|")
+        for tag, minimum in (meta.get("min_required") or {}).items():
+            got = counts.get(tag, 0)
+            flag = "✅" if got >= minimum else "❌"
+            lines.append(f"| `{tag}` | {got} | {minimum} {flag} |")
+        lines.append("")
+    lines.append(
+        "同一 case 可带多个标签；类别统计按 case 去重，总数不等于各标签之和。"
+        f"当前总计 **{len(dataset['samples'])}** 条，去重校验在构建脚本中强制执行（重复 source_field 直接失败）。"
+    )
+    lines.append("")
+
+    lines.append("## 3. 指标定义")
+    lines.append("")
+    lines.append("| 指标 | 公式 | 统计范围 |")
+    lines.append("|---|---|---|")
+    lines.append("| Top-1 Accuracy | 正确样本 / 全部样本 | 分母含无匹配样本，弃权按错误计 |")
+    lines.append("| Top-3 Recall | expected ∈ top3 / 全部样本 | 无匹配样本 top3 为空算对 |")
+    lines.append("| Mapping Coverage | 有 top1 预测 / 全部样本 | 拒答不计入覆盖 |")
+    lines.append("| Wrong Mapping Rate | 预测非空且错误 / 全部样本 | 不剔除难例 |")
+    lines.append("| Abstention Rate | decision ∈ {uncertain,no_match} / 全部样本 | 主动弃权 |")
+    lines.append("| Uncertainty Detection | 难例中正确弃权 / 难例总数 | 难例 = expected_decision ∈ {uncertain,no_match} |")
+    lines.append("| Manual Correction Rate | 1 − Top-1 Accuracy | 需人工修改的比例 |")
+    lines.append("| API Success Rate | 成功且过 Schema / 调用次数 | 仅 LLM 通道 |")
+    lines.append("| P50 / P95 | 成功调用耗时分位 | 失败调用不计入 |")
+    lines.append("| Cost | tokens × 单价 | 单价未配置记 0 并标 unknown |")
+    lines.append("")
+    lines.append("> `confidence` 是模型/规则的自评分数，**不是准确率**；本报告所有准确率均由 Ground Truth 计算。")
+    lines.append("")
+
+    lines.append("## 4. 结果对比")
+    lines.append("")
+    lines.append("| 指标 | Baseline | LLM |")
+    lines.append("|---|---|---|")
+    lines.extend(_metric_rows(baseline, llm))
+    lines.append("")
+
+    lines.append("## 5. 基线分标签表现")
+    lines.append("")
+    lines.extend(_tag_table(baseline))
+    lines.append("")
+    if llm_done:
+        lines.append("## 6. LLM 分标签表现")
+        lines.append("")
+        lines.extend(_tag_table(llm))
+        lines.append("")
+
+    lines.append("## 7. Bad Case（基线通道）")
+    lines.append("")
+    lines.extend(_bad_cases(baseline["results"]))
+    lines.append("")
+    lines.append(
+        "说明：`one_to_many` 与 `industry_term` 是基线最弱的两类。前者要求把混合字段拆到多个目标字段，"
+        "单字段相似度无法表达；后者依赖行业知识（如坑位费→报价），需要模型或人工词典。"
+    )
+    lines.append("")
+
+    lines.append("## 8. 复现命令")
+    lines.append("")
+    lines.append("```bash")
+    lines.append("# 数据集（会校验 9 类最低数量，不达标直接失败）")
+    lines.append("python scripts/build_eval_dataset_v2.py")
+    lines.append("")
+    lines.append("# 仅基线（无需 Key）")
+    lines.append("python scripts/run_ai_eval.py --mode baseline")
+    lines.append("")
+    lines.append("# 基线 + 真实模型")
+    lines.append("AI_PROVIDER=deepseek AI_API_KEY=*** AI_MODEL=deepseek-chat \\")
+    lines.append("  AI_PRICE_INPUT_PER_1M=0.14 AI_PRICE_OUTPUT_PER_1M=0.28 \\")
+    lines.append("  python scripts/run_ai_eval.py --mode both")
+    lines.append("```")
+    lines.append("")
+    lines.append("## 9. 局限性（如实声明）")
+    lines.append("")
+    lines.append("1. Ground Truth 由单人设计，未做标注者间一致性检验；")
+    lines.append("2. 样本以字段名+样例+简短业务上下文为主，未包含完整表结构上下文；")
+    lines.append("3. 基线覆盖率受目标字段数量影响，随机猜测也有基础命中；")
+    lines.append("4. 跨语言、跨行业的长尾术语仍可能被低估；")
+    lines.append("5. LLM 通道的稳定性依赖外部服务，重跑结果可能存在波动，报告应记录模型版本与时间。")
+    lines.append("")
+    return "\n".join(lines) + "\n"
+
+
+def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--output", default=str(OUT), help="报告输出路径")
+    parser.add_argument("--mode", choices=["baseline", "llm", "both"], default="both")
+    parser.add_argument("--limit", type=int, default=0)
+    parser.add_argument("--output", default=str(DEFAULT_OUT))
+    parser.add_argument("--json-output", default="")
     args = parser.parse_args(argv)
+
+    dataset = load_dataset(args.limit or None)
+    baseline = run_baseline(dataset)
+    llm = None
+    if args.mode in ("llm", "both"):
+        llm = run_llm(dataset, progress=lambda i, n: print(f"  llm {i}/{n}", file=sys.stderr))
+    if args.mode == "llm" and (not llm or llm["status"] != "COMPLETED"):
+        print("LLM Evaluation: NOT RUN（未配置 Provider）", file=sys.stderr)
+
+    report = build_report(baseline, llm, dataset)
     out = Path(args.output)
     if not out.is_absolute():
         out = ROOT / out
-
-    report = evaluate(limit=500)
-    metrics = report["metrics"]
-    results = report["results"]
-    latencies = sorted(r["latency_ms"] for r in results)
-
-    bad = [r for r in results if not r["correct"]]
-    wrong = [r for r in results if r["predicted"] and r["expected"] and r["predicted"] != r["expected"]]
-
-    with SessionLocal() as db:
-        tenant = db.execute(__import__("sqlalchemy").text("SELECT id FROM tenants LIMIT 1")).scalar()
-        if tenant:
-            db.add(
-                EvalRun(
-                    tenant_id=tenant,
-                    provider=report["provider"],
-                    model="baseline-v1",
-                    prompt_version="heuristic-v1",
-                    dataset_version=report["dataset_version"] or "",
-                    sample_count=report["sample_count"],
-                    metrics=metrics,
-                    duration_ms=metrics["duration_ms"],
-                    notes=report["disclaimer"],
-                )
-            )
-            db.commit()
-
-    lines = [
-        "# AI 评测报告 — 字段映射语义理解",
-        "",
-        f"- 生成时间：{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}",
-        f"- Provider：`{report['provider']}`（模式：`{report['mode']}`）",
-        f"- 模型：`baseline-v1`（确定性基线，非大模型）",
-        f"- Prompt 版本：`heuristic-v1` / LLM 路径为 `mapping-v1.2.0`",
-        f"- 评测集版本：`{report['dataset_version']}`，样本数：**{report['sample_count']}**",
-        f"- 数据集文件：`backend/eval/field_mapping_gold.json`",
-        "",
-        "## 1. 评测设置",
-        "",
-        "评测集为**人工标注**的 Ground Truth：每条样本包含源字段、类型、样例、业务上下文与期望目标字段（无法判断的标注为 `null`）。",
-        "覆盖 8 类难例：同义字段、中英文混合、缩写、模糊命名、类型冲突、一对多、多对一、不可判断。",
-        "指标全部由程序对 Ground Truth 计算；模型返回的 `confidence` 仅作为模型自评，**不参与准确率计算**。",
-        "",
-        "## 2. 核心指标",
-        "",
-        "| 指标 | 值 | 说明 |",
-        "|---|---:|---|",
-        f"| Top-1 Mapping Accuracy | {metrics['top1_accuracy']:.2%} | 首选目标字段与人工标注一致 |",
-        f"| Top-3 Recall | {metrics['top3_recall']:.2%} | 人工标注落在前 3 候选内 |",
-        f"| 人工修改率（代理） | {metrics['human_modification_rate']:.2%} | 1 − Top-1 准确率；真实系统以审批日志统计 |",
-        f"| 错误映射率 | {metrics['wrong_mapping_rate']:.2%} | 给出确定映射但错误 / 全量 |",
-        f"| 不确定字段识别率 | {(metrics['uncertainty_recognition_rate'] or 0):.2%} | 不可判断样本中被标记为需确认/无建议的比例（{metrics['unmappable_sample_count']} 条） |",
-        f"| AI 请求失败率 | {metrics['failure_rate']:.2%} | 网络/超时/非法 JSON 等 |",
-        f"| 平均响应时间 | {metrics['avg_latency_ms']:.2f} ms | 本机基线 |",
-        f"| P95 响应时间 | {latencies[int(len(latencies) * 0.95) - 1] if latencies else 0} ms | 本机基线 |",
-        f"| 平均 Token 消耗 | {metrics['avg_tokens']:.1f} | 基线为 0（无 LLM 调用） |",
-        "",
-        "## 3. 分难度表现",
-        "",
-        "| 难度 | 样本数 | 正确 | 准确率 |",
-        "|---|---:|---:|---:|",
-    ]
-    for name, value in sorted(metrics["by_difficulty"].items()):
-        lines.append(f"| {name} | {value['total']} | {value['correct']} | {value['accuracy']:.2%} |")
-
-    lines += [
-        "",
-        "## 4. Bad Case 分析",
-        "",
-        f"共 {len(bad)} 条未命中，其中确定性错误映射 {len(wrong)} 条。典型类别：",
-        "",
-        "| 样本 | 难度 | 期望 | 预测 | 原因 |",
-        "|---|---|---|---|---|",
-    ]
-    reason_map = {
-        "one_to_many": "多值/复合字段，规则基线不做拆分建议，正确降级为需人工处理",
-        "type_conflict": "字段名未命中同义词，类型冲突仅靠名称无法判定",
-        "fuzzy": "命名过于泛化或为未收录的口语化表达，名称相似度低于阈值 → 主动弃权（符合安全设计）",
-        "unmappable": "模型给出了过度联想映射（应归类为需确认）",
-    }
-    for r in bad[:20]:
-        lines.append(
-            f"| {r['id']} | {r['difficulty']} | {r['expected'] or 'null'} | {r['predicted'] or 'null'} | "
-            f"{reason_map.get(r['difficulty'], '语义歧义')} |"
-        )
-
-    lines += [
-        "",
-        "**结论**：基线在改写类（同义/缩写/中英混合）表现稳定；在泛化命名上倾向弃权而不是猜测，"
-        "这符合“不确定不得强制映射”的产品约束，但会提高人工工作量。这也是引入 LLM 的收益点。",
-        "",
-        "## 5. 重要声明与局限",
-        "",
-        "1. **本次运行使用的是确定性基线**（名称规范化 + 行业同义词 + 类型兼容 + 样例模式），不是大模型。"
-        "`AI_PROVIDER=deepseek|qwen` 的 Provider 已实现（OpenAI 兼容协议、超时、重试、Token 统计、JSON Schema 校验），"
-        "但本次交付环境未提供真实 API Key，因此**没有也无法声称真实模型指标**。",
-        "2. 评测集由本仓库维护，部分同义表达与行业适配器的同义词表存在重叠，分数偏乐观；"
-        "真实项目应使用客户历史项目的人工复核记录作为盲测集。",
-        "3. `confidence` 是模型/规则的估计值，不是准确率；系统强制 `requires_confirmation=true`，映射必须人工审批。",
-        "4. 延迟为本地 CPU 基线，不代表网络 LLM 的 P95；接入真实模型后需重新跑本脚本并更新本报告。",
-        "5. Bad Case 已用于回归：`backend/tests/test_ai_eval.py` 断言核心指标不低于阈值，防止改动导致退化。",
-        "",
-        "## 6. 复现方式",
-        "",
-        "```bash",
-        "python3 scripts/build_eval_dataset.py      # 重建/校验标注集",
-        "python3 scripts/run_ai_eval.py             # 运行评测并生成本报告",
-        "# 配置真实 Key 后：",
-        "AI_PROVIDER=deepseek AI_API_KEY=*** python3 scripts/run_ai_eval.py",
-        "```",
-        "",
-        "## 7. 单条结果（前 10）",
-        "",
-        "| id | 期望 | 预测 | 分数 | 正确 |",
-        "|---|---|---|---:|---|",
-    ]
-    for r in results[:10]:
-        lines.append(
-            f"| {r['id']} | {r['expected'] or 'null'} | {r['predicted'] or 'null'} | {r['score']} | {'✅' if r['correct'] else '❌'} |"
-        )
-
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    (ROOT / "docs" / "artifacts" / "ai_eval_results.json").write_text(
-        json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
+    out.write_text(report, encoding="utf-8")
+
+    if args.json_output:
+        payload = {
+            "generated_at": datetime.now().isoformat(),
+            "dataset_version": dataset.get("version"),
+            "baseline": baseline,
+            "llm": llm,
+        }
+        jout = Path(args.json_output)
+        if not jout.is_absolute():
+            jout = ROOT / jout
+        jout.parent.mkdir(parents=True, exist_ok=True)
+        jout.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    print(f"written {out}")
+    print(
+        f"baseline top1={baseline['metrics']['top1_accuracy']:.4f} "
+        f"coverage={baseline['metrics']['mapping_coverage']:.4f} "
+        f"wrong={baseline['metrics']['wrong_mapping_rate']:.4f}"
     )
-    print(json.dumps(metrics, ensure_ascii=False, indent=2))
-    print("written", out)
+    print("llm:", (llm or {}).get("status", "SKIPPED"))
+    return 0
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    raise SystemExit(main())

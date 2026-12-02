@@ -332,6 +332,9 @@ def run_validation(
                         details = _detail(field, value, ", ".join(sorted(allowed_values)))
                         break
             elif rule.rule_type == "cross_field":
+                # 任一参与字段为空时无法比较：交给 required 规则判定，跨字段规则不误报
+                if any(_is_empty(row.get(f)) for f in fields):
+                    continue
                 try:
                     ok = bool(compiled[str(rule.id)].evaluate({**row}))
                 except Exception as exc:  # noqa: BLE001

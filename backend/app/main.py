@@ -8,7 +8,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from app.api import ai, auth, files, mappings, migrations, projects, rules, validation
+from app.api import ai, auth, files, mappings, migrations, projects, reconciliation, rules, validation
 from app.core.config import settings
 from app.core.errors import ApiError, configure_logging
 from app.core.db import engine
@@ -42,7 +42,32 @@ async def request_id_middleware(request: Request, call_next):
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["X-Frame-Options"] = "DENY"
     response.headers["Referrer-Policy"] = "no-referrer"
+    response.headers["Permissions-Policy"] = "geolocation=(), microphone=(), camera=()"
+    if settings.is_prod:
+        response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
     return response
+
+
+@app.middleware("http")
+async def body_limit_middleware(request: Request, call_next):
+    """请求体上限：先看 Content-Length 直接拒绝，避免把超大 body 读进内存。
+
+    分块上传（无 Content-Length）由上传接口在读取文件后按 MAX_UPLOAD_MB 二次校验。
+    """
+    limit = settings.max_request_mb * 1024 * 1024
+    raw = request.headers.get("content-length")
+    if raw and raw.isdigit() and int(raw) > limit:
+        return JSONResponse(
+            status_code=413,
+            content={
+                "error": {
+                    "code": "PAYLOAD_TOO_LARGE",
+                    "message": f"请求体超过 {settings.max_request_mb} MB 上限",
+                    "details": {"limit_mb": settings.max_request_mb},
+                }
+            },
+        )
+    return await call_next(request)
 
 
 @app.exception_handler(ApiError)
@@ -77,7 +102,7 @@ async def unhandled_handler(request: Request, exc: Exception):
 
 
 for router in (auth.router, projects.router, files.router, mappings.router, rules.router,
-               validation.router, migrations.router, ai.router):
+               validation.router, migrations.router, reconciliation.router, ai.router):
     app.include_router(router, prefix=settings.api_prefix)
 
 

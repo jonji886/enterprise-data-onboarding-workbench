@@ -62,6 +62,9 @@ def _to_decimal(value: Any) -> Decimal | None:
     if negative:
         text = text[1:-1]
     text = text.replace(",", "").replace(" ", "").replace("\u00a0", "")
+    from app.services.parsing import expand_quantity
+
+    text = expand_quantity(text)
     text = re.sub(r"^[¥$€£]|^[A-Z]{3}\s?", "", text, flags=re.IGNORECASE)
     if text.endswith("%"):
         text = text[:-1]
@@ -84,6 +87,15 @@ def _parse_date(value: Any, formats: list[str] | None, as_datetime: bool) -> dat
     if isinstance(value, date):
         return datetime.combine(value, datetime.min.time()) if as_datetime else value
     text = str(value).strip()
+    # 历史系统常用 Unix 时间戳（10 位秒 / 13 位毫秒）。仅在合理年份范围内启用，
+    # 避免把 8 位业务编号（如 20240701）误判为时间戳。
+    if text.isdigit() and len(text) in (10, 13):
+        seconds = int(text) / (1000 if len(text) == 13 else 1)
+        if 946684800 <= seconds <= 4102444800:  # 2000-01-01 ~ 2100-01-01
+            from datetime import timezone
+
+            parsed = datetime.fromtimestamp(seconds, tz=timezone.utc)
+            return parsed if as_datetime else parsed.date()
     fmts = formats or (list(DATETIME_FORMATS) if as_datetime else list(DATE_FORMATS))
     for fmt in fmts:
         try:

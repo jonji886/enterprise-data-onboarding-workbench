@@ -1,7 +1,8 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Alert, Button, Card, Col, Descriptions, Empty, Input, Row, Select, Space, Table, Tag, Typography } from "antd";
 import { SearchOutlined } from "@ant-design/icons";
 import { useQuery } from "@tanstack/react-query";
+import { useSearchParams } from "react-router-dom";
 import { api } from "../api/client";
 import type { Lineage, TargetSchema } from "../api/types";
 import { JsonBlock, NoProject, PageHeader, SectionTitle } from "../components/ui";
@@ -12,6 +13,17 @@ export const LineagePage: React.FC = () => {
   const [recordId, setRecordId] = useState("");
   const [table, setTable] = useState<string | undefined>();
   const [query, setQuery] = useState<{ id: string; table?: string } | null>(null);
+  const [searchParams] = useSearchParams();
+
+  // 从「数据核对」的差异行跳转过来时，URL 会带 record / table，直接发起追溯查询
+  useEffect(() => {
+    const record = searchParams.get("record");
+    if (!record) return;
+    const table = searchParams.get("table") ?? undefined;
+    setRecordId(record);
+    setTable(table);
+    setQuery({ id: record, table });
+  }, [searchParams]);
 
   const targets = useQuery({
     queryKey: ["target-schemas", project?.id],

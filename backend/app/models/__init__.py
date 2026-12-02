@@ -6,6 +6,7 @@ from decimal import Decimal
 from typing import Any
 
 from sqlalchemy import (
+    text,
     BigInteger,
     Boolean,
     CheckConstraint,
@@ -322,10 +323,19 @@ class MigrationBatch(Base, TimestampMixin):
         UniqueConstraint("project_id", "batch_no", name="uq_batch_no"),
         UniqueConstraint("project_id", "idempotency_key", name="uq_batch_idem"),
         CheckConstraint(
-            "status in ('CREATED','VALIDATING','READY','RUNNING','COMPLETED','PARTIAL_SUCCESS','FAILED','ROLLED_BACK')",
+            "status in ('CREATED','VALIDATING','READY','RUNNING','COMPLETED','PARTIAL_SUCCESS','FAILED','ROLLING_BACK','ROLLED_BACK')",
             name="ck_batch_status",
         ),
         Index("ix_batches_project", "project_id", "created_at"),
+        # 同一目标表同一时刻只允许一个「活跃」批次（部分唯一索引）。
+        # VALIDATING 也是活跃态：批次刚插入时就是 VALIDATING，若索引不覆盖它，
+        # 两个并发创建会各自插入 VALIDATING 行，随后一起转 READY 才冲突，窗口内已产生双批次。
+        Index(
+            "uq_batch_active_target",
+            "target_schema_id",
+            unique=True,
+            postgresql_where=text("status IN ('VALIDATING', 'READY', 'RUNNING')"),
+        ),
     )
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=_uuid)
     tenant_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("tenants.id", ondelete="RESTRICT"), nullable=False)
@@ -475,3 +485,58 @@ class EvalRun(Base, TimestampMixin):
     metrics: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
     duration_ms: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     notes: Mapped[str] = mapped_column(Text, default="", nullable=False)
+
+
+class ReconciliationRun(Base, TimestampMixin):
+    """一次核对运行。checks 里存 12 个维度的结构化结果，details 只留样本，全量差异进明细表。"""
+
+    __tablename__ = "reconciliation_runs"
+    __table_args__ = (Index("ix_recon_runs_batch", "batch_id", "created_at"),)
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=_uuid)
+    tenant_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("tenants.id", ondelete="RESTRICT"), nullable=False)
+    project_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("migration_projects.id", ondelete="CASCADE"), nullable=False
+    )
+    batch_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("migration_batches.id", ondelete="CASCADE"), nullable=False
+    )
+    status: Mapped[str] = mapped_column(String(16), default="PASS", nullable=False)
+    check_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    failed_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    difference_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    checks: Mapped[list[dict[str, Any]]] = mapped_column(JSONB, default=list, nullable=False)
+    summary: Mapped[dict[str, Any]] = mapped_column(JSONB, default=dict, nullable=False)
+    duration_ms: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    created_by: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL"), nullable=True
+    )
+
+
+class ReconciliationDifference(Base):
+    """差异明细：每条对应一个可定位的偏差，带源/目标引用，支持从差异跳转到记录。"""
+
+    __tablename__ = "reconciliation_differences"
+    __table_args__ = (
+        Index("ix_recon_diff_run", "run_id", "dimension"),
+        Index("ix_recon_diff_batch", "batch_id", "difference_type"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=_uuid)
+    run_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("reconciliation_runs.id", ondelete="CASCADE"), nullable=False
+    )
+    batch_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("migration_batches.id", ondelete="CASCADE"), nullable=False
+    )
+    project_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), nullable=False)
+    dimension: Mapped[str] = mapped_column(String(40), nullable=False)
+    difference_type: Mapped[str] = mapped_column(String(32), nullable=False)
+    severity: Mapped[str] = mapped_column(String(10), default="ERROR", nullable=False)
+    source_ref: Mapped[dict[str, Any]] = mapped_column(JSONB, default=dict, nullable=False)
+    target_ref: Mapped[dict[str, Any]] = mapped_column(JSONB, default=dict, nullable=False)
+    expected: Mapped[dict[str, Any]] = mapped_column(JSONB, default=dict, nullable=False)
+    actual: Mapped[dict[str, Any]] = mapped_column(JSONB, default=dict, nullable=False)
+    detail: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    status: Mapped[str] = mapped_column(String(16), default="OPEN", nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)

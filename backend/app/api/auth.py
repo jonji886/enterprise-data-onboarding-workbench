@@ -10,6 +10,7 @@ from app.api import serializers
 from app.api.deps import CurrentUser, Ctx, DbContext
 from app.core.config import settings
 from app.core.errors import ApiError
+from app.core.ratelimit import make_throttle
 from app.core.security import create_access_token, verify_password
 from app.models import MigrationBatch, MigrationProject, User
 from app.schemas import LoginRequest
@@ -17,16 +18,39 @@ from app.services import audit
 
 router = APIRouter(tags=["auth"])
 
+# 登录失败限流（进程内，单实例语义；多实例需换共享存储）
+login_throttle = make_throttle(settings.login_max_attempts, settings.login_lockout_seconds)
+
+
+def throttle_key(ip: str | None, email: str) -> str:
+    return f"{(ip or 'unknown').strip()}::{(email or '').strip().lower()}"
+
 
 @router.post("/auth/login")
 def login(payload: LoginRequest, db: DbContext, ctx: Ctx):
+    key = throttle_key(ctx.ip, payload.email)
+    locked = login_throttle.retry_after(key)
+    if locked:
+        raise ApiError(
+            "TOO_MANY_REQUESTS",
+            f"登录失败次数过多，请 {locked} 秒后重试",
+            429,
+            {"retry_after_seconds": locked},
+        )
     user = db.scalar(select(User).where(User.email == payload.email.strip().lower()))
     if not user or not verify_password(payload.password, user.hashed_password):
-        raise ApiError("UNAUTHORIZED", "邮箱或密码错误", 401)
+        remaining = login_throttle.register_failure(key)
+        raise ApiError(
+            "UNAUTHORIZED",
+            "邮箱或密码错误",
+            401,
+            {"remaining_attempts": remaining} if remaining else {"locked": True},
+        )
     if not user.is_active:
         raise ApiError("FORBIDDEN", "用户已停用", 403)
     from datetime import datetime, timezone
 
+    login_throttle.reset(key)
     user.last_login_at = datetime.now(timezone.utc)
     audit.log(
         db,

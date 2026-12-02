@@ -12,6 +12,33 @@ from typing import Any
 from openpyxl import load_workbook
 
 
+_QUANTITY_UNITS = {
+    "万": 10_000,
+    "萬": 10_000,
+    "千": 1_000,
+    "亿": 100_000_000,
+    "k": 1_000,
+    "m": 1_000_000,
+    "b": 1_000_000_000,
+}
+_QUANTITY_RE = re.compile(r"^\s*([+-]?\d+(?:\.\d+)?)\s*(万|萬|千|亿|k|m|b)\s*$", re.IGNORECASE)
+
+
+def expand_quantity(text: str) -> str:
+    """把 "12.5万" / "1.2k" / "3M" 展开成纯数字字符串。
+
+    只在整个字符串完全匹配时生效，避免把 "10米"、"1月" 这类文本误当数量。
+    """
+    match = _QUANTITY_RE.match(text)
+    if not match:
+        return text
+    number, unit = match.groups()
+    from decimal import Decimal
+
+    scaled = Decimal(number) * Decimal(_QUANTITY_UNITS[unit.lower()])
+    return format(scaled.normalize(), "f")
+
+
 def normalize_header(name: Any, index: int) -> str:
     if name is None:
         return f"column_{index + 1}"

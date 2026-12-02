@@ -17,6 +17,7 @@ from app.models import (
     TargetSchema,
     ValidationRule,
 )
+from app.services import reconciliation
 from app.services.pipeline import build_context, load_approved_mappings, load_approved_rules, transform_row
 from app.services.validation import quarantined_row_ids
 
@@ -51,196 +52,127 @@ def _masked(field: str, value: Any) -> Any:
 
 
 def build_report(db: Session, batch: MigrationBatch) -> dict[str, Any]:
+    """核对报告 = reconciliation 模块的兼容视图。
+
+    单一计算出口：12 个维度由 `services/reconciliation.py` 统一算出，
+    这里只做字段重命名，保持历史报告结构（前端与 markdown 不用改口径）。
+    """
+    result = reconciliation.run_reconciliation(db, batch=batch, persist=False)
+    checks = {c["name"]: c for c in result["checks"]}
+    diffs = result["differences"]
     target = db.get(TargetSchema, batch.target_schema_id)
-    source_schema = db.get(SourceSchema, batch.source_schema_id)
-    project = db.get(MigrationProject, batch.project_id)
-    if not target or not source_schema or not project:
-        return {"error": "missing schema"}
+    fields = target.fields if target else []
 
-    quarantined = quarantined_row_ids(db, batch.validation_run_id) if batch.validation_run_id else set()
-    mappings = load_approved_mappings(db, source_schema.id, target.id)
-    rules = load_approved_rules(db, target.id)
-    ctx = build_context(db, rules, source_schema, target, batch.tenant_id)
+    identity = checks["identity_accounting"]
+    row_count = checks["row_count"]
+    field_value = checks["field_value"]
+    amount = checks["amount_reconciliation"]
+    relation = checks["relationship_integrity"]
+    duplicate = checks["duplicate_natural_key"]
 
-    source_rows = db.scalars(
-        select(SourceRow)
-        .where(SourceRow.source_schema_id == source_schema.id, SourceRow.is_empty.is_(False))
-        .order_by(SourceRow.row_number)
-    ).all()
+    missing_samples = [
+        (d["target_ref"] or {}).get("natural_key")
+        for d in diffs
+        if d["dimension"] == "row_count" and d["difference_type"] == "MISSING_IN_TARGET"
+    ][:10]
+    extra_samples = [
+        (d["target_ref"] or {}).get("natural_key")
+        for d in diffs
+        if d["dimension"] == "row_count" and d["difference_type"] == "EXTRA_IN_TARGET"
+    ][:10]
 
-    expected: dict[str, dict[str, Any]] = {}
-    key_counter: dict[str, int] = {}
-    transform_failures = 0
-    for row in source_rows:
-        if row.id in quarantined:
+    per_field: dict[str, dict[str, Any]] = {}
+    for d in diffs:
+        if d["dimension"] != "field_value":
             continue
-        values, _lineage, errors = transform_row(row.data or {}, mappings, rules, ctx, target.fields)
-        if errors:
-            transform_failures += 1
-            continue
-        key = "|".join(_norm(values.get(k)) for k in target.natural_key)
-        expected[key] = {"row_number": row.row_number, "values": values}
-        key_counter[key] = key_counter.get(key, 0) + 1
-
-    table = target.physical_table
-    if not IDENT_RE.match(table):
-        return {"error": "invalid table"}
-    actual: dict[str, dict[str, Any]] = {}
-    keys = list(expected.keys())
-    nk_cols = [q for q in target.natural_key]
-    for start_idx in range(0, len(keys), 500):
-        chunk = keys[start_idx : start_idx + 500]
-        params: dict[str, Any] = {}
-        if len(nk_cols) == 1:
-            placeholders = []
-            for i, key in enumerate(chunk):
-                params[f"k{i}"] = key
-                placeholders.append(f":k{i}")
-            sql = f'SELECT * FROM "{table}" WHERE "{nk_cols[0]}" IN ({", ".join(placeholders)})'
-        else:
-            tuples = []
-            for i, key in enumerate(chunk):
-                parts = key.split("|")
-                names = []
-                for j, col in enumerate(nk_cols):
-                    params[f"k{i}_{j}"] = parts[j] if j < len(parts) else ""
-                    names.append(f":k{i}_{j}")
-                tuples.append(f"({', '.join(names)})")
-            sql = f'SELECT * FROM "{table}" WHERE ({", ".join(chr(34) + c + chr(34) for c in nk_cols)}) IN ({", ".join(tuples)})'
-        rows = db.execute(text(sql).bindparams(**params)).mappings().all()
-        for rec in rows:
-            key = "|".join(_norm(rec.get(k)) for k in target.natural_key)
-            actual[key] = dict(rec)
-
-    missing = [k for k in expected if k not in actual]
-    extra: list[str] = []
-
-    field_diffs: list[dict[str, Any]] = []
-    for field in target.fields:
-        name = field["name"]
-        mismatches = 0
-        samples: list[dict[str, Any]] = []
-        for key, exp in expected.items():
-            if key not in actual:
-                continue
-            exp_val = _norm(exp["values"].get(name))
-            act_val = _norm(actual[key].get(name))
-            if exp_val != act_val:
-                mismatches += 1
-                if len(samples) < 3:
-                    samples.append(
-                        {
-                            "target_record_id": key,
-                            "expected": _masked(name, exp["values"].get(name)),
-                            "actual": _masked(name, actual[key].get(name)),
-                        }
-                    )
-        field_diffs.append({"field": name, "mismatched_rows": mismatches, "samples": samples})
-
-    fk_rules = db.scalars(
-        select(ValidationRule).where(
-            ValidationRule.target_schema_id == target.id,
-            ValidationRule.rule_type == "foreign_key",
-            ValidationRule.status == "ACTIVE",
-        )
-    ).all()
-    fk_checks = []
-    for rule in fk_rules:
-        ref_table = rule.config.get("ref_table", "")
-        ref_column = rule.config.get("ref_column", "")
-        field = rule.target_fields[0]
-        if not (IDENT_RE.match(ref_table) and IDENT_RE.match(ref_column)):
-            continue
-        try:
-            orphans = int(
-                db.scalar(
-                    text(
-                        f'SELECT count(*) FROM "{table}" t WHERE t."_migration_id" = :bid '
-                        f'AND t."{field}" IS NOT NULL AND t."{field}" <> \'\' '
-                        f'AND NOT EXISTS (SELECT 1 FROM "{ref_table}" r WHERE r."{ref_column}"::text = t."{field}"::text)'
-                    ).bindparams(bid=batch.id)
-                )
-                or 0
+        name = (d["target_ref"] or {}).get("field") or ""
+        entry = per_field.setdefault(name, {"mismatched_rows": 0, "samples": []})
+        entry["mismatched_rows"] += 1
+        if len(entry["samples"]) < 3:
+            entry["samples"].append(
+                {
+                    "target_record_id": (d["target_ref"] or {}).get("natural_key"),
+                    "expected": (d["expected"] or {}).get("value"),
+                    "actual": (d["actual"] or {}).get("value"),
+                }
             )
-        except Exception:  # noqa: BLE001
-            db.rollback()
-            orphans = -1
-        fk_checks.append(
-            {
-                "rule": rule.code,
-                "field": field,
-                "reference": f"{ref_table}.{ref_column}",
-                "orphan_rows": orphans,
-            }
-        )
-
-    amount_checks = []
-    for field in target.fields:
-        if field.get("type") != "decimal":
-            continue
-        name = field["name"]
-        source_sum = sum((exp["values"].get(name) or Decimal(0) for exp in expected.values()), Decimal(0))
-        target_sum = sum((Decimal(str(actual[key][name])) for key in expected if key in actual and actual[key].get(name) is not None), Decimal(0))
-        amount_checks.append(
-            {
-                "field": name,
-                "source_total": str(source_sum.quantize(Decimal("0.01"))),
-                "target_total": str(target_sum.quantize(Decimal("0.01"))),
-                "difference": str((target_sum - source_sum).quantize(Decimal("0.01"))),
-            }
-        )
-
-    duplicate_keys = {k: v for k, v in key_counter.items() if v > 1}
-    counts = {
-        "source_total": len(source_rows),
-        "quarantined": len(quarantined),
-        "succeeded": batch.succeeded,
-        "updated": batch.updated,
-        "failed": batch.failed,
-        "skipped_duplicate": batch.skipped,
-        "transform_failures": transform_failures,
-    }
-    accounted = batch.succeeded + batch.updated + batch.failed + batch.skipped + len(quarantined)
-    identity_ok = accounted == len(source_rows)
+    field_details = [
+        {
+            "field": f["name"],
+            "mismatched_rows": per_field.get(f["name"], {}).get("mismatched_rows", 0),
+            "samples": per_field.get(f["name"], {}).get("samples", []),
+        }
+        for f in fields
+    ]
 
     return {
         "batch_id": str(batch.id),
         "batch_no": batch.batch_no,
-        "project": project.name,
-        "industry": target.industry,
-        "entity": target.entity,
-        "target_table": table,
+        "project": result["project"],
+        "industry": target.industry if target else "",
+        "entity": target.entity if target else "",
+        "target_table": result["target_table"],
         "status": batch.status,
-        "generated_at": datetime.now(timezone.utc).isoformat(),
-        "counts": counts,
+        "generated_at": result["summary"]["generated_at"],
+        "counts": {
+            "source_total": identity["details"]["source_total"],
+            "quarantined": identity["details"]["quarantined"],
+            "succeeded": identity["details"]["succeeded"],
+            "updated": identity["details"]["updated"],
+            "failed": identity["details"]["failed"],
+            "skipped_duplicate": identity["details"]["skipped_duplicate"],
+            "transform_failures": identity["details"]["transform_failures"],
+        },
         "identity": {
-            "formula": "source_total = succeeded + updated + failed + skipped_duplicate + quarantined",
-            "accounted": accounted,
-            "difference": len(source_rows) - accounted,
-            "ok": identity_ok,
+            "formula": identity["details"]["formula"],
+            "accounted": identity["actual"],
+            "difference": identity["difference"],
+            "ok": identity["status"] == "PASS",
         },
         "primary_key_check": {
-            "expected": len(expected),
-            "actual": len(actual),
-            "missing_count": len(missing),
-            "extra_count": len(extra),
-            "missing_samples": missing[:10],
-            "extra_samples": extra[:10],
-            "ok": not missing and not extra,
+            "expected": row_count["expected"],
+            "actual": row_count["actual"],
+            "missing_count": row_count["details"]["missing"],
+            "extra_count": row_count["details"]["extra"],
+            "missing_samples": missing_samples,
+            "extra_samples": extra_samples,
+            "ok": row_count["status"] == "PASS",
         },
         "field_level_diff": {
-            "fields_checked": len(target.fields),
-            "fields_with_mismatch": [f["field"] for f in field_diffs if f["mismatched_rows"] > 0],
-            "details": field_diffs,
-            "ok": all(f["mismatched_rows"] == 0 for f in field_diffs),
+            "fields_checked": len(fields),
+            "fields_with_mismatch": sorted(per_field.keys()),
+            "details": field_details,
+            "ok": field_value["status"] == "PASS",
         },
-        "relationship_check": fk_checks,
-        "amount_check": amount_checks,
+        "relationship_check": relation["details"].get("rules", []),
+        "amount_check": [
+            {
+                "field": item["field"],
+                "source_total": item["expected_total"],
+                "target_total": item["actual_total"],
+                "difference": item["difference"],
+            }
+            for item in amount["details"].get("fields", [])
+        ],
         "duplicate_check": {
-            "duplicate_natural_keys": len(duplicate_keys),
-            "samples": list(duplicate_keys.items())[:5],
+            "duplicate_natural_keys": len(duplicate["details"].get("source_duplicate_keys", [])),
+            "samples": duplicate["details"].get("source_duplicate_keys", []),
         },
         "error_summary": batch.error_summary,
+        "reconciliation": {
+            "status": result["status"],
+            "summary": result["summary"],
+            "checks": [
+                {
+                    "name": c["name"],
+                    "label": c["label"],
+                    "status": c["status"],
+                    "difference": c["difference"],
+                    "error_count": c["error_count"],
+                }
+                for c in result["checks"]
+            ],
+        },
     }
 
 

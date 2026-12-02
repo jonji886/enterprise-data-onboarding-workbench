@@ -1,0 +1,238 @@
+{
+  "started_at": "2026-12-02T10:20:43",
+  "project_id": "50502904-d49e-4d77-ac3b-5d3a5a941b43",
+  "profile_influencer": {
+    "columns": 10,
+    "rows": 31
+  },
+  "profile_account": {
+    "columns": 10,
+    "influencer_unique": 31
+  },
+  "mapping": {
+    "influencer": {
+      "mapping_suggested": 9,
+      "mapping_approved": 9,
+      "mapping_rejected": 0,
+      "rules_approved": 11,
+      "preview_rows": 5,
+      "coverage": null
+    },
+    "campaign": {
+      "mapping_suggested": 9,
+      "mapping_approved": 9,
+      "mapping_rejected": 0,
+      "rules_approved": 11,
+      "preview_rows": 5,
+      "coverage": null
+    }
+  },
+  "validation_influencer": {
+    "total": 31,
+    "failed": 4,
+    "quarantined": 2,
+    "by_rule": {
+      "INF-FMT-EMAIL": 2,
+      "INF-UNQ-ID": 2
+    }
+  },
+  "quarantine_sample": [
+    {
+      "id": "b9508a3b-f5b7-461f-be44-fc3f7982329a",
+      "run_id": "a0725b14-6cc6-4dc1-9b43-c8a5020f5ca6",
+      "rule_id": "c5ace0b9-d3b9-4e97-8f92-ec457a886920",
+      "rule_version": 1,
+      "source_row_id": "6d8b7079-5abe-414e-ab64-00914e19154d",
+      "severity": "ERROR",
+      "status": "FAIL",
+      "is_quarantined": true,
+      "message": "influencer_id 重复: KOL009",
+      "details": {
+        "field": "influencer_id",
+        "value": "KOL009",
+        "expected": "唯一值"
+      },
+      "executed_at": "2026-12-02T10:20:45.162979+08:00",
+      "waived_reason": "",
+      "rule_code": "INF-UNQ-ID",
+      "row_number": 10,
+      "row_data": {
+        "国家": "DE",
+        "层级": "NANO",
+        "手机": "+86 13800090009",
+        "语言": "zh",
+        "邮箱": "kol009@example.com",
+        "领域": "母婴",
+        "达人ID": "KOL009",
+        "粉丝数": "6735",
+        "入库日期": "2024/06/01",
+        "达人昵称": "Nina09"
+      }
+    },
+    {
+      "id": "fdf6507d-40ea-43b8-9efe-cd74e6d405b2",
+      "run_id": "a0725b14-6cc6-4dc1-9b43-c8a5020f5ca6",
+      "rule_id": "c5ace0b9-d3b9-4e97-8f92-ec457a886920",
+      "rule_version": 1,
+      "source_row_id": "2481958a-6673-48e9-8cf1-37bf9ab6f9a6",
+      "severity": "ERROR",
+      "status": "FAIL",
+      "is_quarantined": true,
+      "message": "influencer_id 重复: KOL009",
+      "details": {
+        "field": "influencer_id",
+        "value": "KOL009",
+        "expected": "唯一值"
+      },
+      "executed_at": "2026-12-02T10:20:45.162979+08:00",
+      "waived_reason": "",
+      "rule_code": "INF-UNQ-ID",
+      "row_number": 32,
+      "row_data": {
+        "国家": "DE",
+        "层级": "NANO",
+        "手机": "+86 13800090009",
+        "语言": "zh",
+        "邮箱": "kol009@example.com",
+        "领域": "母婴",
+        "达人ID": "KOL009",
+        "粉丝数": "6735",
+        "入库日期": "2024/06/01",
+        "达人昵称": "Nina09_重复导入"
+      }
+    }
+  ],
+  "batch_influencer": {
+    "status": "COMPLETED",
+    "succeeded": 0,
+    "updated": 29,
+    "failed": 0,
+    "skipped": 0,
+    "quarantined": 2
+  },
+  "campaign": {
+    "quarantined": 1,
+    "succeeded": 0
+  },
+  "account": {
+    "mapping_suggested": 10,
+    "mapping_approved": 10,
+    "mapping_rejected": 0,
+    "rules_approved": 11,
+    "preview_rows": 5,
+    "coverage": null,
+    "validation": {
+      "quarantined": 4
+    },
+    "batch": 0
+  },
+  "fk_account": [
+    {
+      "rule": "SOC-FK-INF",
+      "field": "influencer_id",
+      "reference": "tgt_marketing_influencer.influencer_id",
+      "orphan_rows": 0
+    }
+  ],
+  "collaboration": {
+    "mapping_suggested": 8,
+    "mapping_approved": 8,
+    "mapping_rejected": 0,
+    "rules_approved": 10,
+    "preview_rows": 5,
+    "coverage": null,
+    "validation": {
+      "quarantined": 9
+    },
+    "batch": 0
+  },
+  "performance": {
+    "mapping_suggested": 11,
+    "mapping_approved": 11,
+    "mapping_rejected": 0,
+    "rules_approved": 9,
+    "preview_rows": 5,
+    "coverage": null,
+    "validation": {
+      "quarantined": 23
+    },
+    "batch": 0
+  },
+  "report_influencer": {
+    "counts": {
+      "source_total": 31,
+      "quarantined": 2,
+      "succeeded": 0,
+      "updated": 29,
+      "failed": 0,
+      "skipped_duplicate": 0,
+      "transform_failures": 0
+    },
+    "identity": {
+      "formula": "source_total = succeeded + updated + failed + skipped_duplicate + quarantined",
+      "accounted": 31,
+      "difference": 0,
+      "ok": true
+    },
+    "primary_key_check": {
+      "expected": 29,
+      "actual": 29,
+      "missing_count": 0,
+      "extra_count": 0,
+      "missing_samples": [],
+      "extra_samples": [],
+      "ok": true
+    },
+    "amount_check": [],
+    "field_diff_fields": []
+  },
+  "lineage": {
+    "file": "influencers_legacy.csv",
+    "sheet": "",
+    "row_number": 2,
+    "mappings": 9,
+    "rules_applied": 11,
+    "validation": 0
+  },
+  "fault_recovery": {
+    "first": "PARTIAL_SUCCESS",
+    "first_counts": {
+      "succeeded": 0,
+      "updated": 6,
+      "failed": 1,
+      "skipped": 0
+    },
+    "after_retry": "COMPLETED",
+    "retry_count": 1,
+    "final_counts": {
+      "succeeded": 0,
+      "updated": 7,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "rollback": {
+    "deleted": 0,
+    "restored": 29,
+    "before": 29,
+    "after": 29
+  },
+  "rollback_counts": {
+    "before": 29,
+    "after": 29,
+    "deleted": 0,
+    "restored": 29
+  },
+  "idempotent": {
+    "first": {
+      "succeeded": 0,
+      "skipped": 0
+    },
+    "second_same_key": {
+      "id": "f965ea1b-27d3-4aaf-acc9-a302b2dbe591",
+      "same_batch": true
+    }
+  },
+  "finished_at": "2026-12-02T10:20:47",
+  "steps": 19
+}

@@ -1,10 +1,10 @@
 {
-  "started_at": "2026-12-02T03:47:51",
+  "started_at": "2026-12-02T10:31:23",
   "steps": [],
   "profile_customer_old": {
-    "source_schema_id": "ef23827e-b8ca-418d-84ab-94c0d64f74e0",
+    "source_schema_id": "de4e6e56-6333-4032-afb2-d3ab72b3e910",
     "sheet_name": "客户主表",
-    "source_file_id": "7ad9a08f-d832-4bb4-86b4-3dad5502be2d",
+    "source_file_id": "38bc59b0-2d86-4fee-9fe7-4b6e13149892",
     "total_rows": 61,
     "column_count": 9,
     "columns": [
@@ -496,10 +496,10 @@
     "ai_fields": 0,
     "mappings": [
       {
-        "id": "ede83fec-fd64-42b3-9e4c-d19c85dc4894",
-        "project_id": "c6016899-5c69-4b05-a9f2-9a8acddab082",
-        "source_schema_id": "ef23827e-b8ca-418d-84ab-94c0d64f74e0",
-        "target_schema_id": "e4299161-137a-4371-9fed-a6df57f3f261",
+        "id": "ae90a3a5-77f2-45ee-b704-9bb4851b52f5",
+        "project_id": "ff0f22f2-9ff3-4cdf-bec8-3da673b54319",
+        "source_schema_id": "de4e6e56-6333-4032-afb2-d3ab72b3e910",
+        "target_schema_id": "3982a9da-2df0-4627-8429-26627913a608",
         "source_field": "客户编号",
         "target_field": "customer_code",
         "status": "SUGGESTED",
@@ -513,13 +513,13 @@
         "reviewed_by": null,
         "reviewed_at": null,
         "review_note": "",
-        "updated_at": "2026-12-02T03:47:51.736727+08:00"
+        "updated_at": "2026-12-02T10:31:23.895260+08:00"
       },
       {
-        "id": "ea4be946-b287-4173-950a-ffc685178817",
-        "project_id": "c6016899-5c69-4b05-a9f2-9a8acddab082",
-        "source_schema_id": "ef23827e-b8ca-418d-84ab-94c0d64f74e0",
-        "target_schema_id": "e4299161-137a-4371-9fed-a6df57f3f261",
+        "id": "03e041fe-07cc-4037-b3fc-b51193a1c297",
+        "project_id": "ff0f22f2-9ff3-4cdf-bec8-3da673b54319",
+        "source_schema_id": "de4e6e56-6333-4032-afb2-d3ab72b3e910",
+        "target_schema_id": "3982a9da-2df0-4627-8429-26627913a608",
         "source_field": "客户名称",
         "target_field": "customer_name",
         "status": "SUGGESTED",
@@ -533,13 +533,13 @@
         "reviewed_by": null,
         "reviewed_at": null,
         "review_note": "",
-        "updated_at": "2026-12-02T03:47:51.736727+08:00"
+        "updated_at": "2026-12-02T10:31:23.895260+08:00"
       },
       {
-        "id": "b72beaa5-c129-4241-b7f8-9af8a3777df0",
-        "project_id": "c6016899-5c69-4b05-a9f2-9a8acddab082",
-        "source_schema_id": "ef23827e-b8ca-418d-84ab-94c0d64f74e0",
-        "target_schema_id": "e4299161-137a-4371-9fed-a6df57f3f261",
+        "id": "cd36a5dd-199d-47f0-b4d4-bba82eac6b1b",
+        "project_id": "ff0f22f2-9ff3-4cdf-bec8-3da673b54319",
+        "source_schema_id": "de4e6e56-6333-4032-afb2-d3ab72b3e910",
+        "target_schema_id": "3982a9da-2df0-4627-8429-26627913a608",
         "source_field": "客户等级",
         "target_field": "customer_tier",
         "status": "SUGGESTED",
@@ -553,13 +553,13 @@
         "reviewed_by": null,
         "reviewed_at": null,
         "review_note": "",
-        "updated_at": "2026-12-02T03:47:51.736727+08:00"
+        "updated_at": "2026-12-02T10:31:23.895260+08:00"
       },
       {
-        "id": "3f597c6d-9a20-4dfc-bc37-cb5ff1243534",
-        "project_id": "c6016899-5c69-4b05-a9f2-9a8acddab082",
-        "source_schema_id": "ef23827e-b8ca-418d-84ab-94c0d64f74e0",
-        "target_schema_id": "e4299161-137a-4371-9fed-a6df57f3f261",
+        "id": "991403fd-a21a-48a4-8b88-9d7df4e59f7e",
+        "project_id": "ff0f22f2-9ff3-4cdf-bec8-3da673b54319",
+        "source_schema_id": "de4e6e56-6333-4032-afb2-d3ab72b3e910",
+        "target_schema_id": "3982a9da-2df0-4627-8429-26627913a608",
         "source_field": "联系电话",
         "target_field": "phone",
         "status": "SUGGESTED",
@@ -573,13 +573,13 @@
         "reviewed_by": null,
         "reviewed_at": null,
         "review_note": "",
-        "updated_at": "2026-12-02T03:47:51.736727+08:00"
+        "updated_at": "2026-12-02T10:31:23.895260+08:00"
       },
       {
-        "id": "3b3ea9a8-fc89-4057-a8c6-bd515e909579",
-        "project_id": "c6016899-5c69-4b05-a9f2-9a8acddab082",
-        "source_schema_id": "ef23827e-b8ca-418d-84ab-94c0d64f74e0",
-        "target_schema_id": "e4299161-137a-4371-9fed-a6df57f3f261",
+        "id": "d09d6963-454d-418c-a1dc-d634e8e5c63f",
+        "project_id": "ff0f22f2-9ff3-4cdf-bec8-3da673b54319",
+        "source_schema_id": "de4e6e56-6333-4032-afb2-d3ab72b3e910",
+        "target_schema_id": "3982a9da-2df0-4627-8429-26627913a608",
         "source_field": "电子邮箱",
         "target_field": "email",
         "status": "SUGGESTED",
@@ -593,13 +593,13 @@
         "reviewed_by": null,
         "reviewed_at": null,
         "review_note": "",
-        "updated_at": "2026-12-02T03:47:51.736727+08:00"
+        "updated_at": "2026-12-02T10:31:23.895260+08:00"
       },
       {
-        "id": "fd3d607c-9315-450a-99f5-8eda0fa7ae4e",
-        "project_id": "c6016899-5c69-4b05-a9f2-9a8acddab082",
-        "source_schema_id": "ef23827e-b8ca-418d-84ab-94c0d64f74e0",
-        "target_schema_id": "e4299161-137a-4371-9fed-a6df57f3f261",
+        "id": "9857a6be-5996-4fbc-a6bd-886833868ba5",
+        "project_id": "ff0f22f2-9ff3-4cdf-bec8-3da673b54319",
+        "source_schema_id": "de4e6e56-6333-4032-afb2-d3ab72b3e910",
+        "target_schema_id": "3982a9da-2df0-4627-8429-26627913a608",
         "source_field": "信用额度",
         "target_field": "credit_limit",
         "status": "SUGGESTED",
@@ -613,13 +613,13 @@
         "reviewed_by": null,
         "reviewed_at": null,
         "review_note": "",
-        "updated_at": "2026-12-02T03:47:51.736727+08:00"
+        "updated_at": "2026-12-02T10:31:23.895260+08:00"
       },
       {
-        "id": "c8426a1f-0fe5-41ad-9f5d-c183a0762439",
-        "project_id": "c6016899-5c69-4b05-a9f2-9a8acddab082",
-        "source_schema_id": "ef23827e-b8ca-418d-84ab-94c0d64f74e0",
-        "target_schema_id": "e4299161-137a-4371-9fed-a6df57f3f261",
+        "id": "1c73c27f-8b21-43b6-a2c3-dcf4d2c4ea49",
+        "project_id": "ff0f22f2-9ff3-4cdf-bec8-3da673b54319",
+        "source_schema_id": "de4e6e56-6333-4032-afb2-d3ab72b3e910",
+        "target_schema_id": "3982a9da-2df0-4627-8429-26627913a608",
         "source_field": "状态",
         "target_field": "status",
         "status": "SUGGESTED",
@@ -633,13 +633,13 @@
         "reviewed_by": null,
         "reviewed_at": null,
         "review_note": "",
-        "updated_at": "2026-12-02T03:47:51.736727+08:00"
+        "updated_at": "2026-12-02T10:31:23.895260+08:00"
       },
       {
-        "id": "deb54226-915d-4b56-bc62-3b76a46d5d68",
-        "project_id": "c6016899-5c69-4b05-a9f2-9a8acddab082",
-        "source_schema_id": "ef23827e-b8ca-418d-84ab-94c0d64f74e0",
-        "target_schema_id": "e4299161-137a-4371-9fed-a6df57f3f261",
+        "id": "b411a401-b24b-48c3-9916-6459d3d014cd",
+        "project_id": "ff0f22f2-9ff3-4cdf-bec8-3da673b54319",
+        "source_schema_id": "de4e6e56-6333-4032-afb2-d3ab72b3e910",
+        "target_schema_id": "3982a9da-2df0-4627-8429-26627913a608",
         "source_field": "地区",
         "target_field": "region",
         "status": "SUGGESTED",
@@ -653,13 +653,13 @@
         "reviewed_by": null,
         "reviewed_at": null,
         "review_note": "",
-        "updated_at": "2026-12-02T03:47:51.736727+08:00"
+        "updated_at": "2026-12-02T10:31:23.895260+08:00"
       },
       {
-        "id": "73947aa5-91a9-4bad-bcdf-036300e8f14c",
-        "project_id": "c6016899-5c69-4b05-a9f2-9a8acddab082",
-        "source_schema_id": "ef23827e-b8ca-418d-84ab-94c0d64f74e0",
-        "target_schema_id": "e4299161-137a-4371-9fed-a6df57f3f261",
+        "id": "103884c9-81a5-40af-8ae3-b528c613bc3f",
+        "project_id": "ff0f22f2-9ff3-4cdf-bec8-3da673b54319",
+        "source_schema_id": "de4e6e56-6333-4032-afb2-d3ab72b3e910",
+        "target_schema_id": "3982a9da-2df0-4627-8429-26627913a608",
         "source_field": "创建日期",
         "target_field": "created_date",
         "status": "SUGGESTED",
@@ -673,12 +673,12 @@
         "reviewed_by": null,
         "reviewed_at": null,
         "review_note": "",
-        "updated_at": "2026-12-02T03:47:51.736727+08:00"
+        "updated_at": "2026-12-02T10:31:23.895260+08:00"
       }
     ]
   },
   "rule_test_amount": {
-    "rule_id": "fd1a3ac9-3095-4942-bfdb-80104e46b8fb",
+    "rule_id": "437c3851-4eb6-4f91-bf47-6da48a13570f",
     "results": [
       {
         "input": "USD 1,000.00",
@@ -735,7 +735,7 @@
         "rules_applied": [
           {
             "target_field": "customer_code",
-            "rule_id": "3663dd1a-dfc8-4a0c-b74d-cb466d1fbdde",
+            "rule_id": "602c5b07-6099-40eb-b796-1eb92330e5ce",
             "rule_type": "trim",
             "version": 2,
             "before": "c-1",
@@ -743,7 +743,7 @@
           },
           {
             "target_field": "customer_code",
-            "rule_id": "d81ce18d-1105-40fc-9973-b41382998ef5",
+            "rule_id": "c2b19c96-83e9-4f8d-9223-a11bc608a2c2",
             "rule_type": "normalize_code",
             "version": 2,
             "before": "c-1",
@@ -751,7 +751,7 @@
           },
           {
             "target_field": "customer_name",
-            "rule_id": "a9e4683e-dfa0-47de-ba97-b949d30f9982",
+            "rule_id": "eb3993da-671d-43de-a73e-524b980f4061",
             "rule_type": "trim",
             "version": 2,
             "before": "北京恒信实业集团",
@@ -759,7 +759,7 @@
           },
           {
             "target_field": "customer_tier",
-            "rule_id": "f9896583-aa1c-49ed-b9d9-c61ea8fe3205",
+            "rule_id": "4392b54d-9d48-45c9-a4ca-6790f9be4255",
             "rule_type": "trim",
             "version": 2,
             "before": "VIP",
@@ -767,7 +767,7 @@
           },
           {
             "target_field": "customer_tier",
-            "rule_id": "8b1991eb-c999-4ada-962a-585467dba54d",
+            "rule_id": "52fb039f-d63a-4ace-83a5-a13ea60624aa",
             "rule_type": "lookup",
             "version": 2,
             "before": "VIP",
@@ -775,7 +775,7 @@
           },
           {
             "target_field": "customer_tier",
-            "rule_id": "e5692c0b-1f23-4571-93e3-51aa48fc0322",
+            "rule_id": "63b706a7-9f8b-4cc2-824f-27c5dfe0ccc8",
             "rule_type": "default",
             "version": 2,
             "before": "VIP",
@@ -783,7 +783,7 @@
           },
           {
             "target_field": "customer_tier",
-            "rule_id": "527394d3-6a0f-4afb-84d6-8654fd70cc3d",
+            "rule_id": "9810e9c0-1dfe-4416-84da-7f1068594436",
             "rule_type": "enum_map",
             "version": 2,
             "before": "VIP",
@@ -791,7 +791,7 @@
           },
           {
             "target_field": "phone",
-            "rule_id": "dd05a5dc-8ad5-432a-ae7b-9a5206fcb3f6",
+            "rule_id": "91ab3b92-4978-4e28-bfe6-6e25714777ce",
             "rule_type": "phone_normalize",
             "version": 2,
             "before": "138 0001 0001",
@@ -799,7 +799,7 @@
           },
           {
             "target_field": "email",
-            "rule_id": "0253cc27-642b-422b-8dad-aa359b093080",
+            "rule_id": "d68d7f3a-a632-4c02-8cd2-11e6ad3b7691",
             "rule_type": "lower",
             "version": 2,
             "before": "contact1@example.com",
@@ -807,7 +807,7 @@
           },
           {
             "target_field": "email",
-            "rule_id": "5506d61b-349d-4575-971e-8466cb0c3dbc",
+            "rule_id": "2043b1f9-e9eb-47a8-855a-18131e06721d",
             "rule_type": "trim",
             "version": 2,
             "before": "contact1@example.com",
@@ -815,7 +815,7 @@
           },
           {
             "target_field": "credit_limit",
-            "rule_id": "fd1a3ac9-3095-4942-bfdb-80104e46b8fb",
+            "rule_id": "437c3851-4eb6-4f91-bf47-6da48a13570f",
             "rule_type": "currency_parse",
             "version": 2,
             "before": "USD 3,000.00",
@@ -823,7 +823,7 @@
           },
           {
             "target_field": "created_date",
-            "rule_id": "809299be-ede1-4737-ba47-877bfe6ef2fa",
+            "rule_id": "3fcf4038-7537-4a40-a478-8dcbe355fc43",
             "rule_type": "date_parse",
             "version": 2,
             "before": "2022/01/04",
@@ -859,7 +859,7 @@
         "rules_applied": [
           {
             "target_field": "customer_code",
-            "rule_id": "3663dd1a-dfc8-4a0c-b74d-cb466d1fbdde",
+            "rule_id": "602c5b07-6099-40eb-b796-1eb92330e5ce",
             "rule_type": "trim",
             "version": 2,
             "before": "2",
@@ -867,7 +867,7 @@
           },
           {
             "target_field": "customer_code",
-            "rule_id": "d81ce18d-1105-40fc-9973-b41382998ef5",
+            "rule_id": "c2b19c96-83e9-4f8d-9223-a11bc608a2c2",
             "rule_type": "normalize_code",
             "version": 2,
             "before": "2",
@@ -875,7 +875,7 @@
           },
           {
             "target_field": "customer_name",
-            "rule_id": "a9e4683e-dfa0-47de-ba97-b949d30f9982",
+            "rule_id": "eb3993da-671d-43de-a73e-524b980f4061",
             "rule_type": "trim",
             "version": 2,
             "before": "广州中科科技有限公司",
@@ -883,7 +883,7 @@
           },
           {
             "target_field": "customer_tier",
-            "rule_id": "f9896583-aa1c-49ed-b9d9-c61ea8fe3205",
+            "rule_id": "4392b54d-9d48-45c9-a4ca-6790f9be4255",
             "rule_type": "trim",
             "version": 2,
             "before": "NORMAL",
@@ -891,7 +891,7 @@
           },
           {
             "target_field": "customer_tier",
-            "rule_id": "8b1991eb-c999-4ada-962a-585467dba54d",
+            "rule_id": "52fb039f-d63a-4ace-83a5-a13ea60624aa",
             "rule_type": "lookup",
             "version": 2,
             "before": "NORMAL",
@@ -899,7 +899,7 @@
           },
           {
             "target_field": "customer_tier",
-            "rule_id": "e5692c0b-1f23-4571-93e3-51aa48fc0322",
+            "rule_id": "63b706a7-9f8b-4cc2-824f-27c5dfe0ccc8",
             "rule_type": "default",
             "version": 2,
             "before": "NORMAL",
@@ -907,7 +907,7 @@
           },
           {
             "target_field": "customer_tier",
-            "rule_id": "527394d3-6a0f-4afb-84d6-8654fd70cc3d",
+            "rule_id": "9810e9c0-1dfe-4416-84da-7f1068594436",
             "rule_type": "enum_map",
             "version": 2,
             "before": "NORMAL",
@@ -915,7 +915,7 @@
           },
           {
             "target_field": "phone",
-            "rule_id": "dd05a5dc-8ad5-432a-ae7b-9a5206fcb3f6",
+            "rule_id": "91ab3b92-4978-4e28-bfe6-6e25714777ce",
             "rule_type": "phone_normalize",
             "version": 2,
             "before": "8613800020002",
@@ -923,7 +923,7 @@
           },
           {
             "target_field": "email",
-            "rule_id": "0253cc27-642b-422b-8dad-aa359b093080",
+            "rule_id": "d68d7f3a-a632-4c02-8cd2-11e6ad3b7691",
             "rule_type": "lower",
             "version": 2,
             "before": "contact2@example.com",
@@ -931,7 +931,7 @@
           },
           {
             "target_field": "email",
-            "rule_id": "5506d61b-349d-4575-971e-8466cb0c3dbc",
+            "rule_id": "2043b1f9-e9eb-47a8-855a-18131e06721d",
             "rule_type": "trim",
             "version": 2,
             "before": "contact2@example.com",
@@ -939,7 +939,7 @@
           },
           {
             "target_field": "credit_limit",
-            "rule_id": "fd1a3ac9-3095-4942-bfdb-80104e46b8fb",
+            "rule_id": "437c3851-4eb6-4f91-bf47-6da48a13570f",
             "rule_type": "currency_parse",
             "version": 2,
             "before": "4500",
@@ -947,7 +947,7 @@
           },
           {
             "target_field": "created_date",
-            "rule_id": "809299be-ede1-4737-ba47-877bfe6ef2fa",
+            "rule_id": "3fcf4038-7537-4a40-a478-8dcbe355fc43",
             "rule_type": "date_parse",
             "version": 2,
             "before": "20220107",
@@ -983,7 +983,7 @@
         "rules_applied": [
           {
             "target_field": "customer_code",
-            "rule_id": "3663dd1a-dfc8-4a0c-b74d-cb466d1fbdde",
+            "rule_id": "602c5b07-6099-40eb-b796-1eb92330e5ce",
             "rule_type": "trim",
             "version": 2,
             "before": "CUST000003",
@@ -991,7 +991,7 @@
           },
           {
             "target_field": "customer_code",
-            "rule_id": "d81ce18d-1105-40fc-9973-b41382998ef5",
+            "rule_id": "c2b19c96-83e9-4f8d-9223-a11bc608a2c2",
             "rule_type": "normalize_code",
             "version": 2,
             "before": "CUST000003",
@@ -999,7 +999,7 @@
           },
           {
             "target_field": "customer_name",
-            "rule_id": "a9e4683e-dfa0-47de-ba97-b949d30f9982",
+            "rule_id": "eb3993da-671d-43de-a73e-524b980f4061",
             "rule_type": "trim",
             "version": 2,
             "before": "北京嘉禾供应链管理有限公司",
@@ -1007,7 +1007,7 @@
           },
           {
             "target_field": "customer_tier",
-            "rule_id": "f9896583-aa1c-49ed-b9d9-c61ea8fe3205",
+            "rule_id": "4392b54d-9d48-45c9-a4ca-6790f9be4255",
             "rule_type": "trim",
             "version": 2,
             "before": "普通客户",
@@ -1015,7 +1015,7 @@
           },
           {
             "target_field": "customer_tier",
-            "rule_id": "8b1991eb-c999-4ada-962a-585467dba54d",
+            "rule_id": "52fb039f-d63a-4ace-83a5-a13ea60624aa",
             "rule_type": "lookup",
             "version": 2,
             "before": "普通客户",
@@ -1023,7 +1023,7 @@
           },
           {
             "target_field": "customer_tier",
-            "rule_id": "e5692c0b-1f23-4571-93e3-51aa48fc0322",
+            "rule_id": "63b706a7-9f8b-4cc2-824f-27c5dfe0ccc8",
             "rule_type": "default",
             "version": 2,
             "before": "普通客户",
@@ -1031,7 +1031,7 @@
           },
           {
             "target_field": "customer_tier",
-            "rule_id": "527394d3-6a0f-4afb-84d6-8654fd70cc3d",
+            "rule_id": "9810e9c0-1dfe-4416-84da-7f1068594436",
             "rule_type": "enum_map",
             "version": 2,
             "before": "普通客户",
@@ -1039,7 +1039,7 @@
           },
           {
             "target_field": "phone",
-            "rule_id": "dd05a5dc-8ad5-432a-ae7b-9a5206fcb3f6",
+            "rule_id": "91ab3b92-4978-4e28-bfe6-6e25714777ce",
             "rule_type": "phone_normalize",
             "version": 2,
             "before": "1380003",
@@ -1047,7 +1047,7 @@
           },
           {
             "target_field": "email",
-            "rule_id": "0253cc27-642b-422b-8dad-aa359b093080",
+            "rule_id": "d68d7f3a-a632-4c02-8cd2-11e6ad3b7691",
             "rule_type": "lower",
             "version": 2,
             "before": "contact3@example.com",
@@ -1055,7 +1055,7 @@
           },
           {
             "target_field": "email",
-            "rule_id": "5506d61b-349d-4575-971e-8466cb0c3dbc",
+            "rule_id": "2043b1f9-e9eb-47a8-855a-18131e06721d",
             "rule_type": "trim",
             "version": 2,
             "before": "contact3@example.com",
@@ -1063,7 +1063,7 @@
           },
           {
             "target_field": "credit_limit",
-            "rule_id": "fd1a3ac9-3095-4942-bfdb-80104e46b8fb",
+            "rule_id": "437c3851-4eb6-4f91-bf47-6da48a13570f",
             "rule_type": "currency_parse",
             "version": 2,
             "before": "6000.5",
@@ -1101,7 +1101,7 @@
         "rules_applied": [
           {
             "target_field": "customer_code",
-            "rule_id": "3663dd1a-dfc8-4a0c-b74d-cb466d1fbdde",
+            "rule_id": "602c5b07-6099-40eb-b796-1eb92330e5ce",
             "rule_type": "trim",
             "version": 2,
             "before": "C_000004",
@@ -1109,7 +1109,7 @@
           },
           {
             "target_field": "customer_code",
-            "rule_id": "d81ce18d-1105-40fc-9973-b41382998ef5",
+            "rule_id": "c2b19c96-83e9-4f8d-9223-a11bc608a2c2",
             "rule_type": "normalize_code",
             "version": 2,
             "before": "C_000004",
@@ -1117,7 +1117,7 @@
           },
           {
             "target_field": "customer_name",
-            "rule_id": "a9e4683e-dfa0-47de-ba97-b949d30f9982",
+            "rule_id": "eb3993da-671d-43de-a73e-524b980f4061",
             "rule_type": "trim",
             "version": 2,
             "before": "上海博远贸易有限公司",
@@ -1125,7 +1125,7 @@
           },
           {
             "target_field": "customer_tier",
-            "rule_id": "f9896583-aa1c-49ed-b9d9-c61ea8fe3205",
+            "rule_id": "4392b54d-9d48-45c9-a4ca-6790f9be4255",
             "rule_type": "trim",
             "version": 2,
             "before": "",
@@ -1133,7 +1133,7 @@
           },
           {
             "target_field": "customer_tier",
-            "rule_id": "8b1991eb-c999-4ada-962a-585467dba54d",
+            "rule_id": "52fb039f-d63a-4ace-83a5-a13ea60624aa",
             "rule_type": "lookup",
             "version": 2,
             "before": "",
@@ -1141,7 +1141,7 @@
           },
           {
             "target_field": "customer_tier",
-            "rule_id": "e5692c0b-1f23-4571-93e3-51aa48fc0322",
+            "rule_id": "63b706a7-9f8b-4cc2-824f-27c5dfe0ccc8",
             "rule_type": "default",
             "version": 2,
             "before": "KA",
@@ -1149,7 +1149,7 @@
           },
           {
             "target_field": "customer_tier",
-            "rule_id": "527394d3-6a0f-4afb-84d6-8654fd70cc3d",
+            "rule_id": "9810e9c0-1dfe-4416-84da-7f1068594436",
             "rule_type": "enum_map",
             "version": 2,
             "before": "KA",
@@ -1157,7 +1157,7 @@
           },
           {
             "target_field": "phone",
-            "rule_id": "dd05a5dc-8ad5-432a-ae7b-9a5206fcb3f6",
+            "rule_id": "91ab3b92-4978-4e28-bfe6-6e25714777ce",
             "rule_type": "phone_normalize",
             "version": 2,
             "before": "",
@@ -1165,7 +1165,7 @@
           },
           {
             "target_field": "email",
-            "rule_id": "0253cc27-642b-422b-8dad-aa359b093080",
+            "rule_id": "d68d7f3a-a632-4c02-8cd2-11e6ad3b7691",
             "rule_type": "lower",
             "version": 2,
             "before": "contact4@example.com",
@@ -1173,7 +1173,7 @@
           },
           {
             "target_field": "email",
-            "rule_id": "5506d61b-349d-4575-971e-8466cb0c3dbc",
+            "rule_id": "2043b1f9-e9eb-47a8-855a-18131e06721d",
             "rule_type": "trim",
             "version": 2,
             "before": "contact4@example.com",
@@ -1181,7 +1181,7 @@
           },
           {
             "target_field": "credit_limit",
-            "rule_id": "fd1a3ac9-3095-4942-bfdb-80104e46b8fb",
+            "rule_id": "437c3851-4eb6-4f91-bf47-6da48a13570f",
             "rule_type": "currency_parse",
             "version": 2,
             "before": "",
@@ -1189,7 +1189,7 @@
           },
           {
             "target_field": "created_date",
-            "rule_id": "809299be-ede1-4737-ba47-877bfe6ef2fa",
+            "rule_id": "3fcf4038-7537-4a40-a478-8dcbe355fc43",
             "rule_type": "date_parse",
             "version": 2,
             "before": "",
@@ -1225,7 +1225,7 @@
         "rules_applied": [
           {
             "target_field": "customer_code",
-            "rule_id": "3663dd1a-dfc8-4a0c-b74d-cb466d1fbdde",
+            "rule_id": "602c5b07-6099-40eb-b796-1eb92330e5ce",
             "rule_type": "trim",
             "version": 2,
             "before": "C000005",
@@ -1233,7 +1233,7 @@
           },
           {
             "target_field": "customer_code",
-            "rule_id": "d81ce18d-1105-40fc-9973-b41382998ef5",
+            "rule_id": "c2b19c96-83e9-4f8d-9223-a11bc608a2c2",
             "rule_type": "normalize_code",
             "version": 2,
             "before": "C000005",
@@ -1241,7 +1241,7 @@
           },
           {
             "target_field": "customer_name",
-            "rule_id": "a9e4683e-dfa0-47de-ba97-b949d30f9982",
+            "rule_id": "eb3993da-671d-43de-a73e-524b980f4061",
             "rule_type": "trim",
             "version": 2,
             "before": "南京嘉禾科技有限公司",
@@ -1249,7 +1249,7 @@
           },
           {
             "target_field": "customer_tier",
-            "rule_id": "f9896583-aa1c-49ed-b9d9-c61ea8fe3205",
+            "rule_id": "4392b54d-9d48-45c9-a4ca-6790f9be4255",
             "rule_type": "trim",
             "version": 2,
             "before": "VIP客户",
@@ -1257,7 +1257,7 @@
           },
           {
             "target_field": "customer_tier",
-            "rule_id": "8b1991eb-c999-4ada-962a-585467dba54d",
+            "rule_id": "52fb039f-d63a-4ace-83a5-a13ea60624aa",
             "rule_type": "lookup",
             "version": 2,
             "before": "VIP客户",
@@ -1265,7 +1265,7 @@
           },
           {
             "target_field": "customer_tier",
-            "rule_id": "e5692c0b-1f23-4571-93e3-51aa48fc0322",
+            "rule_id": "63b706a7-9f8b-4cc2-824f-27c5dfe0ccc8",
             "rule_type": "default",
             "version": 2,
             "before": "VIP客户",
@@ -1273,7 +1273,7 @@
           },
           {
             "target_field": "customer_tier",
-            "rule_id": "527394d3-6a0f-4afb-84d6-8654fd70cc3d",
+            "rule_id": "9810e9c0-1dfe-4416-84da-7f1068594436",
             "rule_type": "enum_map",
             "version": 2,
             "before": "VIP客户",
@@ -1281,7 +1281,7 @@
           },
           {
             "target_field": "phone",
-            "rule_id": "dd05a5dc-8ad5-432a-ae7b-9a5206fcb3f6",
+            "rule_id": "91ab3b92-4978-4e28-bfe6-6e25714777ce",
             "rule_type": "phone_normalize",
             "version": 2,
             "before": "13800050005",
@@ -1289,7 +1289,7 @@
           },
           {
             "target_field": "email",
-            "rule_id": "0253cc27-642b-422b-8dad-aa359b093080",
+            "rule_id": "d68d7f3a-a632-4c02-8cd2-11e6ad3b7691",
             "rule_type": "lower",
             "version": 2,
             "before": "contact5@example.com",
@@ -1297,7 +1297,7 @@
           },
           {
             "target_field": "email",
-            "rule_id": "5506d61b-349d-4575-971e-8466cb0c3dbc",
+            "rule_id": "2043b1f9-e9eb-47a8-855a-18131e06721d",
             "rule_type": "trim",
             "version": 2,
             "before": "contact5@example.com",
@@ -1305,7 +1305,7 @@
           },
           {
             "target_field": "credit_limit",
-            "rule_id": "fd1a3ac9-3095-4942-bfdb-80104e46b8fb",
+            "rule_id": "437c3851-4eb6-4f91-bf47-6da48a13570f",
             "rule_type": "currency_parse",
             "version": 2,
             "before": "-500",
@@ -1313,7 +1313,7 @@
           },
           {
             "target_field": "created_date",
-            "rule_id": "809299be-ede1-4737-ba47-877bfe6ef2fa",
+            "rule_id": "3fcf4038-7537-4a40-a478-8dcbe355fc43",
             "rule_type": "date_parse",
             "version": 2,
             "before": "2022.01.16",
@@ -1328,16 +1328,16 @@
     "note": "仅执行 APPROVED 状态的规则与映射"
   },
   "validation_customer": {
-    "id": "546a6327-c2e1-4078-ac2f-41d3ce3f7af3",
-    "project_id": "c6016899-5c69-4b05-a9f2-9a8acddab082",
-    "target_schema_id": "e4299161-137a-4371-9fed-a6df57f3f261",
-    "source_schema_id": "ef23827e-b8ca-418d-84ab-94c0d64f74e0",
+    "id": "3451087d-4e31-47ed-909b-025921f97ba6",
+    "project_id": "ff0f22f2-9ff3-4cdf-bec8-3da673b54319",
+    "target_schema_id": "3982a9da-2df0-4627-8429-26627913a608",
+    "source_schema_id": "de4e6e56-6333-4032-afb2-d3ab72b3e910",
     "status": "COMPLETED",
     "rows_total": 61,
     "rows_passed": 34,
     "rows_failed": 27,
     "rows_quarantined": 27,
-    "duration_ms": 34,
+    "duration_ms": 28,
     "summary": {
       "rows_total": 61,
       "rows_passed": 34,
@@ -1359,16 +1359,16 @@
         "INFO": 3
       }
     },
-    "created_at": "2026-12-02T03:47:51.917194+08:00"
+    "created_at": "2026-12-02T10:31:24.075958+08:00"
   },
   "quarantine_sample": {
     "items": [
       {
-        "id": "e74d6ddd-71c1-46c6-97ea-83d22e5d4a90",
-        "run_id": "546a6327-c2e1-4078-ac2f-41d3ce3f7af3",
+        "id": "0391be18-d6f7-4361-acef-c308f1c37fd7",
+        "run_id": "3451087d-4e31-47ed-909b-025921f97ba6",
         "rule_id": null,
         "rule_version": 0,
-        "source_row_id": "057208e2-e026-447d-977d-7347ba2e57cd",
+        "source_row_id": "375b6929-2bc6-4a22-a928-8da1a0c8cb9a",
         "severity": "ERROR",
         "status": "FAIL",
         "is_quarantined": true,
@@ -1378,7 +1378,7 @@
           "value": null,
           "expected": "可转换的源值"
         },
-        "executed_at": "2026-12-02T03:47:51.917194+08:00",
+        "executed_at": "2026-12-02T10:31:24.075958+08:00",
         "waived_reason": "",
         "rule_code": "TRANSFORM",
         "row_number": 4,
@@ -1395,11 +1395,11 @@
         }
       },
       {
-        "id": "2bf9cd77-18dc-42d9-8761-23f9c2cb38a5",
-        "run_id": "546a6327-c2e1-4078-ac2f-41d3ce3f7af3",
-        "rule_id": "5c522673-7540-4429-9c03-a7e3289ccfd6",
+        "id": "5f3640c0-5173-4eeb-af5e-ad8e80041345",
+        "run_id": "3451087d-4e31-47ed-909b-025921f97ba6",
+        "rule_id": "b6114126-8380-4a8a-ae21-65f24a7d6291",
         "rule_version": 1,
-        "source_row_id": "057208e2-e026-447d-977d-7347ba2e57cd",
+        "source_row_id": "375b6929-2bc6-4a22-a928-8da1a0c8cb9a",
         "severity": "ERROR",
         "status": "FAIL",
         "is_quarantined": true,
@@ -1409,7 +1409,7 @@
           "value": "138****0003",
           "expected": "^1[3-9]\\d{9}$"
         },
-        "executed_at": "2026-12-02T03:47:51.917194+08:00",
+        "executed_at": "2026-12-02T10:31:24.075958+08:00",
         "waived_reason": "",
         "rule_code": "CRM-FMT-PHONE",
         "row_number": 4,
@@ -1426,11 +1426,11 @@
         }
       },
       {
-        "id": "c176700a-4f44-4202-bc66-55766b7c1011",
-        "run_id": "546a6327-c2e1-4078-ac2f-41d3ce3f7af3",
-        "rule_id": "b32ee2fd-5b97-480e-8bab-55aa4407bc2b",
+        "id": "101796b3-8942-41bc-98ec-2529cdee2c08",
+        "run_id": "3451087d-4e31-47ed-909b-025921f97ba6",
+        "rule_id": "f1d8be51-0798-4b0e-b42f-35d23aa9c164",
         "rule_version": 1,
-        "source_row_id": "d78c3d36-1428-4cac-9f20-dad49b8d3651",
+        "source_row_id": "aa592201-2244-49f3-9f16-ce79647a3ae3",
         "severity": "ERROR",
         "status": "FAIL",
         "is_quarantined": true,
@@ -1440,7 +1440,7 @@
           "value": "-500.00",
           "expected": "0 ~ 100000000"
         },
-        "executed_at": "2026-12-02T03:47:51.917194+08:00",
+        "executed_at": "2026-12-02T10:31:24.075958+08:00",
         "waived_reason": "",
         "rule_code": "CRM-RNG-CREDIT",
         "row_number": 6,
@@ -1457,11 +1457,11 @@
         }
       },
       {
-        "id": "3a944941-67c8-428c-87f8-f1a06183861b",
-        "run_id": "546a6327-c2e1-4078-ac2f-41d3ce3f7af3",
-        "rule_id": "22d285b5-a724-41e0-9dc9-bcf217dca695",
+        "id": "83fce5a3-ab84-4854-bd96-032e802392b2",
+        "run_id": "3451087d-4e31-47ed-909b-025921f97ba6",
+        "rule_id": "9ba3ebd6-c0ad-40ef-8d35-2900e90e29f8",
         "rule_version": 1,
-        "source_row_id": "9b1ea235-d3dc-467b-bbfb-80b5b29cfac3",
+        "source_row_id": "e8e59e9c-ca9d-488d-b07e-83512dc17a4c",
         "severity": "ERROR",
         "status": "FAIL",
         "is_quarantined": true,
@@ -1471,7 +1471,7 @@
           "value": "黑金",
           "expected": "KEY_ACCOUNT, PROSPECT, STANDARD, VIP"
         },
-        "executed_at": "2026-12-02T03:47:51.917194+08:00",
+        "executed_at": "2026-12-02T10:31:24.075958+08:00",
         "waived_reason": "",
         "rule_code": "CRM-ENUM-TIER",
         "row_number": 8,
@@ -1488,11 +1488,11 @@
         }
       },
       {
-        "id": "fc3742be-b2e4-4212-ae6d-702cae060b5f",
-        "run_id": "546a6327-c2e1-4078-ac2f-41d3ce3f7af3",
+        "id": "0c38afe6-09da-4d60-8399-48309a817cac",
+        "run_id": "3451087d-4e31-47ed-909b-025921f97ba6",
         "rule_id": null,
         "rule_version": 0,
-        "source_row_id": "75d950c4-0acb-499a-9eac-ebf81ac2c485",
+        "source_row_id": "a7ea91d6-34c3-4dca-8505-cba08c9184b0",
         "severity": "ERROR",
         "status": "FAIL",
         "is_quarantined": true,
@@ -1502,7 +1502,7 @@
           "value": null,
           "expected": "可转换的源值"
         },
-        "executed_at": "2026-12-02T03:47:51.917194+08:00",
+        "executed_at": "2026-12-02T10:31:24.075958+08:00",
         "waived_reason": "",
         "rule_code": "TRANSFORM",
         "row_number": 10,
@@ -1519,11 +1519,11 @@
         }
       },
       {
-        "id": "fa4db6fe-beb9-4cc0-8b78-e65f92700ea7",
-        "run_id": "546a6327-c2e1-4078-ac2f-41d3ce3f7af3",
-        "rule_id": "5c522673-7540-4429-9c03-a7e3289ccfd6",
+        "id": "901ac6b9-1f60-4784-8400-11bcba1dcae9",
+        "run_id": "3451087d-4e31-47ed-909b-025921f97ba6",
+        "rule_id": "b6114126-8380-4a8a-ae21-65f24a7d6291",
         "rule_version": 1,
-        "source_row_id": "805c9ff9-dd03-47a3-97f1-a9402e7972ae",
+        "source_row_id": "c8e42496-8b79-448b-b819-841dc35df712",
         "severity": "ERROR",
         "status": "FAIL",
         "is_quarantined": true,
@@ -1533,7 +1533,7 @@
           "value": "138****0011",
           "expected": "^1[3-9]\\d{9}$"
         },
-        "executed_at": "2026-12-02T03:47:51.917194+08:00",
+        "executed_at": "2026-12-02T10:31:24.075958+08:00",
         "waived_reason": "",
         "rule_code": "CRM-FMT-PHONE",
         "row_number": 12,
@@ -1550,11 +1550,11 @@
         }
       },
       {
-        "id": "c630e2da-bdc6-47b3-ac83-8d2cf884d13a",
-        "run_id": "546a6327-c2e1-4078-ac2f-41d3ce3f7af3",
-        "rule_id": "b32ee2fd-5b97-480e-8bab-55aa4407bc2b",
+        "id": "89a2b18a-43bf-4fee-ae09-bd50c360574b",
+        "run_id": "3451087d-4e31-47ed-909b-025921f97ba6",
+        "rule_id": "f1d8be51-0798-4b0e-b42f-35d23aa9c164",
         "rule_version": 1,
-        "source_row_id": "b0d533da-359f-420f-b08f-27f912420b64",
+        "source_row_id": "e5045ea3-558f-4894-9e99-c755e73ec3b9",
         "severity": "ERROR",
         "status": "FAIL",
         "is_quarantined": true,
@@ -1564,7 +1564,7 @@
           "value": "-500.00",
           "expected": "0 ~ 100000000"
         },
-        "executed_at": "2026-12-02T03:47:51.917194+08:00",
+        "executed_at": "2026-12-02T10:31:24.075958+08:00",
         "waived_reason": "",
         "rule_code": "CRM-RNG-CREDIT",
         "row_number": 13,
@@ -1581,11 +1581,11 @@
         }
       },
       {
-        "id": "b4d56bc7-5365-42e8-a999-c8c0d5ff0ebc",
-        "run_id": "546a6327-c2e1-4078-ac2f-41d3ce3f7af3",
+        "id": "94b648de-7800-4e51-9a3b-353113915214",
+        "run_id": "3451087d-4e31-47ed-909b-025921f97ba6",
         "rule_id": null,
         "rule_version": 0,
-        "source_row_id": "55c42aa7-6507-4bfd-ab0d-0deb67ddb218",
+        "source_row_id": "fd4b32ca-27f5-42ff-8e12-92ab3534cd3a",
         "severity": "ERROR",
         "status": "FAIL",
         "is_quarantined": true,
@@ -1595,7 +1595,7 @@
           "value": null,
           "expected": "可转换的源值"
         },
-        "executed_at": "2026-12-02T03:47:51.917194+08:00",
+        "executed_at": "2026-12-02T10:31:24.075958+08:00",
         "waived_reason": "",
         "rule_code": "TRANSFORM",
         "row_number": 16,
@@ -1612,11 +1612,11 @@
         }
       },
       {
-        "id": "d050c8d6-ba9d-4dc0-ab13-682ad9e513ae",
-        "run_id": "546a6327-c2e1-4078-ac2f-41d3ce3f7af3",
-        "rule_id": "22d285b5-a724-41e0-9dc9-bcf217dca695",
+        "id": "6c0eb4fe-430b-40cd-bb43-f6a59a719dab",
+        "run_id": "3451087d-4e31-47ed-909b-025921f97ba6",
+        "rule_id": "9ba3ebd6-c0ad-40ef-8d35-2900e90e29f8",
         "rule_version": 1,
-        "source_row_id": "99f8e736-f3a0-4b57-b057-9dc2ffd01b72",
+        "source_row_id": "6063e339-c85d-40d5-aa93-fec4f49dde74",
         "severity": "ERROR",
         "status": "FAIL",
         "is_quarantined": true,
@@ -1626,7 +1626,7 @@
           "value": "黑金",
           "expected": "KEY_ACCOUNT, PROSPECT, STANDARD, VIP"
         },
-        "executed_at": "2026-12-02T03:47:51.917194+08:00",
+        "executed_at": "2026-12-02T10:31:24.075958+08:00",
         "waived_reason": "",
         "rule_code": "CRM-ENUM-TIER",
         "row_number": 18,
@@ -1643,11 +1643,11 @@
         }
       },
       {
-        "id": "a3fa5bb1-d44f-4ad9-9d14-686258f05658",
-        "run_id": "546a6327-c2e1-4078-ac2f-41d3ce3f7af3",
-        "rule_id": "71acf09c-fe4e-49a3-8299-a6e1f68ae0e2",
+        "id": "270dbfab-912a-4354-853b-040c345e70c7",
+        "run_id": "3451087d-4e31-47ed-909b-025921f97ba6",
+        "rule_id": "0d189c1f-a203-4926-a7a7-5024e9250fd1",
         "rule_version": 1,
-        "source_row_id": "2be62b20-9765-454c-ab7f-9b54c5ec4994",
+        "source_row_id": "9dc58d36-9421-4944-99fa-af25fcfe68b7",
         "severity": "ERROR",
         "status": "FAIL",
         "is_quarantined": true,
@@ -1657,7 +1657,7 @@
           "value": "C000001",
           "expected": "唯一值"
         },
-        "executed_at": "2026-12-02T03:47:51.917194+08:00",
+        "executed_at": "2026-12-02T10:31:24.075958+08:00",
         "waived_reason": "",
         "rule_code": "CRM-UNQ-CODE",
         "row_number": 2,
@@ -1675,7 +1675,7 @@
       }
     ],
     "total": 37,
-    "run_id": "546a6327-c2e1-4078-ac2f-41d3ce3f7af3"
+    "run_id": "3451087d-4e31-47ed-909b-025921f97ba6"
   },
   "anomaly_explanation": {
     "source": "rule_engine",
@@ -1686,13 +1686,13 @@
     "note": "未配置 LLM，以上为由规则元数据生成的确定性解释，不是模型输出。"
   },
   "batch_failed": {
-    "id": "8a8ffeda-6371-404a-9f71-670987367be3",
-    "project_id": "c6016899-5c69-4b05-a9f2-9a8acddab082",
+    "id": "b8e91d66-4e18-4164-8ffb-8cad00e5dacd",
+    "project_id": "ff0f22f2-9ff3-4cdf-bec8-3da673b54319",
     "batch_no": 1,
     "status": "PARTIAL_SUCCESS",
-    "target_schema_id": "e4299161-137a-4371-9fed-a6df57f3f261",
-    "validation_run_id": "546a6327-c2e1-4078-ac2f-41d3ce3f7af3",
-    "idempotency_key": "demo-c6016899-5c69-4b05-a9f2-9a8acddab082-1",
+    "target_schema_id": "3982a9da-2df0-4627-8429-26627913a608",
+    "validation_run_id": "3451087d-4e31-47ed-909b-025921f97ba6",
+    "idempotency_key": "demo-ff0f22f2-9ff3-4cdf-bec8-3da673b54319-1",
     "total_records": 61,
     "succeeded": 33,
     "updated": 0,
@@ -1716,18 +1716,18 @@
       ],
       "failure_count": 1
     },
-    "started_at": "2026-12-01T19:47:52.069542+00:00",
-    "finished_at": "2026-12-01T19:47:52.129845+00:00",
-    "created_at": "2026-12-02T03:47:51.992925+08:00",
+    "started_at": "2026-12-02T02:31:24.278979+00:00",
+    "finished_at": "2026-12-02T02:31:24.375560+00:00",
+    "created_at": "2026-12-02T10:31:24.150499+08:00",
     "report": {
-      "batch_id": "8a8ffeda-6371-404a-9f71-670987367be3",
+      "batch_id": "b8e91d66-4e18-4164-8ffb-8cad00e5dacd",
       "batch_no": 1,
       "project": "CRM 客户数据迁移（演示）",
       "industry": "crm",
       "entity": "customer",
       "target_table": "tgt_crm_customer",
       "status": "PARTIAL_SUCCESS",
-      "generated_at": "2026-12-01T19:47:52.146583+00:00",
+      "generated_at": "2026-12-02T02:31:24.392220+00:00",
       "counts": {
         "source_total": 61,
         "quarantined": 27,
@@ -1836,12 +1836,12 @@
     "conflicts": [],
     "message": "回滚完成：删除新增 33 行，还原更新 0 行",
     "batch": {
-      "id": "8a8ffeda-6371-404a-9f71-670987367be3",
+      "id": "b8e91d66-4e18-4164-8ffb-8cad00e5dacd",
       "batch_no": 1,
       "status": "ROLLED_BACK",
-      "target_schema_id": "e4299161-137a-4371-9fed-a6df57f3f261",
-      "validation_run_id": "546a6327-c2e1-4078-ac2f-41d3ce3f7af3",
-      "idempotency_key": "demo-c6016899-5c69-4b05-a9f2-9a8acddab082-1",
+      "target_schema_id": "3982a9da-2df0-4627-8429-26627913a608",
+      "validation_run_id": "3451087d-4e31-47ed-909b-025921f97ba6",
+      "idempotency_key": "demo-ff0f22f2-9ff3-4cdf-bec8-3da673b54319-1",
       "total_records": 61,
       "succeeded": 33,
       "updated": 0,
@@ -1878,7 +1878,7 @@
         "entity": "customer",
         "status": "PARTIAL_SUCCESS",
         "project": "CRM 客户数据迁移（演示）",
-        "batch_id": "8a8ffeda-6371-404a-9f71-670987367be3",
+        "batch_id": "b8e91d66-4e18-4164-8ffb-8cad00e5dacd",
         "batch_no": 1,
         "identity": {
           "ok": true,
@@ -1895,7 +1895,7 @@
             "target_total": "1285502.50"
           }
         ],
-        "generated_at": "2026-12-01T19:47:52.146583+00:00",
+        "generated_at": "2026-12-02T02:31:24.392220+00:00",
         "target_table": "tgt_crm_customer",
         "error_summary": {
           "failures": [
@@ -1974,24 +1974,24 @@
           ]
         },
         "relationship_check": [],
-        "rolled_back_at": "2026-12-01T19:47:52.172024+00:00",
+        "rolled_back_at": "2026-12-02T02:31:24.419151+00:00",
         "deleted": 33,
         "restored": 0
       },
-      "started_at": "2026-12-02T03:47:52.069542+08:00",
-      "finished_at": "2026-12-02T03:47:52.129845+08:00",
-      "created_at": "2026-12-02T03:47:51.992925+08:00",
+      "started_at": "2026-12-02T10:31:24.278979+08:00",
+      "finished_at": "2026-12-02T10:31:24.375560+08:00",
+      "created_at": "2026-12-02T10:31:24.150499+08:00",
       "unresolved_quarantine": 37
     }
   },
   "batch_success": {
-    "id": "9ae7978a-cb0b-44d2-b825-939a1d6b681e",
-    "project_id": "c6016899-5c69-4b05-a9f2-9a8acddab082",
+    "id": "d438f248-372a-4e6c-a7d5-a0b5fe7953f8",
+    "project_id": "ff0f22f2-9ff3-4cdf-bec8-3da673b54319",
     "batch_no": 2,
     "status": "COMPLETED",
-    "target_schema_id": "e4299161-137a-4371-9fed-a6df57f3f261",
-    "validation_run_id": "546a6327-c2e1-4078-ac2f-41d3ce3f7af3",
-    "idempotency_key": "demo-c6016899-5c69-4b05-a9f2-9a8acddab082-2",
+    "target_schema_id": "3982a9da-2df0-4627-8429-26627913a608",
+    "validation_run_id": "3451087d-4e31-47ed-909b-025921f97ba6",
+    "idempotency_key": "demo-ff0f22f2-9ff3-4cdf-bec8-3da673b54319-2",
     "total_records": 61,
     "succeeded": 34,
     "updated": 0,
@@ -2010,18 +2010,18 @@
       "failures": [],
       "failure_count": 0
     },
-    "started_at": "2026-12-01T19:47:52.235474+00:00",
-    "finished_at": "2026-12-01T19:47:52.288280+00:00",
-    "created_at": "2026-12-02T03:47:52.212211+08:00",
+    "started_at": "2026-12-02T02:31:24.485683+00:00",
+    "finished_at": "2026-12-02T02:31:24.579588+00:00",
+    "created_at": "2026-12-02T10:31:24.463571+08:00",
     "report": {
-      "batch_id": "9ae7978a-cb0b-44d2-b825-939a1d6b681e",
+      "batch_id": "d438f248-372a-4e6c-a7d5-a0b5fe7953f8",
       "batch_no": 2,
       "project": "CRM 客户数据迁移（演示）",
       "industry": "crm",
       "entity": "customer",
       "target_table": "tgt_crm_customer",
       "status": "COMPLETED",
-      "generated_at": "2026-12-01T19:47:52.302508+00:00",
+      "generated_at": "2026-12-02T02:31:24.596478+00:00",
       "counts": {
         "source_total": 61,
         "quarantined": 27,
@@ -2118,13 +2118,13 @@
     }
   },
   "batch_idempotent": {
-    "id": "5e3fb14e-d1d0-46da-a1ca-e36f5ac0fc7a",
-    "project_id": "c6016899-5c69-4b05-a9f2-9a8acddab082",
+    "id": "9fd067c7-b49a-40ee-bc2a-3402fc09d2ad",
+    "project_id": "ff0f22f2-9ff3-4cdf-bec8-3da673b54319",
     "batch_no": 3,
     "status": "COMPLETED",
-    "target_schema_id": "e4299161-137a-4371-9fed-a6df57f3f261",
-    "validation_run_id": "546a6327-c2e1-4078-ac2f-41d3ce3f7af3",
-    "idempotency_key": "demo-c6016899-5c69-4b05-a9f2-9a8acddab082-3",
+    "target_schema_id": "3982a9da-2df0-4627-8429-26627913a608",
+    "validation_run_id": "3451087d-4e31-47ed-909b-025921f97ba6",
+    "idempotency_key": "demo-ff0f22f2-9ff3-4cdf-bec8-3da673b54319-3",
     "total_records": 61,
     "succeeded": 0,
     "updated": 0,
@@ -2143,18 +2143,18 @@
       "failures": [],
       "failure_count": 0
     },
-    "started_at": "2026-12-01T19:47:52.347581+00:00",
-    "finished_at": "2026-12-01T19:47:52.388221+00:00",
-    "created_at": "2026-12-02T03:47:52.324679+08:00",
+    "started_at": "2026-12-02T02:31:24.645493+00:00",
+    "finished_at": "2026-12-02T02:31:24.722371+00:00",
+    "created_at": "2026-12-02T10:31:24.622900+08:00",
     "report": {
-      "batch_id": "5e3fb14e-d1d0-46da-a1ca-e36f5ac0fc7a",
+      "batch_id": "9fd067c7-b49a-40ee-bc2a-3402fc09d2ad",
       "batch_no": 3,
       "project": "CRM 客户数据迁移（演示）",
       "industry": "crm",
       "entity": "customer",
       "target_table": "tgt_crm_customer",
       "status": "COMPLETED",
-      "generated_at": "2026-12-01T19:47:52.402449+00:00",
+      "generated_at": "2026-12-02T02:31:24.738465+00:00",
       "counts": {
         "source_total": 61,
         "quarantined": 27,
@@ -2251,14 +2251,14 @@
     }
   },
   "report_customer": {
-    "batch_id": "9ae7978a-cb0b-44d2-b825-939a1d6b681e",
+    "batch_id": "d438f248-372a-4e6c-a7d5-a0b5fe7953f8",
     "batch_no": 2,
     "project": "CRM 客户数据迁移（演示）",
     "industry": "crm",
     "entity": "customer",
     "target_table": "tgt_crm_customer",
     "status": "COMPLETED",
-    "generated_at": "2026-12-01T19:47:52.436525+00:00",
+    "generated_at": "2026-12-02T02:31:24.777023+00:00",
     "counts": {
       "source_total": 61,
       "quarantined": 27,
@@ -2358,11 +2358,11 @@
     "target_table": "tgt_crm_customer",
     "source": {
       "file": "customer_old.xlsx",
-      "file_id": "7ad9a08f-d832-4bb4-86b4-3dad5502be2d",
+      "file_id": "38bc59b0-2d86-4fee-9fe7-4b6e13149892",
       "file_sha256": "8b04b905950cccbc6dc4d7236959068dc3b4a5d18b52e59d020dc62a7b9bd310",
       "sheet": "客户主表",
       "row_number": 3,
-      "source_record_id": "3c9f63ac-2945-41cd-a8f1-f25977e9e4e0",
+      "source_record_id": "eac676cf-fad9-4a77-8d9c-3c19a45ee0a7",
       "row_data": {
         "地区": "南京",
         "状态": "POTENTIAL",
@@ -2377,20 +2377,12 @@
     },
     "mappings": [
       {
-        "source_field": "电子邮箱",
-        "target_field": "email",
+        "source_field": "客户名称",
+        "target_field": "customer_name",
         "method": "NAME_MATCH",
         "confidence": 1.0,
         "version": 2,
-        "reviewed_at": "2026-12-02T03:47:51.785702+08:00"
-      },
-      {
-        "source_field": "联系电话",
-        "target_field": "phone",
-        "method": "NAME_MATCH",
-        "confidence": 1.0,
-        "version": 2,
-        "reviewed_at": "2026-12-02T03:47:51.785698+08:00"
+        "reviewed_at": "2026-12-02T10:31:23.939128+08:00"
       },
       {
         "source_field": "创建日期",
@@ -2398,15 +2390,7 @@
         "method": "NAME_MATCH",
         "confidence": 1.0,
         "version": 2,
-        "reviewed_at": "2026-12-02T03:47:51.785722+08:00"
-      },
-      {
-        "source_field": "客户等级",
-        "target_field": "customer_tier",
-        "method": "NAME_MATCH",
-        "confidence": 1.0,
-        "version": 2,
-        "reviewed_at": "2026-12-02T03:47:51.785694+08:00"
+        "reviewed_at": "2026-12-02T10:31:23.939161+08:00"
       },
       {
         "source_field": "状态",
@@ -2414,31 +2398,7 @@
         "method": "NAME_MATCH",
         "confidence": 1.0,
         "version": 2,
-        "reviewed_at": "2026-12-02T03:47:51.785711+08:00"
-      },
-      {
-        "source_field": "地区",
-        "target_field": "region",
-        "method": "NAME_MATCH",
-        "confidence": 1.0,
-        "version": 2,
-        "reviewed_at": "2026-12-02T03:47:51.785717+08:00"
-      },
-      {
-        "source_field": "客户名称",
-        "target_field": "customer_name",
-        "method": "NAME_MATCH",
-        "confidence": 1.0,
-        "version": 2,
-        "reviewed_at": "2026-12-02T03:47:51.785689+08:00"
-      },
-      {
-        "source_field": "客户编号",
-        "target_field": "customer_code",
-        "method": "NAME_MATCH",
-        "confidence": 1.0,
-        "version": 2,
-        "reviewed_at": "2026-12-02T03:47:51.785672+08:00"
+        "reviewed_at": "2026-12-02T10:31:23.939152+08:00"
       },
       {
         "source_field": "信用额度",
@@ -2446,112 +2406,152 @@
         "method": "NAME_MATCH",
         "confidence": 1.0,
         "version": 2,
-        "reviewed_at": "2026-12-02T03:47:51.785707+08:00"
+        "reviewed_at": "2026-12-02T10:31:23.939147+08:00"
+      },
+      {
+        "source_field": "联系电话",
+        "target_field": "phone",
+        "method": "NAME_MATCH",
+        "confidence": 1.0,
+        "version": 2,
+        "reviewed_at": "2026-12-02T10:31:23.939138+08:00"
+      },
+      {
+        "source_field": "客户编号",
+        "target_field": "customer_code",
+        "method": "NAME_MATCH",
+        "confidence": 1.0,
+        "version": 2,
+        "reviewed_at": "2026-12-02T10:31:23.939072+08:00"
+      },
+      {
+        "source_field": "地区",
+        "target_field": "region",
+        "method": "NAME_MATCH",
+        "confidence": 1.0,
+        "version": 2,
+        "reviewed_at": "2026-12-02T10:31:23.939157+08:00"
+      },
+      {
+        "source_field": "客户等级",
+        "target_field": "customer_tier",
+        "method": "NAME_MATCH",
+        "confidence": 1.0,
+        "version": 2,
+        "reviewed_at": "2026-12-02T10:31:23.939133+08:00"
+      },
+      {
+        "source_field": "电子邮箱",
+        "target_field": "email",
+        "method": "NAME_MATCH",
+        "confidence": 1.0,
+        "version": 2,
+        "reviewed_at": "2026-12-02T10:31:23.939143+08:00"
       }
     ],
     "rules": [
       {
-        "id": "809299be-ede1-4737-ba47-877bfe6ef2fa",
+        "id": "3fcf4038-7537-4a40-a478-8dcbe355fc43",
         "field": "created_date",
         "type": "date_parse",
         "version": 2,
         "status": "APPROVED",
-        "approved_at": "2026-12-02T03:47:51.821336+08:00"
+        "approved_at": "2026-12-02T10:31:23.977797+08:00"
       },
       {
-        "id": "fd1a3ac9-3095-4942-bfdb-80104e46b8fb",
+        "id": "437c3851-4eb6-4f91-bf47-6da48a13570f",
         "field": "credit_limit",
         "type": "currency_parse",
         "version": 2,
         "status": "APPROVED",
-        "approved_at": "2026-12-02T03:47:51.821348+08:00"
+        "approved_at": "2026-12-02T10:31:23.977807+08:00"
       },
       {
-        "id": "3663dd1a-dfc8-4a0c-b74d-cb466d1fbdde",
+        "id": "602c5b07-6099-40eb-b796-1eb92330e5ce",
         "field": "customer_code",
         "type": "trim",
         "version": 2,
         "status": "APPROVED",
-        "approved_at": "2026-12-02T03:47:51.821352+08:00"
+        "approved_at": "2026-12-02T10:31:23.977810+08:00"
       },
       {
-        "id": "d81ce18d-1105-40fc-9973-b41382998ef5",
+        "id": "c2b19c96-83e9-4f8d-9223-a11bc608a2c2",
         "field": "customer_code",
         "type": "normalize_code",
         "version": 2,
         "status": "APPROVED",
-        "approved_at": "2026-12-02T03:47:51.821354+08:00"
+        "approved_at": "2026-12-02T10:31:23.977813+08:00"
       },
       {
-        "id": "a9e4683e-dfa0-47de-ba97-b949d30f9982",
+        "id": "eb3993da-671d-43de-a73e-524b980f4061",
         "field": "customer_name",
         "type": "trim",
         "version": 2,
         "status": "APPROVED",
-        "approved_at": "2026-12-02T03:47:51.821358+08:00"
+        "approved_at": "2026-12-02T10:31:23.977816+08:00"
       },
       {
-        "id": "f9896583-aa1c-49ed-b9d9-c61ea8fe3205",
+        "id": "4392b54d-9d48-45c9-a4ca-6790f9be4255",
         "field": "customer_tier",
         "type": "trim",
         "version": 2,
         "status": "APPROVED",
-        "approved_at": "2026-12-02T03:47:51.821360+08:00"
+        "approved_at": "2026-12-02T10:31:23.977819+08:00"
       },
       {
-        "id": "8b1991eb-c999-4ada-962a-585467dba54d",
+        "id": "52fb039f-d63a-4ace-83a5-a13ea60624aa",
         "field": "customer_tier",
         "type": "lookup",
         "version": 2,
         "status": "APPROVED",
-        "approved_at": "2026-12-02T03:47:51.858832+08:00"
+        "approved_at": "2026-12-02T10:31:24.028429+08:00"
       },
       {
-        "id": "e5692c0b-1f23-4571-93e3-51aa48fc0322",
+        "id": "63b706a7-9f8b-4cc2-824f-27c5dfe0ccc8",
         "field": "customer_tier",
         "type": "default",
         "version": 2,
         "status": "APPROVED",
-        "approved_at": "2026-12-02T03:47:51.821363+08:00"
+        "approved_at": "2026-12-02T10:31:23.977822+08:00"
       },
       {
-        "id": "527394d3-6a0f-4afb-84d6-8654fd70cc3d",
+        "id": "9810e9c0-1dfe-4416-84da-7f1068594436",
         "field": "customer_tier",
         "type": "enum_map",
         "version": 2,
         "status": "APPROVED",
-        "approved_at": "2026-12-02T03:47:51.821369+08:00"
+        "approved_at": "2026-12-02T10:31:23.977825+08:00"
       },
       {
-        "id": "0253cc27-642b-422b-8dad-aa359b093080",
+        "id": "d68d7f3a-a632-4c02-8cd2-11e6ad3b7691",
         "field": "email",
         "type": "lower",
         "version": 2,
         "status": "APPROVED",
-        "approved_at": "2026-12-02T03:47:51.821373+08:00"
+        "approved_at": "2026-12-02T10:31:23.977828+08:00"
       },
       {
-        "id": "5506d61b-349d-4575-971e-8466cb0c3dbc",
+        "id": "2043b1f9-e9eb-47a8-855a-18131e06721d",
         "field": "email",
         "type": "trim",
         "version": 2,
         "status": "APPROVED",
-        "approved_at": "2026-12-02T03:47:51.821376+08:00"
+        "approved_at": "2026-12-02T10:31:23.977831+08:00"
       },
       {
-        "id": "dd05a5dc-8ad5-432a-ae7b-9a5206fcb3f6",
+        "id": "91ab3b92-4978-4e28-bfe6-6e25714777ce",
         "field": "phone",
         "type": "phone_normalize",
         "version": 2,
         "status": "APPROVED",
-        "approved_at": "2026-12-02T03:47:51.821379+08:00"
+        "approved_at": "2026-12-02T10:31:23.977834+08:00"
       }
     ],
     "rules_applied": [
       {
         "after": "2",
         "before": "2",
-        "rule_id": "3663dd1a-dfc8-4a0c-b74d-cb466d1fbdde",
+        "rule_id": "602c5b07-6099-40eb-b796-1eb92330e5ce",
         "version": 2,
         "rule_type": "trim",
         "target_field": "customer_code"
@@ -2559,7 +2559,7 @@
       {
         "after": "C000002",
         "before": "2",
-        "rule_id": "d81ce18d-1105-40fc-9973-b41382998ef5",
+        "rule_id": "c2b19c96-83e9-4f8d-9223-a11bc608a2c2",
         "version": 2,
         "rule_type": "normalize_code",
         "target_field": "customer_code"
@@ -2567,7 +2567,7 @@
       {
         "after": "广州中科科技有限公司",
         "before": "广州中科科技有限公司",
-        "rule_id": "a9e4683e-dfa0-47de-ba97-b949d30f9982",
+        "rule_id": "eb3993da-671d-43de-a73e-524b980f4061",
         "version": 2,
         "rule_type": "trim",
         "target_field": "customer_name"
@@ -2575,7 +2575,7 @@
       {
         "after": "NORMAL",
         "before": "NORMAL",
-        "rule_id": "f9896583-aa1c-49ed-b9d9-c61ea8fe3205",
+        "rule_id": "4392b54d-9d48-45c9-a4ca-6790f9be4255",
         "version": 2,
         "rule_type": "trim",
         "target_field": "customer_tier"
@@ -2583,7 +2583,7 @@
       {
         "after": "NORMAL",
         "before": "NORMAL",
-        "rule_id": "8b1991eb-c999-4ada-962a-585467dba54d",
+        "rule_id": "52fb039f-d63a-4ace-83a5-a13ea60624aa",
         "version": 2,
         "rule_type": "lookup",
         "target_field": "customer_tier"
@@ -2591,7 +2591,7 @@
       {
         "after": "NORMAL",
         "before": "NORMAL",
-        "rule_id": "e5692c0b-1f23-4571-93e3-51aa48fc0322",
+        "rule_id": "63b706a7-9f8b-4cc2-824f-27c5dfe0ccc8",
         "version": 2,
         "rule_type": "default",
         "target_field": "customer_tier"
@@ -2599,7 +2599,7 @@
       {
         "after": "STANDARD",
         "before": "NORMAL",
-        "rule_id": "527394d3-6a0f-4afb-84d6-8654fd70cc3d",
+        "rule_id": "9810e9c0-1dfe-4416-84da-7f1068594436",
         "version": 2,
         "rule_type": "enum_map",
         "target_field": "customer_tier"
@@ -2607,7 +2607,7 @@
       {
         "after": "13800020002",
         "before": "8613800020002",
-        "rule_id": "dd05a5dc-8ad5-432a-ae7b-9a5206fcb3f6",
+        "rule_id": "91ab3b92-4978-4e28-bfe6-6e25714777ce",
         "version": 2,
         "rule_type": "phone_normalize",
         "target_field": "phone"
@@ -2615,7 +2615,7 @@
       {
         "after": "contact2@example.com",
         "before": "contact2@example.com",
-        "rule_id": "0253cc27-642b-422b-8dad-aa359b093080",
+        "rule_id": "d68d7f3a-a632-4c02-8cd2-11e6ad3b7691",
         "version": 2,
         "rule_type": "lower",
         "target_field": "email"
@@ -2623,7 +2623,7 @@
       {
         "after": "contact2@example.com",
         "before": "contact2@example.com",
-        "rule_id": "5506d61b-349d-4575-971e-8466cb0c3dbc",
+        "rule_id": "2043b1f9-e9eb-47a8-855a-18131e06721d",
         "version": 2,
         "rule_type": "trim",
         "target_field": "email"
@@ -2631,7 +2631,7 @@
       {
         "after": "4500.00",
         "before": "4500",
-        "rule_id": "fd1a3ac9-3095-4942-bfdb-80104e46b8fb",
+        "rule_id": "437c3851-4eb6-4f91-bf47-6da48a13570f",
         "version": 2,
         "rule_type": "currency_parse",
         "target_field": "credit_limit"
@@ -2639,7 +2639,7 @@
       {
         "after": "2022-01-07",
         "before": "20220107",
-        "rule_id": "809299be-ede1-4737-ba47-877bfe6ef2fa",
+        "rule_id": "3fcf4038-7537-4a40-a478-8dcbe355fc43",
         "version": 2,
         "rule_type": "date_parse",
         "target_field": "created_date"
@@ -2647,18 +2647,18 @@
     ],
     "validation": [],
     "batch": {
-      "id": "9ae7978a-cb0b-44d2-b825-939a1d6b681e",
+      "id": "d438f248-372a-4e6c-a7d5-a0b5fe7953f8",
       "batch_no": 2,
       "status": "COMPLETED",
-      "validation_run_id": "546a6327-c2e1-4078-ac2f-41d3ce3f7af3",
-      "finished_at": "2026-12-02T03:47:52.288280+08:00",
+      "validation_run_id": "3451087d-4e31-47ed-909b-025921f97ba6",
+      "finished_at": "2026-12-02T10:31:24.579588+08:00",
       "reviewed_rules_version_note": "规则版本取自 migration_records.lineage 快照"
     },
     "migration_record": {
-      "id": "c04b1e75-1f28-47f1-8504-b8df7078683a",
-      "batch_id": "9ae7978a-cb0b-44d2-b825-939a1d6b681e",
-      "source_row_id": "050ca08b-f30c-47ac-9dc9-c2197a9d8833",
-      "source_record_id": "3c9f63ac-2945-41cd-a8f1-f25977e9e4e0",
+      "id": "03b2aa45-906c-42bf-a96f-fb25ecc138df",
+      "batch_id": "d438f248-372a-4e6c-a7d5-a0b5fe7953f8",
+      "source_row_id": "4d49fdc0-11a1-468e-82f1-0b91c5b89342",
+      "source_record_id": "eac676cf-fad9-4a77-8d9c-3c19a45ee0a7",
       "target_table": "tgt_crm_customer",
       "target_record_id": "C000002",
       "status": "SUCCESS",
@@ -2669,7 +2669,7 @@
           {
             "after": "2",
             "before": "2",
-            "rule_id": "3663dd1a-dfc8-4a0c-b74d-cb466d1fbdde",
+            "rule_id": "602c5b07-6099-40eb-b796-1eb92330e5ce",
             "version": 2,
             "rule_type": "trim",
             "target_field": "customer_code"
@@ -2677,7 +2677,7 @@
           {
             "after": "C000002",
             "before": "2",
-            "rule_id": "d81ce18d-1105-40fc-9973-b41382998ef5",
+            "rule_id": "c2b19c96-83e9-4f8d-9223-a11bc608a2c2",
             "version": 2,
             "rule_type": "normalize_code",
             "target_field": "customer_code"
@@ -2685,7 +2685,7 @@
           {
             "after": "广州中科科技有限公司",
             "before": "广州中科科技有限公司",
-            "rule_id": "a9e4683e-dfa0-47de-ba97-b949d30f9982",
+            "rule_id": "eb3993da-671d-43de-a73e-524b980f4061",
             "version": 2,
             "rule_type": "trim",
             "target_field": "customer_name"
@@ -2693,7 +2693,7 @@
           {
             "after": "NORMAL",
             "before": "NORMAL",
-            "rule_id": "f9896583-aa1c-49ed-b9d9-c61ea8fe3205",
+            "rule_id": "4392b54d-9d48-45c9-a4ca-6790f9be4255",
             "version": 2,
             "rule_type": "trim",
             "target_field": "customer_tier"
@@ -2701,7 +2701,7 @@
           {
             "after": "NORMAL",
             "before": "NORMAL",
-            "rule_id": "8b1991eb-c999-4ada-962a-585467dba54d",
+            "rule_id": "52fb039f-d63a-4ace-83a5-a13ea60624aa",
             "version": 2,
             "rule_type": "lookup",
             "target_field": "customer_tier"
@@ -2709,7 +2709,7 @@
           {
             "after": "NORMAL",
             "before": "NORMAL",
-            "rule_id": "e5692c0b-1f23-4571-93e3-51aa48fc0322",
+            "rule_id": "63b706a7-9f8b-4cc2-824f-27c5dfe0ccc8",
             "version": 2,
             "rule_type": "default",
             "target_field": "customer_tier"
@@ -2717,7 +2717,7 @@
           {
             "after": "STANDARD",
             "before": "NORMAL",
-            "rule_id": "527394d3-6a0f-4afb-84d6-8654fd70cc3d",
+            "rule_id": "9810e9c0-1dfe-4416-84da-7f1068594436",
             "version": 2,
             "rule_type": "enum_map",
             "target_field": "customer_tier"
@@ -2725,7 +2725,7 @@
           {
             "after": "13800020002",
             "before": "8613800020002",
-            "rule_id": "dd05a5dc-8ad5-432a-ae7b-9a5206fcb3f6",
+            "rule_id": "91ab3b92-4978-4e28-bfe6-6e25714777ce",
             "version": 2,
             "rule_type": "phone_normalize",
             "target_field": "phone"
@@ -2733,7 +2733,7 @@
           {
             "after": "contact2@example.com",
             "before": "contact2@example.com",
-            "rule_id": "0253cc27-642b-422b-8dad-aa359b093080",
+            "rule_id": "d68d7f3a-a632-4c02-8cd2-11e6ad3b7691",
             "version": 2,
             "rule_type": "lower",
             "target_field": "email"
@@ -2741,7 +2741,7 @@
           {
             "after": "contact2@example.com",
             "before": "contact2@example.com",
-            "rule_id": "5506d61b-349d-4575-971e-8466cb0c3dbc",
+            "rule_id": "2043b1f9-e9eb-47a8-855a-18131e06721d",
             "version": 2,
             "rule_type": "trim",
             "target_field": "email"
@@ -2749,7 +2749,7 @@
           {
             "after": "4500.00",
             "before": "4500",
-            "rule_id": "fd1a3ac9-3095-4942-bfdb-80104e46b8fb",
+            "rule_id": "437c3851-4eb6-4f91-bf47-6da48a13570f",
             "version": 2,
             "rule_type": "currency_parse",
             "target_field": "credit_limit"
@@ -2757,7 +2757,7 @@
           {
             "after": "2022-01-07",
             "before": "20220107",
-            "rule_id": "809299be-ede1-4737-ba47-877bfe6ef2fa",
+            "rule_id": "3fcf4038-7537-4a40-a478-8dcbe355fc43",
             "version": 2,
             "rule_type": "date_parse",
             "target_field": "created_date"
@@ -2766,14 +2766,14 @@
         "batch_no": 2,
         "row_number": 3,
         "target_key": "C000002",
-        "migrated_at": "2026-12-01T19:47:52.244640+00:00",
+        "migrated_at": "2026-12-02T02:31:24.504770+00:00",
         "source_file": "客户主表",
         "target_row_id": 34,
-        "source_record_id": "3c9f63ac-2945-41cd-a8f1-f25977e9e4e0",
-        "validation_run_id": "546a6327-c2e1-4078-ac2f-41d3ce3f7af3"
+        "source_record_id": "eac676cf-fad9-4a77-8d9c-3c19a45ee0a7",
+        "validation_run_id": "3451087d-4e31-47ed-909b-025921f97ba6"
       },
       "duration_ms": 5,
-      "migrated_at": "2026-12-02T03:47:52.238520+08:00"
+      "migrated_at": "2026-12-02T10:31:24.497226+08:00"
     },
     "target_record": {
       "id": "34",
@@ -2786,25 +2786,25 @@
       "status": "POTENTIAL",
       "region": "南京",
       "created_date": "2022-01-07",
-      "_source_record_id": "3c9f63ac-2945-41cd-a8f1-f25977e9e4e0",
-      "_migration_id": "9ae7978a-cb0b-44d2-b825-939a1d6b681e",
+      "_source_record_id": "eac676cf-fad9-4a77-8d9c-3c19a45ee0a7",
+      "_migration_id": "d438f248-372a-4e6c-a7d5-a0b5fe7953f8",
       "_row_version": "1",
-      "_loaded_at": "2026-12-02 03:47:52.238520+08:00",
-      "_updated_at": "2026-12-02 03:47:52.238520+08:00"
+      "_loaded_at": "2026-12-02 10:31:24.497226+08:00",
+      "_updated_at": "2026-12-02 10:31:24.497226+08:00"
     }
   },
   "contacts": {
     "validation": {
-      "id": "5b2985b0-9c0d-4a52-b55c-56bf47b0886b",
-      "project_id": "c6016899-5c69-4b05-a9f2-9a8acddab082",
-      "target_schema_id": "ed429f02-99d2-462c-a7fb-f77cd54c9b78",
-      "source_schema_id": "2cdfb6cc-093c-462e-9149-2dc3a68ef4a3",
+      "id": "0822be89-155a-42c4-80b3-e1491aac36c0",
+      "project_id": "ff0f22f2-9ff3-4cdf-bec8-3da673b54319",
+      "target_schema_id": "7ee4a8fe-9eb2-487c-963b-3b1ba02a9058",
+      "source_schema_id": "4332a014-6bd2-4654-8c38-d6888d116382",
       "status": "COMPLETED",
       "rows_total": 80,
       "rows_passed": 29,
       "rows_failed": 51,
       "rows_quarantined": 51,
-      "duration_ms": 22,
+      "duration_ms": 26,
       "summary": {
         "rows_total": 80,
         "rows_passed": 29,
@@ -2821,16 +2821,16 @@
           "INFO": 0
         }
       },
-      "created_at": "2026-12-02T03:47:52.555855+08:00"
+      "created_at": "2026-12-02T10:31:24.932235+08:00"
     },
     "batch": {
-      "id": "8cdcdfef-7c96-4e40-866b-3c97a6069ceb",
-      "project_id": "c6016899-5c69-4b05-a9f2-9a8acddab082",
+      "id": "adc0f6ce-2592-4118-967b-94b3cdb01217",
+      "project_id": "ff0f22f2-9ff3-4cdf-bec8-3da673b54319",
       "batch_no": 4,
       "status": "COMPLETED",
-      "target_schema_id": "ed429f02-99d2-462c-a7fb-f77cd54c9b78",
-      "validation_run_id": "5b2985b0-9c0d-4a52-b55c-56bf47b0886b",
-      "idempotency_key": "demo-c6016899-5c69-4b05-a9f2-9a8acddab082-contacts",
+      "target_schema_id": "7ee4a8fe-9eb2-487c-963b-3b1ba02a9058",
+      "validation_run_id": "0822be89-155a-42c4-80b3-e1491aac36c0",
+      "idempotency_key": "demo-ff0f22f2-9ff3-4cdf-bec8-3da673b54319-contacts",
       "total_records": 80,
       "succeeded": 29,
       "updated": 0,
@@ -2849,18 +2849,18 @@
         "failures": [],
         "failure_count": 0
       },
-      "started_at": "2026-12-01T19:47:52.634815+00:00",
-      "finished_at": "2026-12-01T19:47:52.675672+00:00",
-      "created_at": "2026-12-02T03:47:52.589686+08:00",
+      "started_at": "2026-12-02T02:31:25.105310+00:00",
+      "finished_at": "2026-12-02T02:31:25.164781+00:00",
+      "created_at": "2026-12-02T10:31:24.981616+08:00",
       "report": {
-        "batch_id": "8cdcdfef-7c96-4e40-866b-3c97a6069ceb",
+        "batch_id": "adc0f6ce-2592-4118-967b-94b3cdb01217",
         "batch_no": 4,
         "project": "CRM 客户数据迁移（演示）",
         "industry": "crm",
         "entity": "customer_contact",
         "target_table": "tgt_crm_customer_contact",
         "status": "COMPLETED",
-        "generated_at": "2026-12-01T19:47:52.688220+00:00",
+        "generated_at": "2026-12-02T02:31:25.178733+00:00",
         "counts": {
           "source_total": 80,
           "quarantined": 51,
@@ -2953,14 +2953,14 @@
     }
   },
   "report_contacts": {
-    "batch_id": "8cdcdfef-7c96-4e40-866b-3c97a6069ceb",
+    "batch_id": "adc0f6ce-2592-4118-967b-94b3cdb01217",
     "batch_no": 4,
     "project": "CRM 客户数据迁移（演示）",
     "industry": "crm",
     "entity": "customer_contact",
     "target_table": "tgt_crm_customer_contact",
     "status": "COMPLETED",
-    "generated_at": "2026-12-01T19:47:52.713165+00:00",
+    "generated_at": "2026-12-02T02:31:25.211925+00:00",
     "counts": {
       "source_total": 80,
       "quarantined": 51,
@@ -3053,11 +3053,11 @@
   "audit_sample": {
     "items": [
       {
-        "id": "2241af41-ee25-4414-b8c9-16374d6a8504",
+        "id": "45ea2ba9-98cf-44f5-ba9c-20c582507c0d",
         "action": "migration.finished",
         "actor_email": "admin@demo.local",
         "entity_type": "migration_batch",
-        "entity_id": "8cdcdfef-7c96-4e40-866b-3c97a6069ceb",
+        "entity_id": "adc0f6ce-2592-4118-967b-94b3cdb01217",
         "detail": {
           "failed": 0,
           "status": "COMPLETED",
@@ -3067,14 +3067,14 @@
           "retry_count": 0
         },
         "ip": "127.0.0.1",
-        "created_at": "2026-12-02T03:47:52.674860+08:00"
+        "created_at": "2026-12-02T10:31:25.163864+08:00"
       },
       {
-        "id": "694b1bac-0c26-4c2c-8ef3-cd2a6f00c5b3",
+        "id": "e32c8f08-5a82-4bcc-a68e-0b8cd5517339",
         "action": "migration.created",
         "actor_email": "admin@demo.local",
         "entity_type": "migration_batch",
-        "entity_id": "8cdcdfef-7c96-4e40-866b-3c97a6069ceb",
+        "entity_id": "adc0f6ce-2592-4118-967b-94b3cdb01217",
         "detail": {
           "target": "tgt_crm_customer_contact",
           "dry_run": false,
@@ -3084,29 +3084,29 @@
           "inject_fault_at": null
         },
         "ip": "127.0.0.1",
-        "created_at": "2026-12-02T03:47:52.589686+08:00"
+        "created_at": "2026-12-02T10:31:24.981616+08:00"
       },
       {
-        "id": "ccc8dd59-1880-481a-94ee-6b59c4aaa94b",
+        "id": "e451bb39-fef7-4944-8c4f-0703a8c3a688",
         "action": "validation.completed",
         "actor_email": "admin@demo.local",
         "entity_type": "validation_run",
-        "entity_id": "5b2985b0-9c0d-4a52-b55c-56bf47b0886b",
+        "entity_id": "0822be89-155a-42c4-80b3-e1491aac36c0",
         "detail": {
           "rows": 80,
-          "duration_ms": 22,
+          "duration_ms": 26,
           "quarantined": 51,
           "target_schema": "CRM 客户联系人"
         },
         "ip": "127.0.0.1",
-        "created_at": "2026-12-02T03:47:52.555855+08:00"
+        "created_at": "2026-12-02T10:31:24.932235+08:00"
       },
       {
-        "id": "dd6caf1d-e0b9-4962-bee4-ddda212cd1db",
+        "id": "4c58f12d-fe33-41b8-b6da-6b5f43f1842a",
         "action": "transform_rule.bulk_approved",
         "actor_email": "admin@demo.local",
         "entity_type": "target_schema",
-        "entity_id": "ed429f02-99d2-462c-a7fb-f77cd54c9b78",
+        "entity_id": "7ee4a8fe-9eb2-487c-963b-3b1ba02a9058",
         "detail": {
           "count": 6,
           "fields": [
@@ -3119,51 +3119,51 @@
           ]
         },
         "ip": "127.0.0.1",
-        "created_at": "2026-12-02T03:47:52.543780+08:00"
+        "created_at": "2026-12-02T10:31:24.910978+08:00"
       },
       {
-        "id": "3f9085e8-5a83-4fd5-af29-fcf2554f11c3",
+        "id": "c3e5fb30-7b85-419f-8083-8b975b3731e1",
         "action": "mapping.approved",
         "actor_email": "admin@demo.local",
         "entity_type": "field_mapping",
-        "entity_id": "c4fe4b9f-4a7f-4bcf-b74d-a9e86976c22b",
+        "entity_id": "6cfe87b4-0943-4c68-9cae-554edc8cfe71",
         "detail": {
           "ids": [
-            "c4fe4b9f-4a7f-4bcf-b74d-a9e86976c22b",
-            "84d62078-5d73-46a4-8568-da3818e351b6",
-            "c098d75d-51af-432b-bb61-aaf0792247a8",
-            "b58fdd51-f5f3-4ce9-bd62-453198507f2f",
-            "483fb12f-a62b-4098-8c02-1e075b147e9d",
-            "bd83980a-d023-4b2c-b877-81e2572519d3",
-            "ec841a6b-f9cd-4925-88e9-18c06d80e044",
-            "67af9587-9be0-4bc3-b45a-b66a0368dcde"
+            "6cfe87b4-0943-4c68-9cae-554edc8cfe71",
+            "f542e6e5-7912-4f65-969a-7e962275b26d",
+            "9296f058-49c2-49b9-9729-df04ff992c95",
+            "a9392a1e-aa1c-4914-b7e7-c726ce42968a",
+            "17a76cd1-d1df-41d6-ba75-2941b5028016",
+            "69aa2948-d86e-49fa-9f96-8740a5933587",
+            "329cae97-0ff7-426d-999c-4fe984498dd2",
+            "106bb773-942c-4577-b4c6-53c0fe386f0d"
           ],
           "note": "联系人映射复核",
           "count": 8
         },
         "ip": "127.0.0.1",
-        "created_at": "2026-12-02T03:47:52.521971+08:00"
+        "created_at": "2026-12-02T10:31:24.880209+08:00"
       },
       {
-        "id": "963f13ed-f551-432c-bba4-53ee2a2761c5",
+        "id": "fdb6a508-28b1-4cfb-809c-912ba5f578d3",
         "action": "mapping.suggested",
         "actor_email": "admin@demo.local",
         "entity_type": "target_schema",
-        "entity_id": "ed429f02-99d2-462c-a7fb-f77cd54c9b78",
+        "entity_id": "7ee4a8fe-9eb2-487c-963b-3b1ba02a9058",
         "detail": {
           "use_ai": true,
           "ai_status": "DISABLED",
           "proposals": 8
         },
         "ip": "127.0.0.1",
-        "created_at": "2026-12-02T03:47:52.496122+08:00"
+        "created_at": "2026-12-02T10:31:24.851007+08:00"
       },
       {
-        "id": "a3408b41-1153-4681-a4de-9918511bf4df",
+        "id": "fd06c738-aad5-4bc5-a9c9-007e5da3efe7",
         "action": "target_schema.created",
         "actor_email": "admin@demo.local",
         "entity_type": "target_schema",
-        "entity_id": "ed429f02-99d2-462c-a7fb-f77cd54c9b78",
+        "entity_id": "7ee4a8fe-9eb2-487c-963b-3b1ba02a9058",
         "detail": {
           "entity": "customer_contact",
           "physical_table": "tgt_crm_customer_contact",
@@ -3171,14 +3171,14 @@
           "seeded_validation_rules": 5
         },
         "ip": "127.0.0.1",
-        "created_at": "2026-12-02T03:47:52.479961+08:00"
+        "created_at": "2026-12-02T10:31:24.824809+08:00"
       },
       {
-        "id": "9e3084eb-3090-4363-b8ec-3b79b5804580",
+        "id": "990c21b4-b25e-4cab-af12-0d5d1fa06cd5",
         "action": "migration.finished",
         "actor_email": "admin@demo.local",
         "entity_type": "migration_batch",
-        "entity_id": "5e3fb14e-d1d0-46da-a1ca-e36f5ac0fc7a",
+        "entity_id": "9fd067c7-b49a-40ee-bc2a-3402fc09d2ad",
         "detail": {
           "failed": 0,
           "status": "COMPLETED",
@@ -3188,14 +3188,14 @@
           "retry_count": 0
         },
         "ip": "127.0.0.1",
-        "created_at": "2026-12-02T03:47:52.387403+08:00"
+        "created_at": "2026-12-02T10:31:24.721608+08:00"
       },
       {
-        "id": "6c4aa6bf-4f89-47ed-98e5-2b6f81a60c5c",
+        "id": "c27aec5f-6d24-4c01-a642-9eb135fbd708",
         "action": "migration.created",
         "actor_email": "admin@demo.local",
         "entity_type": "migration_batch",
-        "entity_id": "5e3fb14e-d1d0-46da-a1ca-e36f5ac0fc7a",
+        "entity_id": "9fd067c7-b49a-40ee-bc2a-3402fc09d2ad",
         "detail": {
           "target": "tgt_crm_customer",
           "dry_run": false,
@@ -3205,14 +3205,14 @@
           "inject_fault_at": null
         },
         "ip": "127.0.0.1",
-        "created_at": "2026-12-02T03:47:52.324679+08:00"
+        "created_at": "2026-12-02T10:31:24.622900+08:00"
       },
       {
-        "id": "1bf3aa50-91dc-469c-9725-5cc04d1ca822",
+        "id": "e9145faf-ef4d-4e38-852f-ef9ca1ce03d5",
         "action": "migration.finished",
         "actor_email": "admin@demo.local",
         "entity_type": "migration_batch",
-        "entity_id": "9ae7978a-cb0b-44d2-b825-939a1d6b681e",
+        "entity_id": "d438f248-372a-4e6c-a7d5-a0b5fe7953f8",
         "detail": {
           "failed": 0,
           "status": "COMPLETED",
@@ -3222,7 +3222,7 @@
           "retry_count": 0
         },
         "ip": "127.0.0.1",
-        "created_at": "2026-12-02T03:47:52.287638+08:00"
+        "created_at": "2026-12-02T10:31:24.578804+08:00"
       }
     ],
     "total": 29,
@@ -3242,11 +3242,11 @@
         "status": "POTENTIAL",
         "region": "南京",
         "created_date": "2022-01-07",
-        "_source_record_id": "3c9f63ac-2945-41cd-a8f1-f25977e9e4e0",
-        "_migration_id": "9ae7978a-cb0b-44d2-b825-939a1d6b681e",
+        "_source_record_id": "eac676cf-fad9-4a77-8d9c-3c19a45ee0a7",
+        "_migration_id": "d438f248-372a-4e6c-a7d5-a0b5fe7953f8",
         "_row_version": "1",
-        "_loaded_at": "2026-12-02 03:47:52.238520+08:00",
-        "_updated_at": "2026-12-02 03:47:52.238520+08:00"
+        "_loaded_at": "2026-12-02 10:31:24.497226+08:00",
+        "_updated_at": "2026-12-02 10:31:24.497226+08:00"
       },
       {
         "id": "35",
@@ -3259,11 +3259,11 @@
         "status": "INACTIVE",
         "region": "广州",
         "created_date": null,
-        "_source_record_id": "7fc222cf-f255-4c2f-8d4a-cac7f81fc86b",
-        "_migration_id": "9ae7978a-cb0b-44d2-b825-939a1d6b681e",
+        "_source_record_id": "84834cc8-5d7e-4bca-93bc-e50ced4a533b",
+        "_migration_id": "d438f248-372a-4e6c-a7d5-a0b5fe7953f8",
         "_row_version": "1",
-        "_loaded_at": "2026-12-02 03:47:52.238520+08:00",
-        "_updated_at": "2026-12-02 03:47:52.238520+08:00"
+        "_loaded_at": "2026-12-02 10:31:24.497226+08:00",
+        "_updated_at": "2026-12-02 10:31:24.497226+08:00"
       },
       {
         "id": "36",
@@ -3276,11 +3276,11 @@
         "status": "ACTIVE",
         "region": "苏州",
         "created_date": "2022-01-19",
-        "_source_record_id": "354e7bbc-3b53-4cbe-bd07-d868cc6da58c",
-        "_migration_id": "9ae7978a-cb0b-44d2-b825-939a1d6b681e",
+        "_source_record_id": "632acd61-5d5d-4bfa-ab52-7bb332e009fa",
+        "_migration_id": "d438f248-372a-4e6c-a7d5-a0b5fe7953f8",
         "_row_version": "1",
-        "_loaded_at": "2026-12-02 03:47:52.238520+08:00",
-        "_updated_at": "2026-12-02 03:47:52.238520+08:00"
+        "_loaded_at": "2026-12-02 10:31:24.497226+08:00",
+        "_updated_at": "2026-12-02 10:31:24.497226+08:00"
       }
     ],
     "total": 34,
@@ -3288,6 +3288,6 @@
     "page_size": 3,
     "table": "tgt_crm_customer"
   },
-  "finished_at": "2026-12-02T03:47:52",
-  "project_id": "c6016899-5c69-4b05-a9f2-9a8acddab082"
+  "finished_at": "2026-12-02T10:31:25",
+  "project_id": "ff0f22f2-9ff3-4cdf-bec8-3da673b54319"
 }

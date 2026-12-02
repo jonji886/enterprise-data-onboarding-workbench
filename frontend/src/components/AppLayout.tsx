@@ -3,6 +3,7 @@ import { Avatar, Dropdown, Layout, Menu, Select, Space, Tag, Typography } from "
 import {
   ApartmentOutlined,
   BarChartOutlined,
+  DiffOutlined,
   CloudUploadOutlined,
   DashboardOutlined,
   DatabaseOutlined,
@@ -24,6 +25,7 @@ const MENU = [
   { key: "/quality", icon: <SafetyCertificateOutlined />, label: "数据质量" },
   { key: "/migration", icon: <DatabaseOutlined />, label: "数据迁移" },
   { key: "/lineage", icon: <NodeIndexOutlined />, label: "数据追溯" },
+  { key: "/reconciliation", icon: <DiffOutlined />, label: "数据核对" },
   { key: "/reports", icon: <BarChartOutlined />, label: "迁移报告" },
 ];
 

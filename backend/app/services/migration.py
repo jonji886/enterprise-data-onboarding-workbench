@@ -8,6 +8,7 @@ from decimal import Decimal
 from typing import Any
 
 from sqlalchemy import func, select, text
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
@@ -208,23 +209,74 @@ def create_batch(
     if inject_fault_at is not None and not settings.allow_fault_injection:
         raise ApiError("FORBIDDEN", "故障注入已关闭", 403)
 
-    batch = MigrationBatch(
-        tenant_id=tenant_id,
-        project_id=project_id,
-        target_schema_id=target.id,
-        source_schema_id=source_schema.id,
-        validation_run_id=run.id,
-        batch_no=_next_batch_no(db, project_id),
-        status="VALIDATING",
-        idempotency_key=idempotency_key or f"auto-{uuid.uuid4().hex}",
-        chunk_size=max(1, min(chunk_size, 5000)),
-        injected_fault_at=inject_fault_at,
-        dry_run=dry_run,
-        quarantined=len(quarantined_row_ids(db, run.id)),
-        created_by=user.id if user else None,
-    )
-    db.add(batch)
-    db.flush()
+    def _build(batch_no: int) -> MigrationBatch:
+        return MigrationBatch(
+            tenant_id=tenant_id,
+            project_id=project_id,
+            target_schema_id=target.id,
+            source_schema_id=source_schema.id,
+            validation_run_id=run.id,
+            batch_no=batch_no,
+            status="VALIDATING",
+            idempotency_key=idempotency_key or f"auto-{uuid.uuid4().hex}",
+            chunk_size=max(1, min(chunk_size, 5000)),
+            injected_fault_at=inject_fault_at,
+            dry_run=dry_run,
+            quarantined=len(quarantined_row_ids(db, run.id)),
+            created_by=user.id if user else None,
+        )
+
+    # 并发创建：幂等键唯一约束 + 批次号唯一约束 + 活跃批次唯一索引都会在 flush 时暴露冲突。
+    # 用 SAVEPOINT 包住插入，冲突时回滚到保存点再决定「返回已有批次」还是「换号重试」，
+    # 避免整个请求事务被标记为失败。
+    batch: MigrationBatch | None = None
+    for attempt in range(4):
+        try:
+            with db.begin_nested():
+                batch = _build(_next_batch_no(db, project_id))
+                db.add(batch)
+                db.flush()
+            break
+        except IntegrityError as exc:
+            batch = None
+            if idempotency_key:
+                existing = db.scalar(
+                    select(MigrationBatch).where(
+                        MigrationBatch.project_id == project_id,
+                        MigrationBatch.idempotency_key == idempotency_key,
+                    )
+                )
+                if existing:
+                    audit.log(
+                        db,
+                        tenant_id=tenant_id,
+                        project_id=project_id,
+                        action="migration.idempotent_hit",
+                        entity_type="migration_batch",
+                        entity_id=str(existing.id),
+                        actor=user,
+                        detail={"idempotency_key": idempotency_key, "race": True, "status": existing.status},
+                        ip=ip,
+                        request_id=request_id,
+                    )
+                    return existing
+            active = db.scalar(
+                select(MigrationBatch).where(
+                    MigrationBatch.target_schema_id == target.id,
+                    MigrationBatch.status.in_(("VALIDATING", "READY", "RUNNING")),
+                )
+            )
+            if active:
+                raise ApiError(
+                    "MIGRATION_CONFLICT",
+                    "该目标表已有进行中的迁移批次",
+                    409,
+                    {"active_batch_id": str(active.id), "status": active.status, "batch_no": active.batch_no},
+                ) from exc
+            if attempt >= 3:
+                raise ApiError("MIGRATION_CONFLICT", "批次号分配冲突，请重试", 409) from exc
+    if batch is None:
+        raise ApiError("MIGRATION_CONFLICT", "批次创建失败", 409)
 
     if not dry_run:
         ensure_target_table(db, target)
@@ -346,6 +398,17 @@ def _persist_records(
         db.bulk_insert_mappings(MigrationRecord, inserts)  # type: ignore[arg-type]
 
 
+def _rewind_checkpoint(last_row_number: int, failures: list[dict[str, Any]]) -> int:
+    """断点必须停在最早失败行之前：断点越过失败行，重试就会跳过该行。
+
+    只影响「落库的断点」，不影响本次循环的读取游标（同一次执行仍会继续处理后续分片）。
+    """
+    failed_rows = [int(f["row_number"]) for f in failures if f.get("row_number") is not None]
+    if not failed_rows:
+        return last_row_number
+    return max(0, min(last_row_number, min(failed_rows) - 1))
+
+
 def execute_batch(
     db: Session,
     *,
@@ -354,10 +417,49 @@ def execute_batch(
     ip: str | None = None,
     request_id: str | None = None,
 ) -> MigrationBatch:
-    if batch.status not in ("READY", "PARTIAL_SUCCESS", "FAILED"):
-        raise ApiError("MIGRATION_NOT_READY", f"批次状态 {batch.status} 不能执行", 422)
-    if batch.status in ("PARTIAL_SUCCESS", "FAILED"):
+    # --- 执行权抢占 ---
+    # 同一批次可能被两个请求（或重试与定时任务）同时触发。把「状态检查 + 置 RUNNING」
+    # 放进行锁内做成原子操作；commit 后锁释放，后来者会读到 RUNNING 并收到 409。
+    locked = db.scalar(select(MigrationBatch).where(MigrationBatch.id == batch.id).with_for_update())
+    if locked is None:
+        raise ApiError("NOT_FOUND", "迁移批次不存在", 404)
+    batch = locked
+
+    now = datetime.now(timezone.utc)
+    original_status = batch.status
+    if original_status == "RUNNING":
+        started = batch.started_at or batch.created_at or now
+        elapsed = (now - started).total_seconds()
+        if elapsed < settings.migration_stale_seconds:
+            raise ApiError(
+                "MIGRATION_CONFLICT",
+                "批次正在被其他 Worker 执行",
+                409,
+                {"status": batch.status, "started_at": started.isoformat(), "elapsed_seconds": int(elapsed)},
+            )
+        # 超过阈值仍停在 RUNNING：按 Worker 崩溃处理，允许接管（保留审计痕迹）
+        audit.log(
+            db,
+            tenant_id=batch.tenant_id,
+            project_id=batch.project_id,
+            action="migration.stale_takeover",
+            entity_type="migration_batch",
+            entity_id=str(batch.id),
+            actor=user,
+            detail={"elapsed_seconds": int(elapsed), "previous_status": original_status},
+            ip=ip,
+            request_id=request_id,
+        )
         batch.retry_count += 1
+        original_status = "FAILED"
+    elif original_status not in ("READY", "PARTIAL_SUCCESS", "FAILED"):
+        raise ApiError("MIGRATION_NOT_READY", f"批次状态 {original_status} 不能执行", 422)
+    elif original_status in ("PARTIAL_SUCCESS", "FAILED"):
+        batch.retry_count += 1
+
+    batch.status = "RUNNING"
+    batch.started_at = now
+    db.commit()
 
     target = db.get(TargetSchema, batch.target_schema_id)
     source_schema = db.get(SourceSchema, batch.source_schema_id)
@@ -389,11 +491,7 @@ def execute_batch(
     settled_in_batch = {
         sid for sid, rec in batch_records.items() if rec.status in ("SUCCESS", "UPDATED", "SKIPPED_DUPLICATE")
     }
-    is_retry = batch.status in ("PARTIAL_SUCCESS", "FAILED")
-
-    batch.status = "RUNNING"
-    batch.started_at = batch.started_at or datetime.now(timezone.utc)
-    db.commit()
+    is_retry = original_status in ("PARTIAL_SUCCESS", "FAILED")
 
     checkpoint = batch.checkpoint or {}
     last_row_number = int(checkpoint.get("last_row_number", 0))
@@ -614,7 +712,10 @@ def execute_batch(
         batch.updated = updated
         batch.failed = failed
         batch.skipped = skipped
-        batch.checkpoint = {"chunk_index": chunk_index, "last_row_number": last_row_number}
+        batch.checkpoint = {
+            "chunk_index": chunk_index,
+            "last_row_number": _rewind_checkpoint(last_row_number, failures),
+        }
         batch.error_summary = {"failures": failures[-50:]}
         db.commit()
 
@@ -624,7 +725,10 @@ def execute_batch(
     batch.updated = updated
     batch.failed = failed
     batch.skipped = skipped
-    batch.checkpoint = {"chunk_index": chunk_index, "last_row_number": last_row_number}
+    batch.checkpoint = {
+        "chunk_index": chunk_index,
+        "last_row_number": _rewind_checkpoint(last_row_number, failures),
+    }
     batch.error_summary = {"failures": failures[-100:], "failure_count": failed}
     db.flush()
 
@@ -666,8 +770,15 @@ def rollback_batch(
 ) -> dict[str, Any]:
     if not confirm:
         raise ApiError("VALIDATION_FAILED", "回滚需要 confirm=true", 422)
+    # 锁住批次行：防止两个回滚请求并发执行，也防止与正在运行的重试互相覆盖状态
+    locked = db.scalar(select(MigrationBatch).where(MigrationBatch.id == batch.id).with_for_update())
+    if locked is None:
+        raise ApiError("NOT_FOUND", "迁移批次不存在", 404)
+    batch = locked
     if batch.status not in ("COMPLETED", "PARTIAL_SUCCESS", "FAILED"):
         raise ApiError("MIGRATION_NOT_READY", f"批次状态 {batch.status} 不能回滚", 422)
+    batch.status = "ROLLING_BACK"
+    db.flush()
     target = db.get(TargetSchema, batch.target_schema_id)
     if not target:
         raise ApiError("NOT_FOUND", "目标 Schema 存在异常", 404)

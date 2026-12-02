@@ -1,0 +1,29 @@
+{
+  "version": "2.0.0",
+  "total": 319,
+  "label_source": "engineer_designed",
+  "labeling_note": "全部样本由工程师依据目标 Schema 逐条设计，AI 未参与标注；未经第三方独立复核，报告不得声称多人标注或一致性系数。",
+  "category_counts": {
+    "synonym": 47,
+    "mixed_lang": 42,
+    "abbreviation": 32,
+    "fuzzy": 42,
+    "type_conflict": 36,
+    "one_to_many": 26,
+    "many_to_one": 26,
+    "industry_term": 46,
+    "unmappable": 22
+  },
+  "min_required": {
+    "synonym": 40,
+    "mixed_lang": 40,
+    "abbreviation": 30,
+    "fuzzy": 40,
+    "type_conflict": 35,
+    "one_to_many": 25,
+    "many_to_one": 25,
+    "industry_term": 45,
+    "unmappable": 20
+  },
+  "generated_by": "scripts/build_eval_dataset_v2.py"
+}
