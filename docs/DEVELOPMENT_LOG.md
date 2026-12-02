@@ -140,8 +140,8 @@ AntD 5 + TanStack Query + React Router；`AntApp.useApp()` 取消息实例（避
 | 项 | 状态 |
 |---|---|
 | P0/P1 改造（Phase 0-7） | 全部完成 |
-| 后端测试 | 148 / 148 通过 |
-| 前端测试 | 14 / 14 通过，类型检查 0 error，构建成功 |
+| 后端测试 | 149 / 149 通过 |
+| 前端测试 | 14 / 14 通过，类型检查 0 error，构建成功；UI 端到端 22 条断言通过 |
 | 演示 | 19 步红人营销 + 20 步 CRM 验收各跑通 |
 | AI 评测 | 319 条；基线通道 Top-1 78.68%，LLM 通道未配置 Key 时 NOT RUN |
 | 容器化 | 生产基线只暴露 web；demo/dev 叠加文件分别验证 `compose config` |

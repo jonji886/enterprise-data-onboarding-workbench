@@ -222,7 +222,7 @@ POST /mappings/suggest
 | 方法 | 路径 | 说明 |
 |---|---|---|
 | POST | `/migrations/{batch_id}/reconciliation` | 运行 12 维度核对并落库，返回 checks + differences |
-| GET | `/migrations/{batch_id}/reconciliation` | 最近一次核对（无记录 404） |
+| GET | `/migrations/{batch_id}/reconciliation` | 最近一次核对；未核对返回 200 + `status=NOT_RUN`（不是错误） |
 | GET | `/reconciliation/runs/{run_id}` | 指定运行结果 |
 | GET | `/reconciliation/runs/{run_id}/differences` | 差异分页，支持 dimension / difference_type / severity |
 | GET | `/reconciliation/runs/{run_id}/export.csv` | 差异导出（CSV 公式注入防护） |

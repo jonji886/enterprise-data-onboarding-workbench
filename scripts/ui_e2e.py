@@ -141,7 +141,17 @@ def main() -> int:
         check("追溯页展示源行号", "行号" in body or "row_number" in body)
         page.screenshot(path=str(SHOTS / "lineage_result.png"), full_page=True)
 
-        # 9. 迁移报告：数量核对 / 字段差异 / 金额核对
+        # 9. 数据核对：运行 12 维核对 → 看结论与维度表
+        visit(page, args.web, "/reconciliation")
+        page.get_by_role("button", name="运行核对").click()
+        page.wait_for_timeout(2500)
+        page.screenshot(path=str(SHOTS / "reconciliation.png"), full_page=True)
+        body = page.inner_text("body")
+        check("核对页展示 12 维度", body.count("自然键完整性") >= 1 and "溯源可追溯性" in body)
+        check("核对页展示结论条", ("核对通过" in body) or ("核对未通过" in body))
+        check("核对页展示差异明细区", "差异明细" in body)
+
+        # 10. 迁移报告：数量核对 / 字段差异 / 金额核对
         visit(page, args.web, "/reports", "reports")
         body = page.inner_text("body")
         check("报告页展示数量核对", "数量核对" in body)

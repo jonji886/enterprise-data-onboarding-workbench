@@ -77,7 +77,17 @@ def latest(batch_id: uuid.UUID, user: CurrentUser, db: DbContext):
     batch = _batch(db, batch_id, user.tenant_id)
     run = reconciliation.latest_run(db, batch)
     if not run:
-        raise ApiError("NOT_FOUND", "该批次还没有核对记录", 404)
+        # 「还没核对」是正常状态而不是错误：返回 200 + NOT_RUN，避免前端把 404 当成异常刷控制台
+        return {
+            "run_id": None,
+            "batch_id": str(batch.id),
+            "batch_no": batch.batch_no,
+            "status": "NOT_RUN",
+            "checks": [],
+            "summary": {"status": "NOT_RUN", "check_count": 0, "differences": 0},
+            "differences": [],
+            "difference_counts": {},
+        }
     payload = reconciliation.run_payload(db, run)
     payload["difference_counts"] = reconciliation.check_counts(db, run.id)
     return payload

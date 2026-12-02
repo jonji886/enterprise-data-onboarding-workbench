@@ -2,7 +2,7 @@
 
 - 报告生成时间：2026-12-02 10:30（Asia/Shanghai）
 - 执行环境：Ubuntu 22.04 / Python 3.11.1 / Node 22.13 / PostgreSQL 16
-- 结论：**后端 148 项、前端 14 项全部通过；19 步红人营销演示与 20 步 CRM 验收场景均跑通；AI 评测 319 条 Ground Truth 完成基线通道，LLM 通道在未配置 Key 时显式 NOT RUN。**
+- 结论：**后端 149 项、前端 14 项、UI 端到端 22 条断言全部通过；19 步红人营销演示与 20 步 CRM 验收场景均跑通；AI 评测 319 条 Ground Truth 完成基线通道，LLM 通道在未配置 Key 时显式 NOT RUN。**
 
 > 本报告所有数字均来自实际命令输出，未做任何估算。测试用例中的断言全部针对真实 PostgreSQL 与真实 HTTP 接口，不使用 mock 数据库或伪造结果。
 
@@ -12,11 +12,11 @@
 
 | 层次 | 工具 | 规模 | 结果 | 耗时 |
 |---|---|---:|---|---:|
-| 后端单元 / 集成 / 工程测试 | pytest 8.3.4 | 148 个用例 | 148 passed, 0 failed, 0 error, 0 skipped | 278.32 s |
+| 后端单元 / 集成 / 工程测试 | pytest 8.3.4 | 149 个用例 | 149 passed, 0 failed, 0 error, 0 skipped | 280 s |
 | 前端单元测试 | Vitest 2.1.8 + Testing Library | 14 个用例（2 个文件） | 14 passed | 1.94 s |
 | 前端类型检查 | tsc 5.7 `--noEmit` | 全量 | 0 error | 4.1 s |
 | 前端生产构建 | Vite 5.4 | 1 次 | 成功，产物 gzip 后 395 kB | 5.63 s |
-| UI 端到端 | Playwright + Chromium | 8 页面 / 19 条断言 | 19 passed，控制台 0 error | 52 s |
+| UI 端到端 | Playwright + Chromium | 9 页面 / 22 条断言 | 22 passed，控制台 0 error | 41 s |
 | 20 步验收场景 | `scripts/demo_e2e.py` | 27 个步骤日志 | DEMO PASSED（本地 + 容器各 1 次） | 本地 41 s / 容器 58 s |
 | AI 映射评测（基线通道） | `scripts/run_ai_eval.py` | 319 条人工标注 | 基线 Top-1 78.68%，覆盖率 68.97%，错误映射率 2.51%；LLM 通道 NOT RUN | 1.98 s |
 | 容器化部署 | Docker 27.5 + Compose v2 | 3 个服务 | db/api/web 全部 healthy | 首次构建 6 分 12 秒 |
@@ -46,7 +46,7 @@ $ cd backend && python3 -m pytest tests -q
 | `test_adapters.py` | 5 | 2.57 s | 三行业（制造/电商/营销）+ 多实体共用同一引擎、BOM 外键规则 |
 | `test_mapping.py` | 5 | 2.19 s | 建议生成与覆盖率、拒绝映射阻断迁移、**同目标字段冲突审批 409**、布尔列优先匹配布尔字段 |
 | `test_concurrency.py` | 12 | 24.14 s | 6 类并发竞态 + 8 类故障注入，断言数据库最终状态（见第 3 节） |
-| `test_reconciliation.py` | 9 | 19.61 s | 12 维度结构、干净批次 0 误报、6 类人为改数识别、PII 脱敏、差异筛选/导出 |
+| `test_reconciliation.py` | 10 | 21.65 s | 12 维度结构、干净批次 0 误报、6 类人为改数识别、PII 脱敏、差异筛选/导出 |
 | `test_deploy_security.py` | 14 | 21.61 s | 生产启动自检 4 条件拒绝启动、prod/production 等价、种子拒绝、登录限流、请求体上限、安全头、编排端口、样例无口令 |
 | `test_tenant_boundary.py` | 5 | 12.56 s | 跨租户 5 条路径 404、核对运行继承租户、VIEWER 不能核对、ENGINEER 不能回滚 |
 

@@ -84,7 +84,7 @@
 | 方法 | 路径 | 说明 |
 |---|---|---|
 | POST | `/api/v1/migrations/{batch_id}/reconciliation` | 运行核对并落库（ENGINEER+），返回 12 维度 + 差异 |
-| GET | `/api/v1/migrations/{batch_id}/reconciliation` | 最近一次核对结果（含各维度差异条数） |
+| GET | `/api/v1/migrations/{batch_id}/reconciliation` | 最近一次核对结果（含各维度差异条数）；未核对返回 200 + `status=NOT_RUN` |
 | GET | `/api/v1/reconciliation/runs/{run_id}` | 指定运行结果 |
 | GET | `/api/v1/reconciliation/runs/{run_id}/differences` | 差异分页，支持 `dimension` / `difference_type` / `severity` |
 | GET | `/api/v1/reconciliation/runs/{run_id}/export.csv` | 导出差异 CSV（含公式注入防护） |

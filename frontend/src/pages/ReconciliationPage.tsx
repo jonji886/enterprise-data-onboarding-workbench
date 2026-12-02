@@ -3,7 +3,7 @@ import { Alert, Button, Card, Empty, Select, Space, Table, Tag, Tooltip, Typogra
 import { CloudDownloadOutlined, PlayCircleOutlined, ReloadOutlined } from "@ant-design/icons";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
-import { ApiError, api } from "../api/client";
+import { api } from "../api/client";
 import type { Batch } from "../api/types";
 import { JsonBlock, NoProject, PageHeader, SectionTitle, StatCard } from "../components/ui";
 import { useApp } from "../state";
@@ -21,7 +21,7 @@ interface Check {
 }
 
 interface ReconciliationResult {
-  run_id: string;
+  run_id: string | null;
   batch_id: string;
   batch_no: number;
   status: "PASS" | "FAIL";
@@ -100,21 +100,14 @@ export const ReconciliationPage: React.FC = () => {
 
   const current = batchId ?? batches.data?.items[0]?.id;
 
-  const result = useQuery<ReconciliationResult | null>({
+  const result = useQuery<ReconciliationResult>({
     queryKey: ["reconciliation", current],
-    queryFn: async () => {
-      try {
-        return await api.get<ReconciliationResult>(`/migrations/${current}/reconciliation`);
-      } catch (err) {
-        if (err instanceof ApiError && err.status === 404) return null;
-        throw err;
-      }
-    },
+    queryFn: () => api.get<ReconciliationResult>(`/migrations/${current}/reconciliation`),
     enabled: !!current,
     retry: false,
   });
 
-  const runId = result.data?.run_id;
+  const runId = result.data?.run_id ?? undefined;
 
   const differences = useQuery<{ items: DiffItem[]; total: number }>({
     queryKey: ["recon-diffs", runId, dimension, differenceType, page],
@@ -137,7 +130,7 @@ export const ReconciliationPage: React.FC = () => {
 
   if (!project) return <NoProject />;
 
-  const data = result.data;
+  const data = result.data?.run_id ? result.data : undefined;
   const summary = data?.summary;
 
   const jumpToSource = (item: DiffItem) => {
@@ -221,7 +214,7 @@ export const ReconciliationPage: React.FC = () => {
             }
             description={
               <Typography.Text type="secondary" style={{ fontSize: 12 }}>
-                运行 #{data.run_id.slice(0, 8)} · 耗时 {data.duration_ms}ms · 核对目标行 {summary.rows_checked ?? 0} 行
+                运行 #{(data.run_id ?? "").slice(0, 8)} · 耗时 {data.duration_ms}ms · 核对目标行 {summary.rows_checked ?? 0} 行
                 {summary.truncated ? " · 差异过多，仅保留前 500 条明细" : ""}
               </Typography.Text>
             }

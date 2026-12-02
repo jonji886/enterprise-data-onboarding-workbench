@@ -230,3 +230,14 @@ def test_differences_api_and_csv_export(client, admin_headers, ready_pipeline):
     assert latest.status_code == 200
     assert latest.json()["run_id"] == run_id
     assert latest.json()["difference_counts"]["field_value"] == 1
+
+
+def test_latest_returns_not_run_before_first_check(client, admin_headers, ready_pipeline):
+    """没核对过不是错误：GET 返回 200 + NOT_RUN，前端不会把它当异常刷控制台。"""
+    batch = _batch(client, admin_headers, ready_pipeline)
+    resp = client.get(f"/api/v1/migrations/{batch['id']}/reconciliation", headers=admin_headers)
+    assert resp.status_code == 200, resp.text
+    body = resp.json()
+    assert body["run_id"] is None
+    assert body["status"] == "NOT_RUN"
+    assert body["checks"] == []
