@@ -3,6 +3,7 @@
 **企业级 AI 辅助数据接入与迁移平台**：把客户给的一堆脏 Excel / CSV，变成**可核对、可回滚、可追溯**的目标库表。LLM 只做语义建议，所有数据变更由确定性引擎执行并经人工审批。
 
 <p>
+<a href="https://github.com/jonji886/enterprise-data-onboarding-workbench/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/jonji886/enterprise-data-onboarding-workbench/actions/workflows/ci.yml/badge.svg"></a>
 <img alt="backend tests" src="https://img.shields.io/badge/backend%20tests-98%20passed-brightgreen">
 <img alt="frontend tests" src="https://img.shields.io/badge/frontend%20tests-14%20passed-brightgreen">
 <img alt="ai top1" src="https://img.shields.io/badge/AI%20Top--1-92.63%25-blue">
@@ -35,6 +36,9 @@
 ## 2. 快速开始
 
 ```bash
+git clone https://github.com/jonji886/enterprise-data-onboarding-workbench.git
+cd enterprise-data-onboarding-workbench
+
 # 一条命令起全栈（PostgreSQL + API + nginx/前端）
 cp .env.example .env        # 改 AUTH_SECRET、POSTGRES_PASSWORD
 docker compose up -d --build
