@@ -3,7 +3,7 @@
 **企业级 AI 辅助数据接入与迁移平台**：把客户给的一堆脏 Excel / CSV，变成**可核对、可回滚、可追溯**的目标库表。LLM 只做语义建议，所有数据变更由确定性引擎执行并经人工审批。
 
 <p>
-<img alt="backend tests" src="https://img.shields.io/badge/backend%20tests-96%20passed-brightgreen">
+<img alt="backend tests" src="https://img.shields.io/badge/backend%20tests-98%20passed-brightgreen">
 <img alt="frontend tests" src="https://img.shields.io/badge/frontend%20tests-14%20passed-brightgreen">
 <img alt="ai top1" src="https://img.shields.io/badge/AI%20Top--1-92.63%25-blue">
 <img alt="license" src="https://img.shields.io/badge/license-internal-lightgrey">
@@ -102,7 +102,7 @@ flowchart LR
 | 后端 | FastAPI · Pydantic v2 · SQLAlchemy 2.0（同步）· psycopg3 · Alembic |
 | 数据 | PostgreSQL 16 · Pandas / OpenPyXL · Decimal 金额 |
 | AI | OpenAI 兼容协议（DeepSeek / 通义千问），JSON Schema 校验 + 熔断 + 基线降级 |
-| 工程 | pytest（96）· Vitest（14）· Playwright（19 断言）· Docker Compose · GitHub Actions |
+| 工程 | pytest（98）· Vitest（14）· Playwright（19 断言）· Docker Compose · GitHub Actions |
 
 ## 6. 目录结构
 
@@ -117,7 +117,7 @@ backend/
     models/       # 18 张表的 ORM
   alembic/        # 两个版本：初始 18 表 + pre_image
   eval/           # 217 条人工标注评测集
-  tests/          # 96 个用例（含工程属性测试）
+  tests/          # 98 个用例（含工程属性测试）
 frontend/src/
   pages/          # 8 个业务页面
   components/     # 布局与通用 UI
@@ -131,7 +131,7 @@ deploy/           # 部署辅助
 
 | 指标 | 实测值 | 证据 |
 |---|---|---|
-| 后端测试 | 96 passed / 0 failed（35 s） | [docs/TEST_REPORT.md](docs/TEST_REPORT.md) |
+| 后端测试 | 98 passed / 0 failed（37 s） | [docs/TEST_REPORT.md](docs/TEST_REPORT.md) |
 | 前端测试 | 14 passed，类型检查 0 error，构建成功 | 同上 |
 | UI 端到端 | 19 条断言通过，控制台 0 error | `docs/screenshots/` |
 | 演示数据 | 61 行源数据 → 34 迁移 / 27 隔离 | `docs/artifacts/demo_run.json` |

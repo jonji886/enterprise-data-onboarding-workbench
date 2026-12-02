@@ -2,7 +2,7 @@
 
 - 报告生成时间：2026-12-02 03:28（Asia/Shanghai）
 - 执行环境：Ubuntu 22.04 / Python 3.11.1 / Node 22.13 / PostgreSQL 16
-- 结论：**后端 96 项、前端 14 项、UI 端到端 19 项断言全部通过；AI 评测 217 条 Ground Truth 完成；20 步验收场景在本地与容器化环境各跑通一次。**
+- 结论：**后端 98 项、前端 14 项、UI 端到端 19 项断言全部通过；AI 评测 217 条 Ground Truth 完成；20 步验收场景在本地与容器化环境各跑通一次。**
 
 > 本报告所有数字均来自实际命令输出，未做任何估算。测试用例中的断言全部针对真实 PostgreSQL 与真实 HTTP 接口，不使用 mock 数据库或伪造结果。
 
@@ -12,7 +12,7 @@
 
 | 层次 | 工具 | 规模 | 结果 | 耗时 |
 |---|---|---:|---|---:|
-| 后端单元 / 集成 / 工程测试 | pytest 8.3.4 | 96 个用例 | 96 passed, 0 failed, 0 error, 0 skipped | 35.06 s |
+| 后端单元 / 集成 / 工程测试 | pytest 8.3.4 | 98 个用例 | 98 passed, 0 failed, 0 error, 0 skipped | 36.98 s |
 | 前端单元测试 | Vitest 2.1.8 + Testing Library | 14 个用例（2 个文件） | 14 passed | 1.94 s |
 | 前端类型检查 | tsc 5.7 `--noEmit` | 全量 | 0 error | 4.1 s |
 | 前端生产构建 | Vite 5.4 | 1 次 | 成功，产物 gzip 后 395 kB | 5.63 s |
@@ -25,7 +25,7 @@
 $ cd backend && python3 -m pytest tests -q
 ........................................................................ [ 75%]
 ........................                                                 [100%]
-96 passed in 35.06s
+98 passed in 36.98s
 ```
 
 ---
@@ -44,7 +44,7 @@ $ cd backend && python3 -m pytest tests -q
 | `test_reporting_lifecycle.py` | 7 | 3.70 s | 数量恒等式、主键缺失检测、Decimal 金额核对、Markdown 导出、项目归档只读、仪表盘统计口径 |
 | `test_profiling.py` | 5 | 1.72 s | 空值/唯一/重复统计、PII 掩码、格式异常、长度分位、未知 Schema 报错 |
 | `test_adapters.py` | 5 | 2.57 s | 三行业（制造/电商/营销）+ 多实体共用同一引擎、BOM 外键规则 |
-| `test_mapping.py` | 3 | 1.13 s | 建议生成与覆盖率、拒绝映射阻断迁移、校验规则带版本 |
+| `test_mapping.py` | 5 | 2.19 s | 建议生成与覆盖率、拒绝映射阻断迁移、**同目标字段冲突审批 409**、布尔列优先匹配布尔字段 |
 
 ---
 
@@ -76,7 +76,13 @@ $ cd backend && python3 -m pytest tests -q
 
 目标记录 `C000002` → 源文件 `customer_old.xlsx` → Sheet `客户主表` → 行号 3 → 批次 2 → 9 条映射 + 12 条规则版本 + 校验运行 ID，链路完整且可反查（`/lineage/source/{row_id}`）。
 
-### 3.5 权限与租户隔离
+### 3.5 映射唯一性
+
+一个目标字段只能有一条 `APPROVED` 映射，否则清洗链路会把两个源字段写进同一列（后写覆盖先写）。审批接口在批量与单条两条路径上都做校验，冲突返回 409 `MAPPING_CONFLICT` 并给出竞争的源字段列表。
+
+> 该约束来自真实缺陷：联系人数据里「是否主联系人」被建议到 `contact_name`，与「联系人姓名」同时审批通过，导致 16 行联系人姓名为空。修复包含两部分：审批冲突拦截 + 值语义优先的类型亲和（全是 是/否/Y/N 的列按布尔比较）。
+
+### 3.6 权限与租户隔离
 
 | 角色 | 读取 | 建项目/上传/映射/迁移 | 回滚/归档 |
 |---|---|---|---|
@@ -86,7 +92,7 @@ $ cd backend && python3 -m pytest tests -q
 
 > 本轮测试发现并修复了一个真实缺陷：`require_role("ENGINEER","ADMIN")` 误用 `max()` 取角色下界，导致工程师被当成越权拒绝（403）。修复后由 `test_migration_requires_approved_mapping` 覆盖。
 
-### 3.6 安全
+### 3.7 安全
 
 - 上传：扩展名白名单 + MIME + 文件魔数 + 大小上限 + 文件名清洗（`../../etc/passwd` → `passwd`）+ 落盘只读（`chmod 0444`）。
 - SQL：所有动态表名/列名走 `^[a-z][a-z0-9_]{2,62}$` 白名单 + `qident()`；业务值全部参数化。
@@ -166,7 +172,7 @@ UI E2E PASSED (19 assertions), screenshots in docs/screenshots
 | 迁移成功 | 34 行，`failed=0` |
 | 金额核对 | 源 1,308,002.50 / 目标 1,308,002.50 / 差异 0.00 |
 | 主键与字段核对 | `pk_ok=true`、`field_ok=true`、恒等式 `difference=0` |
-| 联系人 | 80 行，隔离 51（`CTC-FK-CUSTOMER` 48、`CTC-FMT-PHONE` 10），成功 29 |
+| 联系人 | 80 行，迁移 29、隔离 51（`CTC-FK-CUSTOMER` 48 + `CTC-FMT-PHONE` 10 条失败明细），外键孤儿 0 |
 | 外键孤儿 | 迁移前拦截 48 条，迁移后核对 `orphan_rows=0` |
 | 故障注入回滚 | 33 行删除、0 行还原、回滚后目标表 0 行 |
 | 重迁 + 幂等 | 34 行 → 再跑 `skipped=34`，目标表仍 34 行 |

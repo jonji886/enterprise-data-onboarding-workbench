@@ -1,6 +1,6 @@
 # AI 评测报告 — 字段映射语义理解
 
-- 生成时间：2026-12-02 02:59:18
+- 生成时间：2026-12-02 03:50:55
 - Provider：`heuristic`（模式：`deterministic_baseline`）
 - 模型：`baseline-v1`（确定性基线，非大模型）
 - Prompt 版本：`heuristic-v1` / LLM 路径为 `mapping-v1.2.0`

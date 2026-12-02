@@ -56,6 +56,30 @@ class Api:
             )
 
 
+def approve_mappings(api: "Api", mappings: list[dict], note: str) -> tuple[int, int]:
+    """按目标字段去重后审批：同一目标字段只保留置信度最高的一条。
+
+    审批接口对"多个源字段抢同一目标字段"返回 409 MAPPING_CONFLICT，
+    这里模拟 FDE 的决策过程：保留最优、拒绝其余，并把结果打印出来。
+    """
+    best: dict[str, dict] = {}
+    for m in mappings:
+        cur = best.get(m["target_field"])
+        if cur is None or float(m["confidence"]) > float(cur["confidence"]):
+            best[m["target_field"]] = m
+    keep = [m["id"] for m in best.values()]
+    keep_ids = set(keep)
+    drop = [m["id"] for m in mappings if m["id"] not in keep_ids]
+    api.call("POST", "/mappings/decisions", json={"ids": keep, "status": "APPROVED", "note": note})
+    if drop:
+        api.call(
+            "POST",
+            "/mappings/decisions",
+            json={"ids": drop, "status": "REJECTED", "note": "同一目标字段已保留置信度更高的候选"},
+        )
+    return len(keep), len(drop)
+
+
 def reset_demo_db() -> None:
     """把演示库恢复到干净状态：删除业务表与动态目标表，重新建表并写入种子数据。"""
     sys.path.insert(0, str(ROOT / "backend"))
@@ -168,10 +192,9 @@ def main() -> int:
         )
     artifacts["mapping_suggestions"] = suggestion
 
-    log("人工审批全部映射（模拟 FDE 复核）")
-    ids = [m["id"] for m in suggestion["mappings"]]
-    decision = api.call("POST", "/mappings/decisions", json={"ids": ids, "status": "APPROVED", "note": "演示：人工复核通过"})
-    print(f"    approved={decision['updated']}")
+    log("人工审批映射（同一目标字段冲突时保留最优，其余拒绝）")
+    kept, rejected = approve_mappings(api, suggestion["mappings"], "演示：人工复核通过")
+    print(f"    approved={kept} rejected={rejected}")
 
     log("审批清洗规则，并新增「客户等级关联补齐」规则")
     rules = api.call("GET", f"/target-schemas/{tid}/transform-rules")
@@ -307,8 +330,8 @@ def main() -> int:
         "/mappings/suggest",
         json={"source_schema_id": schema_contacts["id"], "target_schema_id": ctid, "use_ai": True},
     )
-    ct_ids = [m["id"] for m in ct_suggestion["mappings"]]
-    api.call("POST", "/mappings/decisions", json={"ids": ct_ids, "status": "APPROVED", "note": "联系人映射复核"})
+    ct_kept, ct_rejected = approve_mappings(api, ct_suggestion["mappings"], "联系人映射复核")
+    print(f"    contact mappings approved={ct_kept} rejected={ct_rejected}")
     api.call("POST", f"/target-schemas/{ctid}/transform-rules/approve-all")
     ct_run = api.call("POST", f"/projects/{pid}/validation-runs", json={"target_schema_id": ctid})
     print(f"    contact validation rows={ct_run['rows_total']} quarantined={ct_run['rows_quarantined']} "

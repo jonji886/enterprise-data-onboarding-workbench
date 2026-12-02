@@ -44,8 +44,11 @@ def similarity(a: str, b: str) -> float:
     seq = difflib.SequenceMatcher(None, na, nb).ratio()
     ta, tb = tokens(a), tokens(b)
     jaccard = len(ta & tb) / len(ta | tb) if (ta | tb) else 0.0
-    containment = 1.0 if (na in nb or nb in na) and min(len(na), len(nb)) >= 3 else 0.0
-    return round(max(seq, jaccard, containment * 0.95), 4)
+    # 包含关系要按覆盖率加权：``是否主联系人`` 与 ``主联系人`` 的匹配应强于与 ``联系人``
+    containment = 0.0
+    if (na in nb or nb in na) and min(len(na), len(nb)) >= 3:
+        containment = 0.85 + 0.15 * (min(len(na), len(nb)) / max(len(na), len(nb)))
+    return round(max(seq, jaccard, containment), 4)
 
 
 TYPE_COMPAT = {
@@ -72,7 +75,17 @@ TYPE_COMPAT = {
     ("boolean", "boolean"): 1.0,
     ("boolean", "string"): 2.0,
     ("enum", "enum"): 1.0,
+    # 枚举列常承载布尔/日期/电话语义（如「是否主联系人」只有 是/否/Y/N）
+    ("enum", "boolean"): 0.9,
+    ("string", "boolean"): 0.85,
+    ("enum", "date"): 0.9,
+    ("enum", "phone"): 0.9,
+    ("enum", "email"): 0.9,
+    ("enum", "decimal"): 0.9,
+    ("enum", "integer"): 0.9,
 }
+
+BOOL_VALUES = {"true", "false", "yes", "no", "y", "n", "是", "否", "1", "0", "t", "f"}
 
 
 @dataclass
@@ -125,7 +138,12 @@ def score_field(
     else:
         reason = ""
 
-    tf, type_note = type_factor(source_field.get("inferred_type", "string"), target_field.get("type", "string"))
+    src_type = source_field.get("inferred_type", "string")
+    raw_samples = [str(x).strip().lower() for x in (source_field.get("samples") or []) if str(x).strip()]
+    if src_type in ("string", "enum") and raw_samples and set(raw_samples) <= BOOL_VALUES:
+        # 值语义优先于列名推断：全是 是/否/Y/N 就该按布尔比较兼容性
+        src_type = "boolean"
+    tf, type_note = type_factor(src_type, target_field.get("type", "string"))
     score = best * tf
     if type_note and best >= 0.6:
         reason = f"{reason}；{type_note}"
@@ -154,6 +172,46 @@ def rank_candidates(
             scored.append(cand)
     scored.sort(key=lambda c: c.score, reverse=True)
     return scored
+
+
+def assert_target_uniqueness(db: Session, records: list[FieldMapping]) -> None:
+    """同一目标字段只允许一条 APPROVED 映射。
+
+    否则清洗链路会把两个源字段先后写进同一列，后写的覆盖先写的（真实踩过的坑：
+    「是否主联系人」被建议到 contact_name，与「联系人姓名」同时审批通过，
+    导致 16 行联系人姓名变成布尔值/空值）。
+    """
+    if not records:
+        return
+    incoming = {r.id for r in records}
+    conflicts: dict[tuple[uuid.UUID, str], list[str]] = {}
+    for record in records:
+        key = (record.target_schema_id, record.target_field)
+        conflicts.setdefault(key, []).append(record.source_field or "(常量)")
+    existing = db.scalars(
+        select(FieldMapping).where(
+            FieldMapping.status == "APPROVED",
+            FieldMapping.target_schema_id.in_({r.target_schema_id for r in records}),
+        )
+    ).all()
+    for record in existing:
+        if record.id in incoming:
+            continue
+        key = (record.target_schema_id, record.target_field)
+        if key in conflicts:
+            conflicts[key].append(record.source_field or "(常量)")
+
+    duplicated = {k: v for k, v in conflicts.items() if len(v) > 1}
+    if duplicated:
+        detail = [
+            {"target_field": field, "source_fields": sorted(set(srcs))} for (_, field), srcs in duplicated.items()
+        ]
+        raise ApiError(
+            "MAPPING_CONFLICT",
+            "同一目标字段存在多个待审批映射，请先人工决策保留一个",
+            409,
+            {"conflicts": detail},
+        )
 
 
 def _existing(db: Session, source_schema_id: uuid.UUID, target_schema_id: uuid.UUID) -> list[FieldMapping]:

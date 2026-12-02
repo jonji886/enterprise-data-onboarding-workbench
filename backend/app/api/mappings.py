@@ -70,6 +70,8 @@ def update_mapping(mapping_id: uuid.UUID, payload: MappingUpdate, user: Engineer
     if record.status == "APPROVED" and payload.status == "APPROVED":
         return serializers.mapping(record)
     changes = payload.model_dump(exclude_none=True)
+    if changes.get("status") == "APPROVED":
+        mapping_service.assert_target_uniqueness(db, [record])
     if "target_field" in changes:
         target = db.get(TargetSchema, record.target_schema_id)
         if target and changes["target_field"] not in {f["name"] for f in target.fields}:
@@ -104,9 +106,11 @@ def update_mapping(mapping_id: uuid.UUID, payload: MappingUpdate, user: Engineer
 def decide(payload: MappingDecision, user: EngineerUser, db: DbContext, ctx: Ctx):
     if len(payload.ids) > 500:
         raise ApiError("VALIDATION_FAILED", "单次最多处理 500 条", 422)
+    records = [_mapping(db, uuid.UUID(raw_id), user.tenant_id) for raw_id in payload.ids]
+    if payload.status == "APPROVED":
+        mapping_service.assert_target_uniqueness(db, records)
     updated = []
-    for raw_id in payload.ids:
-        record = _mapping(db, uuid.UUID(raw_id), user.tenant_id)
+    for record in records:
         record.status = payload.status
         record.reviewed_by = user.id
         record.reviewed_at = datetime.now(timezone.utc)

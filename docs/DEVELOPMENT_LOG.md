@@ -90,7 +90,7 @@ AntD 5 + TanStack Query + React Router；`AntApp.useApp()` 取消息实例（避
 | `test_migration::test_lineage_chain` | 用例间共享 `tgt_crm_customer`，前一用例的回滚/覆盖影响后一用例 | conftest 增加 autouse 清理：每例后 TRUNCATE 业务表 + 动态目标表 |
 | `test_security::test_pii_is_masked_in_validation_details` | 断言本身写错（把 `138****0000` 去星号后比对） | 改为断言完整号码不出现 |
 
-补齐后 **96 passed / 0 failed**，其中新增 `test_validation_rules.py`(15)、`test_reporting_lifecycle.py`(7)、`test_profiling.py`(5)。
+补齐后 **98 passed / 0 failed**，其中新增 `test_validation_rules.py`(15)、`test_reporting_lifecycle.py`(7)、`test_profiling.py`(5)。
 
 ### 7.2 回滚语义升级（本阶段最重要的设计修正）
 
@@ -111,6 +111,11 @@ AntD 5 + TanStack Query + React Router；`AntApp.useApp()` 取消息实例（避
 - 报告"核对了但没核对"：`GET /report` 直接返回落库快照，目标表被改后仍显示 OK。修复：读取时按当前状态重算并回写（已回滚批次保留快照）。
 - 归档项目仍可改：`PATCH /projects`、上传、建 Schema、迁移都放行。修复：`PROJECT_ARCHIVED` 409 守卫。
 - 沙箱异常未转译：危险表达式在创建校验规则时抛 `RuleSandboxError` → 500。修复：`_compile()` 统一转 `ValidationRuleError` → 422。
+- **映射唯一性缺失（数据正确性级）**：联系人数据里「是否主联系人」被建议映射到 `contact_name`，与「联系人姓名」同时审批通过，两条映射都写入同一列，导致 16 行联系人姓名变成空值/布尔值。修复三处：
+  1. `assert_target_uniqueness`：同一目标字段只允许一条 APPROVED 映射（单条与批量审批都拦截，409 `MAPPING_CONFLICT`）；
+  2. 类型亲和修正：值全是 是/否/Y/N 的列按布尔比较兼容性，而不是按列名当文本；
+  3. 相似度按覆盖率加权（`是否主联系人` 与 `主联系人` 的匹配强于与 `联系人`）。
+  修复后联系人表 8 个字段一对一映射，隔离行数从 57 回到 51，联系人姓名不再为空。
 - 清洗页 `rowKey="id"`（数据无 id）→ React key 警告。修复：`rowKey="field"`。
 - 映射/清洗/质量页进入时没有默认选中数据集，页面空白。修复：数据加载后自动选第一个数据集/目标 Schema。
 
@@ -135,7 +140,7 @@ AntD 5 + TanStack Query + React Router；`AntApp.useApp()` 取消息实例（避
 | 项 | 状态 |
 |---|---|
 | Phase 0-7 | 全部完成 |
-| 后端测试 | 96 / 96 通过（35.06 s） |
+| 后端测试 | 98 / 98 通过（36.98 s） |
 | 前端测试 | 14 / 14 通过，类型检查 0 error，构建成功 |
 | UI E2E | 19 / 19 断言通过，控制台 0 error |
 | 20 步验收 | 本地 + 容器各跑通 1 次 |

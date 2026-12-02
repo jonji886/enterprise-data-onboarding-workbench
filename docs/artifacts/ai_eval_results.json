@@ -56,7 +56,7 @@
         "accuracy": 1.0
       }
     },
-    "duration_ms": 122
+    "duration_ms": 118
   },
   "results": [
     {
@@ -71,7 +71,7 @@
       "correct": true,
       "top3_hit": true,
       "uncertain": false,
-      "latency_ms": 5,
+      "latency_ms": 6,
       "tokens": 0
     },
     {
@@ -365,7 +365,7 @@
       "correct": true,
       "top3_hit": true,
       "uncertain": false,
-      "latency_ms": 0,
+      "latency_ms": 1,
       "tokens": 0
     },
     {
@@ -819,7 +819,7 @@
       "difficulty": "synonym",
       "expected": "is_primary",
       "predicted": "is_primary",
-      "score": 0.95,
+      "score": 0.975,
       "top3": [
         "is_primary",
         "contact_name"
@@ -892,7 +892,7 @@
       "correct": true,
       "top3_hit": true,
       "uncertain": false,
-      "latency_ms": 1,
+      "latency_ms": 0,
       "tokens": 0
     },
     {
@@ -2642,7 +2642,7 @@
       "difficulty": "fuzzy",
       "expected": "phone",
       "predicted": "phone",
-      "score": 0.95,
+      "score": 0.932,
       "top3": [
         "phone"
       ],
@@ -2657,14 +2657,14 @@
       "difficulty": "abbreviation",
       "expected": "phone",
       "predicted": "phone",
-      "score": 0.95,
+      "score": 0.94,
       "top3": [
         "phone"
       ],
       "correct": true,
       "top3_hit": true,
       "uncertain": false,
-      "latency_ms": 1,
+      "latency_ms": 0,
       "tokens": 0
     },
     {
@@ -2687,7 +2687,7 @@
       "difficulty": "abbreviation",
       "expected": "email",
       "predicted": "email",
-      "score": 0.95,
+      "score": 0.917,
       "top3": [
         "email"
       ],
@@ -2758,7 +2758,7 @@
       "difficulty": "fuzzy",
       "expected": "status",
       "predicted": "status",
-      "score": 0.95,
+      "score": 0.97,
       "top3": [
         "status",
         "customer_code"
@@ -2774,7 +2774,7 @@
       "difficulty": "fuzzy",
       "expected": "customer_code",
       "predicted": "customer_code",
-      "score": 0.95,
+      "score": 0.97,
       "top3": [
         "customer_code"
       ],
@@ -2871,7 +2871,7 @@
       "difficulty": "fuzzy",
       "expected": "phone",
       "predicted": "phone",
-      "score": 0.95,
+      "score": 0.963,
       "top3": [
         "phone"
       ],
@@ -2931,7 +2931,7 @@
       "difficulty": "fuzzy",
       "expected": "parent_code",
       "predicted": "parent_code",
-      "score": 0.95,
+      "score": 0.94,
       "top3": [
         "parent_code"
       ],
@@ -2976,7 +2976,7 @@
       "difficulty": "fuzzy",
       "expected": "level",
       "predicted": "level",
-      "score": 0.95,
+      "score": 0.97,
       "top3": [
         "level",
         "bom_id"
@@ -3122,7 +3122,7 @@
       "difficulty": "fuzzy",
       "expected": "followers",
       "predicted": "followers",
-      "score": 0.95,
+      "score": 0.963,
       "top3": [
         "followers"
       ],

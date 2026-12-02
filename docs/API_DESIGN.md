@@ -213,6 +213,7 @@ POST /mappings/suggest
 | FILE_TOO_LARGE | 413 | 超过上限 |
 | DUPLICATE_FILE | 409 | 同 hash（返回已有文件） |
 | MIGRATION_NOT_READY | 422 | 前置条件不满足 |
+| MAPPING_CONFLICT | 409 | 同一目标字段存在多条待审批映射，需人工决策 |
 | ROLLBACK_CONFLICT | 409 | 回滚冲突（行被接管/无快照/行数不一致） |
 | PROJECT_ARCHIVED | 409 | 项目已归档，禁止继续变更数据 |
 | AI_UNAVAILABLE | 503 | AI 不可用（前端降级提示） |
